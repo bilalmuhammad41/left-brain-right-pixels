@@ -8,10 +8,25 @@ import Footer from "@/components/Footer/Footer";
 import TransitionLink from "@/components/PageTransition/TransitionLink";
 import { projects } from "@/constants";
 import { profile } from "@/constants/profile";
+import { withBasePath } from "@/lib/basePath";
 import { homeJsonLd } from "@/lib/seo";
-import { gsap, getScrollSmoother, ScrollTrigger } from "@/lib/gsap";
+import { gsap, ScrollTrigger } from "@/lib/gsap";
 import "@/sections/Home/Home.css";
 import "./views.css";
+
+const introHighlightSources = [
+  "/project-assets/blanx/ai-builder.png",
+  "/project-assets/blanx/signin.png",
+  "/project-assets/blanx/orders.png",
+  "/project-assets/seedinov/hero.jpg",
+  "/project-assets/this-is-digital/case-studies.png",
+  "/project-assets/this-is-digital/sub-hero-section.png",
+  "/project-assets/this-is-digital/thumbnail.png",
+];
+
+const introHighlights = introHighlightSources.slice(0, 8).map((src) => ({
+  src: withBasePath(src),
+}));
 
 export default function HomeView() {
   const introSectionRef = useRef(null);
@@ -22,7 +37,16 @@ export default function HomeView() {
     const circle = circleRef.current;
     if (!section || !circle) return;
 
-    const getPillStartWidth = () => circle.offsetHeight;
+    const readSquareSize = () => {
+      const height = circle.style.height;
+      const width = circle.style.width;
+      circle.style.height = "";
+      circle.style.width = "";
+      const size = circle.getBoundingClientRect().height;
+      circle.style.height = height;
+      circle.style.width = width;
+      return size;
+    };
 
     const getPillMaxWidth = () => {
       const viewportMax = window.innerWidth * 0.8;
@@ -32,21 +56,103 @@ export default function HomeView() {
       return Math.min(viewportMax, containerWidth);
     };
 
+    const getFrameSize = () => {
+      const square = readSquareSize();
+      const width = Math.min(getPillMaxWidth(), square * (16 / 9));
+      return { width, height: width * (9 / 16) };
+    };
+
+    const getCenterShift = () => {
+      const frame = getFrameSize();
+      const parent = circle.parentElement;
+      if (!parent) return 0;
+
+      const parentRect = parent.getBoundingClientRect();
+      const parentStyle = getComputedStyle(parent);
+      const paddingLeft = parseFloat(parentStyle.paddingLeft) || 0;
+      const paddingRight = parseFloat(parentStyle.paddingRight) || 0;
+      const contentWidth = parentRect.width - paddingLeft - paddingRight;
+      const marginRight = parseFloat(getComputedStyle(circle).marginRight) || 0;
+      const layoutLeft = parentRect.left + paddingLeft + contentWidth - marginRight - frame.width;
+
+      return window.innerWidth / 2 - (layoutLeft + frame.width / 2);
+    };
+
     const ctx = gsap.context(() => {
-      gsap.fromTo(
-        circle,
-        { width: getPillStartWidth },
-        {
-          width: () => Math.max(getPillStartWidth(), getPillMaxWidth()),
-          ease: "none",
-          scrollTrigger: {
-            trigger: section,
-            start: "top 60%",
-            end: "top 10%",
-            scrub: true,
-            invalidateOnRefresh: true,
-          },
+      const slides = gsap.utils.toArray(".home-intro-slide", circle);
+      const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      if (slides[0]) gsap.set(slides[0], { autoAlpha: 1, zIndex: 1 });
+
+      if (!reduce && slides.length > 1) {
+        const hold = 1.7;
+        const fade = 0.65;
+        const loop = slides.length * hold;
+        const slideshow = gsap.timeline({ repeat: -1 });
+
+        slides.forEach((slide, index) => {
+          const at = index * hold;
+
+          if (index === 0) {
+            slideshow.set(slide, { autoAlpha: 1, zIndex: 1 }, 0);
+          } else {
+            slideshow.set(slide, { zIndex: index + 1 }, at);
+            slideshow.fromTo(
+              slide,
+              { autoAlpha: 0 },
+              { autoAlpha: 1, duration: fade, ease: "sine.out" },
+              at,
+            );
+          }
+
+          slideshow.set(slide, { autoAlpha: 0 }, index === slides.length - 1 ? loop : at + hold + fade);
+        });
+
+        slideshow.set(slides[0], { zIndex: slides.length + 1 }, loop - fade);
+        slideshow.fromTo(
+          slides[0],
+          { autoAlpha: 0 },
+          { autoAlpha: 1, duration: fade, ease: "sine.out", immediateRender: false },
+          loop - fade,
+        );
+      }
+
+      if (reduce) return;
+
+      const timeline = gsap.timeline({
+        scrollTrigger: {
+          trigger: section,
+          start: "top 70%",
+          end: "top 28%",
+          scrub: true,
+          invalidateOnRefresh: true,
         },
+      });
+
+      timeline.fromTo(
+        circle,
+        { width: readSquareSize, height: readSquareSize },
+        {
+          width: () => getFrameSize().width,
+          height: () => getFrameSize().height,
+          ease: "none",
+          duration: 1,
+        },
+        0,
+      );
+
+      timeline.fromTo(
+        circle,
+        { borderRadius: () => `${readSquareSize() / 2}px` },
+        { borderRadius: "0.5rem", ease: "none", duration: 0.5 },
+        0.5,
+      );
+
+      timeline.fromTo(
+        circle,
+        { x: 0 },
+        { x: getCenterShift, ease: "none", duration: 0.5 },
+        0.5,
       );
     }, introSectionRef);
 
@@ -76,7 +182,7 @@ export default function HomeView() {
           <div className="home-hero-main">
             <div className="home-headline-wrap">
               <div className="home-headline-line">
-                <PageTitle title="I engineer" className="home-headline" />
+                <PageTitle title="I build" className="home-headline" />
                 <span className="home-hero-pill page-enter-fade">
                   <img
                     src={profile_picture}
@@ -104,7 +210,13 @@ export default function HomeView() {
 
       <section ref={introSectionRef} className="home-intro-section">
         <div className="section-container home-intro-content">
-          <div ref={circleRef} className="home-intro-circle" aria-hidden="true" />
+          <div ref={circleRef} className="home-intro-circle" aria-hidden="true">
+            {introHighlights.map((image) => (
+              <span key={image.src} className="home-intro-slide">
+                <img src={image.src} alt="" draggable="false" />
+              </span>
+            ))}
+          </div>
           <div className="overflow-hidden home-intro-text-wrap">
             <p className="home-intro-statement page-enter-fade">
              An engineer who speaks fluent design.
