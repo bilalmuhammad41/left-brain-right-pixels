@@ -28,6 +28,9 @@ const introHighlights = introHighlightSources.slice(0, 8).map((src) => ({
   src: withBasePath(src),
 }));
 
+const workCursorArrow =
+  '<svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M9 7h8v8"/></svg>';
+
 export default function HomeView() {
   const introSectionRef = useRef(null);
   const circleRef = useRef(null);
@@ -56,14 +59,10 @@ export default function HomeView() {
       return Math.min(viewportMax, containerWidth);
     };
 
-    const getFrameSize = () => {
-      const square = readSquareSize();
-      const width = Math.min(getPillMaxWidth(), square * (16 / 9));
-      return { width, height: width * (9 / 16) };
-    };
+    const getPillWidth = () => Math.max(readSquareSize(), getPillMaxWidth());
 
     const getCenterShift = () => {
-      const frame = getFrameSize();
+      const width = getPillWidth();
       const parent = circle.parentElement;
       if (!parent) return 0;
 
@@ -73,9 +72,9 @@ export default function HomeView() {
       const paddingRight = parseFloat(parentStyle.paddingRight) || 0;
       const contentWidth = parentRect.width - paddingLeft - paddingRight;
       const marginRight = parseFloat(getComputedStyle(circle).marginRight) || 0;
-      const layoutLeft = parentRect.left + paddingLeft + contentWidth - marginRight - frame.width;
+      const layoutLeft = parentRect.left + paddingLeft + contentWidth - marginRight - width;
 
-      return window.innerWidth / 2 - (layoutLeft + frame.width / 2);
+      return window.innerWidth / 2 - (layoutLeft + width / 2);
     };
 
     const ctx = gsap.context(() => {
@@ -131,21 +130,13 @@ export default function HomeView() {
 
       timeline.fromTo(
         circle,
-        { width: readSquareSize, height: readSquareSize },
+        { width: readSquareSize },
         {
-          width: () => getFrameSize().width,
-          height: () => getFrameSize().height,
+          width: getPillWidth,
           ease: "none",
           duration: 1,
         },
         0,
-      );
-
-      timeline.fromTo(
-        circle,
-        { borderRadius: () => `${readSquareSize() / 2}px` },
-        { borderRadius: "0.5rem", ease: "none", duration: 0.5 },
-        0.5,
       );
 
       timeline.fromTo(
@@ -225,29 +216,57 @@ export default function HomeView() {
         </div>
       </section>
 
-      <section className="section-container home-preview page-enter-fade">
-        <div className="home-preview-list">
-          {featured.map((project, index) => (
-            <TransitionLink
-              key={project.slug}
-              href={`/projects/${project.slug}`}
-              className="home-preview-item"
-            >
-              <span className="home-preview-index">
-                {String(index + 1).padStart(2, "0")}
-              </span>
-              <span className="home-preview-title">
-                <strong>{project.title}</strong>
-                <span className="project-card-dash"> – </span>
-                {project.description}
-              </span>
-            </TransitionLink>
-          ))}
+      <section className="home-work page-enter-fade">
+        <div className="section-container">
+        <p className="section-label">Latest work</p>
+        <div className="home-work-list">
+          {featured.map((project) => {
+            const focus = project.sections?.find((section) => section.type === "text");
+
+            return (
+              <TransitionLink
+                key={project.slug}
+                href={`/projects/${project.slug}`}
+                className="home-work-card"
+                data-cursor="-view"
+                data-cursor-text={workCursorArrow}
+              >
+                <span className="home-work-media">
+                  {project.thumbnail?.src ? (
+                    <img
+                      src={withBasePath(project.thumbnail.src)}
+                      alt={project.thumbnail.alt ?? ""}
+                      draggable="false"
+                    />
+                  ) : null}
+                </span>
+                <span className="home-work-copy">
+                  <span className="home-work-title">{project.title}</span>
+                  <span className="home-work-summary">
+                    {focus?.paragraphs?.[0] ?? project.description}
+                  </span>
+                  <span className="home-work-meta">
+                    <span>
+                      <span className="home-work-meta-label">Year</span>
+                      <span className="home-work-meta-value">{project.year}</span>
+                    </span>
+                    {focus?.label ? (
+                      <span>
+                        <span className="home-work-meta-label">Focus</span>
+                        <span className="home-work-meta-value">{focus.label}</span>
+                      </span>
+                    ) : null}
+                  </span>
+                </span>
+              </TransitionLink>
+            );
+          })}
         </div>
 
         <TransitionLink href="/projects" className="link-arrow">
           View all projects
         </TransitionLink>
+        </div>
       </section>
 
       <Footer />

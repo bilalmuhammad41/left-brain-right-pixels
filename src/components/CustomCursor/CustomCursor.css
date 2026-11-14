@@ -22,6 +22,30 @@
   background: var(--text);
 }
 
+.mf-cursor.-view {
+  mix-blend-mode: normal;
+  color: var(--primary);
+}
+
+.mf-cursor.-view:before,
+.mf-cursor.-view.-pointer:before,
+.mf-cursor.-view.-text:before,
+.mf-cursor.-view.-text.-active:before {
+  background: var(--primary);
+  opacity: 1;
+  transform: scale(1.85);
+}
+
+.mf-cursor.-view .mf-cursor-text {
+  color: var(--dark-color);
+}
+
+.mf-cursor.-view .mf-cursor-text svg {
+  display: block;
+  width: 2rem;
+  height: 2rem;
+}
+
 .mf-cursor-text {
   color: var(--bg);
   font-size: 0.75rem;

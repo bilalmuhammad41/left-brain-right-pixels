@@ -75,6 +75,7 @@ Declare behavior on HTML elements. Parsed by [Cuberto Mouse Follower](https://gi
 Custom states in `src/components/CustomCursor/CustomCursor.css`:
 
 - `-exclusion` — mix-blend-mode exclusion (used on links)
+- `-view` — enlarged primary cursor with a diagonal arrow, no blend (home project cards)
 - `-menu` / `-menu-mobile` — enlarged cursor for nav menu buttons
 
 ### Cursor CSS classes
