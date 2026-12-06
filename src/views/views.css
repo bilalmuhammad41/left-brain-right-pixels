@@ -131,9 +131,22 @@
   align-items: stretch;
 }
 
-.home-service-title {
+.home-service-title.page-title {
+  justify-content: flex-start;
+  text-align: left;
+  width: 100%;
+  margin: 0;
   font: var(--type-display-xl);
   letter-spacing: var(--type-display-xl-tracking);
+  line-height: 0.95;
+}
+
+.home-service-title .page-title-letter {
+  padding-bottom: 0.145em;
+}
+
+.home-service-title .page-title-word {
+  line-height: 0.85;
 }
 
 .home-service-desc {
@@ -151,6 +164,7 @@
   max-width: clamp(18rem, 36vw, 34rem);
   aspect-ratio: 1;
   border-radius: 1.4rem;
+  will-change: transform;
 }
 
 .home-service-media img {

@@ -86,7 +86,7 @@ export const sitePages = {
     markdown: "llm/projects.md",
     title: "Work",
     description:
-      "Selected interface work by Muhammad Bilal, a software engineer who designs and builds the product.",
+      "A curated collection of projects across  web design, development, and product design. Each project here represents a specific brief, a specific challenge, and a specific outcome.",
     changeFrequency: "monthly",
     priority: 0.8,
   },
@@ -114,7 +114,7 @@ export const servicesIntro =
   "Muhammad Bilal specializes in software engineering for travel and aviation products, and in UI/UX workflow design. He is a software engineer with a design practice: design thinking up front, then a reliable interface in code.";
 
 export const projectsIntro =
-  "Selected interface work. Each piece is designed and built by Muhammad Bilal, a software engineer with a design practice.";
+  "A curated collection of projects across  web design, development, and product design. Each project here represents a specific brief, a specific challenge, and a specific outcome.";
 
 export const blogIntro =
   "Notes on interface craft, motion, and frontend engineering from Muhammad Bilal.";

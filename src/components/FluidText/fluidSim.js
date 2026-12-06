@@ -347,6 +347,5 @@ export class FluidSim {
   dispose() {
     this.freeTargets();
     this.gl.deleteTexture(this.maskTex);
-    this.gl.getExtension("WEBGL_lose_context")?.loseContext();
   }
 }

@@ -1,5 +1,5 @@
 import { blogPosts } from "@/constants/blog";
-import { blogIntro } from "@/constants/profile";
+import Footer from "@/components/Footer/Footer";
 import JsonLd from "@/components/JsonLd/JsonLd";
 import PageTitle from "@/components/PageTransition/PageTitle";
 import TransitionLink from "@/components/PageTransition/TransitionLink";
@@ -18,7 +18,6 @@ export default function BlogView() {
         </div>
 
         <div className="page-enter-fade">
-        <p className="page-lead">{blogIntro}</p>
         <div className="blog-list">
           {blogPosts.map((post) => (
             <article key={post.slug} className="blog-card">
@@ -37,6 +36,8 @@ export default function BlogView() {
         </TransitionLink>
         </div>
       </section>
+
+      <Footer />
     </div>
   );
 }

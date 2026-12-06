@@ -47,8 +47,8 @@
 }
 
 .home-hero-dot {
-  width: 0.45em;
-  height: 0.45em;
+  width: 0.68em;
+  height: 0.68em;
   border-radius: 50%;
   background-color: var(--text);
   flex-shrink: 0;
@@ -128,10 +128,8 @@
 }
 
 .home-hero-summary {
-  max-width: 28rem;
+  max-width: 35rem;
   margin: 0;
-  font: var(--type-body-medium);
-  letter-spacing: var(--type-body-medium-tracking);
   color: var(--text-muted);
 }
 
@@ -284,10 +282,23 @@
   width: 100%;
 }
 
+.home-intro-heading {
+  text-transform: uppercase;
+  color: var(--text-muted);
+  opacity: 0.7;
+  margin: 0 0 clamp(1rem, 2.5vw, 1.5rem);
+}
+
 .home-intro-statement {
   width: 100%;
   font: var(--type-display-medium);
   letter-spacing: var(--type-display-medium-tracking);
+}
+
+.home-intro-statement-highlighted {
+  font: var(--type-display-medium);
+  letter-spacing: var(--type-display-medium-tracking);
+  color: var(--primary);
 }
 
 .delay-200 {

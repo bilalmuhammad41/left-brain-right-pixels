@@ -118,6 +118,7 @@ export default function FluidText({ text, className = "" }) {
     const io = new IntersectionObserver(([entry]) => {
       visible = entry.isIntersecting;
       if (visible) {
+        sim.render(); // the drawing buffer can be dropped while the page is hidden
         if (performance.now() < activeUntil) wake();
       } else if (raf) {
         cancelAnimationFrame(raf);

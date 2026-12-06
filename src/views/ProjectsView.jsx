@@ -1,5 +1,5 @@
 import { projects } from "@/constants";
-import { projectsIntro } from "@/constants/profile";
+import Footer from "@/components/Footer/Footer";
 import JsonLd from "@/components/JsonLd/JsonLd";
 import PageTitle from "@/components/PageTransition/PageTitle";
 import TransitionLink from "@/components/PageTransition/TransitionLink";
@@ -20,7 +20,6 @@ export default function ProjectsView() {
         </div>
 
         <div className="page-enter-fade">
-          <p className="page-lead">{projectsIntro}</p>
           <div className="projects-list">
             {projects.map((project, index) => (
               <TransitionLink
@@ -66,6 +65,8 @@ export default function ProjectsView() {
           </div>
         </div>
       </section>
+
+      <Footer />
     </div>
   );
 }

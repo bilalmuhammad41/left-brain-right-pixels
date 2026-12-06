@@ -1,4 +1,4 @@
-import { gsap } from "@/lib/gsap";
+import { gsap, ScrollTrigger } from "@/lib/gsap";
 
 export const splitTitleLetters = (title) => title.split("");
 
@@ -17,8 +17,17 @@ function getFadeTargets(rootEl) {
   return Array.from(rootEl.querySelectorAll(".page-enter-fade"));
 }
 
+/** Titles inside a `[data-scroll-reveal]` container are revealed on scroll, not on page enter. */
+function notScrollRevealed(rootEl) {
+  return (el) => {
+    const container = el.closest("[data-scroll-reveal]");
+    return !container || container === rootEl || !rootEl.contains(container);
+  };
+}
+
 function getTitleLetters(rootEl) {
-  return rootEl?.querySelectorAll(".page-title-letter") ?? [];
+  if (!rootEl) return [];
+  return Array.from(rootEl.querySelectorAll(".page-title-letter")).filter(notScrollRevealed(rootEl));
 }
 
 export const TYPE_CHAR_DURATION = 0.04;
@@ -102,10 +111,12 @@ function preparePageEnter(contentEl, rootEl) {
   });
 }
 
-function animateTitleStagger(rootEl, timeline, position) {
-  let words = rootEl?.querySelectorAll(".page-title-word");
-  if (!words || !words.length) {
-    words = rootEl?.querySelectorAll(".page-title > span");
+export function animateTitleStagger(rootEl, timeline, position) {
+  if (!rootEl) return;
+  const keep = notScrollRevealed(rootEl);
+  let words = Array.from(rootEl.querySelectorAll(".page-title-word")).filter(keep);
+  if (!words.length) {
+    words = Array.from(rootEl.querySelectorAll(".page-title > span")).filter(keep);
   }
 
   if (!words || !words.length) {
@@ -147,6 +158,22 @@ function animateTitleStagger(rootEl, timeline, position) {
       `${labelName}+=${wordDelay}`
     );
   });
+}
+
+/**
+ * Plays a one-shot timeline when `trigger` scrolls into view. `build(timeline)` must populate
+ * the timeline first: an empty one keeps end at 0 and breaks ScrollTrigger refreshes.
+ */
+export function revealOnScroll(trigger, build, start = "top 80%") {
+  const timeline = gsap.timeline({ paused: true });
+  build(timeline);
+  ScrollTrigger.create({
+    trigger,
+    start,
+    animation: timeline,
+    toggleActions: "play none none none",
+  });
+  return timeline;
 }
 
 function animateBodyFadeIn(rootEl, timeline, position) {
