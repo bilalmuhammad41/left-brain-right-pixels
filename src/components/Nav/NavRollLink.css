@@ -21,8 +21,8 @@
 .nav-roll-link__text {
   display: block;
   height: 1.25em;
-  font-size: clamp(0.875rem, 1.5vw, 1.0625rem);
-  font-weight: 500;
-  letter-spacing: 0.03em;
+  font: var(--type-body-large);
+  line-height: 1.25; /* keep the roll mask aligned with the 1.25em slot */
+  letter-spacing: var(--type-label-large-tracking);
   white-space: nowrap;
 }

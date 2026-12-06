@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react";
 import { preloadAssets } from "@/lib/preloadAssets";
+import Typography from "@/components/Typography/Typography";
 import "./SplashScreen.css";
 
 const MIN_SPLASH_MS = 900;
@@ -52,13 +53,13 @@ const SplashScreen = ({ setIsLoading }) => {
         className={`${active ? "splash-visible" : "splash-not-visible"} splash-panel`}
       >
         <div className="m-auto flex w-[320px] items-center loader">
-          <h2 className="text-[1.125rem] font-semibold">Muhammad Bilal</h2>
+          <Typography variant="title-medium" as="h2">Muhammad Bilal</Typography>
           <span className="splash-track">
             <span className="splash-track-fill" style={barWidth} />
           </span>
-          <h2 className="text-[1.125rem] font-semibold tabular-nums">
+          <Typography variant="title-medium" as="h2" className="tabular-nums">
             {percentage}%
-          </h2>
+          </Typography>
         </div>
       </div>
     </div>

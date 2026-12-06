@@ -64,10 +64,9 @@
 }
 
 .project-card-index {
-  font-size: clamp(2rem, 5vw, 4rem);
-  font-weight: 600;
+  font: var(--type-display-small);
+  letter-spacing: var(--type-display-small-tracking);
   color: var(--text-dim);
-  letter-spacing: -0.02em;
 }
 
 .project-card-info {
@@ -77,9 +76,8 @@
 }
 
 .project-card-title {
-  font-size: clamp(1.125rem, 2.5vw, 1.75rem);
-  font-weight: 500;
-  line-height: 1.35;
+  font: var(--type-headline-small);
+  letter-spacing: var(--type-headline-small-tracking);
   color: var(--text);
 }
 
@@ -93,11 +91,10 @@
 }
 
 .project-card-year {
-  font-size: 0.875rem;
-  font-weight: 600;
+  font: var(--type-label-large);
+  letter-spacing: var(--type-label-large-tracking);
   color: var(--text-muted);
   text-transform: uppercase;
-  letter-spacing: 0.05em;
 }
 
 .projects-footer {

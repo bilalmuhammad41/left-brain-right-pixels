@@ -7,10 +7,8 @@
 .project-detail-kicker.page-title {
   justify-content: flex-start;
   margin: 0 0 0.85rem;
-  font-size: clamp(0.95rem, 1.15vw, 1.125rem);
-  font-weight: 400;
-  line-height: 1.2;
-  letter-spacing: 0;
+  font: var(--type-body-large);
+  letter-spacing: var(--type-body-large-tracking);
   text-align: left;
 }
 
@@ -18,10 +16,8 @@
   justify-content: flex-start;
   max-width: 11em;
   margin: 0;
-  font-size: clamp(2.6rem, 5.6vw, 5rem);
-  font-weight: 500;
-  line-height: 0.98;
-  letter-spacing: -0.03em;
+  font: var(--type-display-large);
+  letter-spacing: var(--type-display-large-tracking);
   text-align: left;
 }
 
@@ -81,10 +77,8 @@
 
 .project-detail-mark {
   padding-inline: 1.5rem;
-  font-size: clamp(2rem, 5vw, 4.5rem);
-  font-weight: 500;
-  line-height: 0.95;
-  letter-spacing: -0.04em;
+  font: var(--type-display-large);
+  letter-spacing: var(--type-display-large-tracking);
   text-align: center;
   color: var(--text-dim);
 }
@@ -108,10 +102,8 @@
 
 .project-detail-display {
   max-width: 10em;
-  font-size: clamp(2.4rem, 5vw, 4.5rem);
-  font-weight: 500;
-  line-height: 0.98;
-  letter-spacing: -0.035em;
+  font: var(--type-display-large);
+  letter-spacing: var(--type-display-large-tracking);
 }
 
 .project-detail-rule {
@@ -136,19 +128,15 @@
 }
 
 .project-detail-label {
-  font-size: 0.72rem;
-  font-weight: 500;
-  line-height: 1.35;
-  letter-spacing: 0.08em;
+  font: var(--type-label-medium);
+  letter-spacing: var(--type-label-medium-tracking);
   text-transform: uppercase;
 }
 
 .project-detail-copy {
   max-width: 34rem;
-  font-size: clamp(1.05rem, 1.5vw, 1.3rem);
-  font-weight: 400;
-  line-height: 1.35;
-  letter-spacing: 0.01em;
+  font: var(--type-body-large);
+  letter-spacing: var(--type-body-large-tracking);
 }
 
 .project-detail-copy p + p {
@@ -162,9 +150,6 @@
 }
 
 .project-detail-launch {
-  font-size: 1rem;
-  font-weight: 500;
-  letter-spacing: 0;
   text-transform: none;
   transform: translate3d(0, 120%, 0);
 }
@@ -221,10 +206,8 @@
 .project-detail-caption {
   max-width: 22rem;
   margin-top: 0.9rem;
-  font-size: clamp(1rem, 1.35vw, 1.2rem);
-  font-weight: 500;
-  line-height: 1.35;
-  letter-spacing: -0.015em;
+  font: var(--type-title-medium);
+  letter-spacing: var(--type-title-medium-tracking);
 }
 
 .project-detail-next {
@@ -250,10 +233,9 @@
 }
 
 .project-detail-next-item {
-  font-size: clamp(3rem, 8vw, 7.5rem);
-  font-weight: 500;
+  font: var(--type-display-xl);
+  letter-spacing: var(--type-display-xl-tracking);
   line-height: 0.9;
-  letter-spacing: -0.045em;
   white-space: nowrap;
 }
 

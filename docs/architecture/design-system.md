@@ -38,14 +38,35 @@ Semantic tokens, typography, breakpoints, and interaction attributes. Source of 
 
 ## Typography
 
-| Role | Font | Weight | Notes |
-|------|------|--------|-------|
-| Body | DM Sans | 400–900 | All weights in `public/fonts/DMSans/` |
-| Section label | DM Sans | 600 | `.section-label`, uppercase, tracked |
-| Section heading | DM Sans | 600 | `.section-heading`, clamp sizing |
-| Page title | DM Sans | — | `.page-title` via `PageTitle` component |
+Font: DM Sans (`--font-sans`), weights in `public/fonts/DMSans/`. No separate display font is active despite Gilroy files in `public/`.
 
-No separate display font is active despite Gilroy files in `public/`.
+All type uses the [Material Design 3 type scale](https://m3.material.io/styles/typography/type-scale-tokens). Never set `font-size` / `font-weight` / `line-height` / `letter-spacing` by hand.
+
+| Role | Variants (large / medium / small) |
+|------|-----------------------------------|
+| Display | `display-large` 57/64, `display-medium` 45/52, `display-small` 36/44 |
+| Headline | `headline-large` 32/40, `headline-medium` 28/36, `headline-small` 24/32 |
+| Title | `title-large` 22/28, `title-medium` 16/24, `title-small` 14/20 |
+| Label | `label-large` 14/20, `label-medium` 12/16, `label-small` 11/16 |
+| Body | `body-large` 16/24, `body-medium` 14/20, `body-small` 12/16 |
+| Extension | `display-xl` (responsive, up to 120px) for oversized editorial type |
+
+Tokens live in `globals.css` as `--type-{role}-{size}` (font shorthand) and `--type-{role}-{size}-tracking`.
+
+Usage:
+
+```jsx
+<Typography variant="headline-small" as="h2">Title</Typography>
+```
+
+```css
+.my-label {
+  font: var(--type-label-large);
+  letter-spacing: var(--type-label-large-tracking);
+}
+```
+
+Or add the `.type-label-large` class directly to an element. `text-transform` and color stay in component CSS.
 
 ## Breakpoints
 
@@ -75,6 +96,7 @@ Declare behavior on HTML elements. Parsed by [Cuberto Mouse Follower](https://gi
 Custom states in `src/components/CustomCursor/CustomCursor.css`:
 
 - `-exclusion` — mix-blend-mode exclusion (used on links)
+- `-view` — enlarged primary cursor with a diagonal arrow, no blend (home project cards)
 - `-menu` / `-menu-mobile` — enlarged cursor for nav menu buttons
 
 ### Cursor CSS classes

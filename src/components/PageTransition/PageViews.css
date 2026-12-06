@@ -29,10 +29,10 @@
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  font-size: clamp(2.5rem, 12vw, 11rem);
+  font: var(--type-display-xl);
   font-weight: 900;
   line-height: 1.2;
-  letter-spacing: 0em;
+  letter-spacing: 0;
   text-align: center;
 }
 
@@ -58,6 +58,10 @@
 
 .page-view .page-title-letter {
   transform: translate3d(0, 100%, 0);
+}
+
+.page-view .page-enter-pill {
+  clip-path: inset(50% 100% 50% 0 round 999px);
 }
 
 .page-view .page-enter-fade {

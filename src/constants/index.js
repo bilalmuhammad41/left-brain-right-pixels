@@ -5,6 +5,7 @@ const projects = [
     title: "BLANX",
     slug: "blanx",
     description: "Custom apparel shop with a generative art studio built in",
+    industry: "Ecommerce",
     link: "https://blanx.vercel.app/",
     year: "2024",
     thumbnail: {
@@ -92,6 +93,7 @@ const projects = [
     title: "LINKLATER",
     slug: "linklater",
     description: "A one-page way to ask a friend out, built around Richard Linklater",
+    industry: "Consumer",
     link: "https://linklater.vercel.app/",
     year: "2024",
     thumbnail: {
@@ -159,6 +161,7 @@ const projects = [
     title: "SMARTCHOICE",
     slug: "smartchoice",
     description: "Insurance comparison for car, bike, health, and travel cover in Pakistan",
+    industry: "Insurance",
     link: "https://smartchoice.pk/",
     year: "2024",
     thumbnail: {
@@ -213,6 +216,7 @@ const projects = [
     title: "SEEDINOV",
     slug: "seedinov",
     description: "Studio site for custom software, AI products, and shipped case studies",
+    industry: "Technology",
     link: "https://www.seedinov.com/",
     year: "2024",
     thumbnail: {
@@ -261,6 +265,7 @@ const projects = [
     title: "THIS IS DIGITAL",
     slug: "this-is-digital",
     description: "A digital agency landing page recreation",
+    industry: "Agency",
     link: "https://bilalmuhammad41.github.io/this-is-digital-replica/",
     year: "2022",
     thumbnail: {
@@ -340,6 +345,7 @@ const projects = [
     title: "HOO BANK",
     slug: "hoo-bank",
     description: "Modern fintech landing page with clean UI patterns",
+    industry: "Fintech",
     link: "https://bilalmuhammad41.github.io/fintech_website/",
     year: "2022",
     hidden: true,
@@ -415,6 +421,7 @@ const projects = [
     title: "NIKE",
     slug: "nike",
     description: "Bold product landing page with dynamic layout",
+    industry: "Retail",
     link: "https://bilalmuhammad41.github.io/Nike-LandingPage/",
     year: "2022",
     hidden: true,
@@ -527,4 +534,36 @@ const skills = [
   },
 ];
 
-export { projects, NavItems, MobileNavItems, skills, socials };
+// Placeholder images — swap `media` for gif/video later.
+const services = [
+  {
+    title: "Software Engineering",
+    description:
+      "Scalable, maintainable front-end and full-stack systems, built to ship fast and stay clean as products grow.",
+    color: "#cfe3ff",
+    media: "/project-assets/blanx/ai-builder.png",
+  },
+  {
+    title: "Design Systems",
+    description:
+      "Component libraries and tokens that keep teams consistent, speed up delivery and make white-labelling painless.",
+    color: "#e4d6ff",
+    media: "/project-assets/blanx/signin.png",
+  },
+  {
+    title: "Motion & Interaction",
+    description:
+      "GSAP-driven transitions and micro-interactions that give interfaces rhythm, feedback and personality.",
+    color: "#ffd9e0",
+    media: "/project-assets/this-is-digital/sub-hero-section.png",
+  },
+  {
+    title: "Product Strategy",
+    description:
+      "Turning fuzzy goals into clear scope, priorities and flows, so the right thing gets built first.",
+    color: "#d5f2dc",
+    media: "/project-assets/this-is-digital/case-studies.png",
+  },
+];
+
+export { projects, NavItems, MobileNavItems, skills, socials, services };

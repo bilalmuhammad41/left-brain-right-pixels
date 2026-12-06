@@ -2,6 +2,7 @@ import { SITE_URL, markdownUrl, profile } from "@/constants/profile";
 import { withBasePath } from "@/lib/basePath";
 import { getFontFacesCSS } from "@/lib/fontFaces";
 import "./globals.css";
+import "@/components/Typography/Typography.css";
 
 export const metadata = {
   metadataBase: new URL(SITE_URL),

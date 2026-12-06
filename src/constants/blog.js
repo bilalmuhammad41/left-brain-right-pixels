@@ -1,6 +1,8 @@
 const blogPosts = [
   {
     slug: "building-emotional-sites",
+    image: "/project-assets/this-is-digital/thumbnail.png", // placeholder
+    readTime: "5 min read",
     title: "How to Cook an Emotional Site",
     category: "Web Development",
     tag: "Design Course",
@@ -10,6 +12,8 @@ const blogPosts = [
   },
   {
     slug: "ui-ux-frontend",
+    image: "/project-assets/blanx/orders.png", // placeholder
+    readTime: "5 min read",
     title: "How to Make UI/UX Website // Frontend development",
     category: "Frontend development",
     tag: "Design Course",
@@ -19,6 +23,8 @@ const blogPosts = [
   },
   {
     slug: "custom-cursor-effects",
+    image: "/project-assets/seedinov/hero.jpg", // placeholder
+    readTime: "5 min read",
     title: "Custom Cursor Follower",
     category: "Dev Source",
     tag: "Dev Source",

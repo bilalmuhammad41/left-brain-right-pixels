@@ -21,6 +21,9 @@ import "./views.css";
 // `.project-detail-frame-media { inset }` in ProjectDetailView.css.
 const PARALLAX_RANGE = 5;
 
+const nextCursorArrow =
+  '<svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M9 7h8v8"/></svg>';
+
 function RevealWords({ text }) {
   const words = text.trim().split(/\s+/);
 
@@ -335,6 +338,8 @@ export default function ProjectDetailView({ project }) {
           href={getProjectDetailSlug(next)}
           className="project-detail-next"
           aria-label={`Next project: ${next.title}`}
+          data-cursor="-view"
+          data-cursor-text={nextCursorArrow}
         >
           <div className="project-detail-next-track">
             <NextReel />
