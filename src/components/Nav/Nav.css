@@ -4,7 +4,7 @@
   left: 0;
   right: 0;
   z-index: 50;
-  background: var(--bg);
+  background: transparent;
 }
 
 .nav-inner {

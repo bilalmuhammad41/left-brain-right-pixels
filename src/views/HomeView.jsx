@@ -6,7 +6,8 @@ import JsonLd from "@/components/JsonLd/JsonLd";
 import PageTitle from "@/components/PageTransition/PageTitle";
 import Footer from "@/components/Footer/Footer";
 import TransitionLink from "@/components/PageTransition/TransitionLink";
-import { projects } from "@/constants";
+import { projects, services } from "@/constants";
+import { blogPosts } from "@/constants/blog";
 import { profile } from "@/constants/profile";
 import { withBasePath } from "@/lib/basePath";
 import { homeJsonLd } from "@/lib/seo";
@@ -156,6 +157,29 @@ export default function HomeView() {
     };
   }, []);
   const featured = projects.slice(0, 3);
+  const servicesRef = useRef(null);
+
+  useEffect(() => {
+    const root = servicesRef.current;
+    if (!root || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    // Very subtle parallax: image drifts inside its overflow-hidden square.
+    const ctx = gsap.context(() => {
+      gsap.utils.toArray(".home-service", root).forEach((panel) => {
+        gsap.fromTo(
+          panel.querySelector(".home-service-media img"),
+          { yPercent: -4 },
+          {
+            yPercent: 4,
+            ease: "none",
+            scrollTrigger: { trigger: panel, start: "top bottom", end: "bottom top", scrub: true },
+          },
+        );
+      });
+    }, root);
+
+    return () => ctx.revert();
+  }, []);
 
   return (
     <div className="view-page">
@@ -216,6 +240,7 @@ export default function HomeView() {
         </div>
       </section>
 
+      {/* Projects section — temporarily disabled
       <section className="home-work page-enter-fade">
         <div className="section-container">
         <p className="section-label">Latest work</p>
@@ -266,6 +291,54 @@ export default function HomeView() {
         <TransitionLink href="/projects" className="link-arrow">
           View all projects
         </TransitionLink>
+        </div>
+      </section>
+      */}
+
+      <section ref={servicesRef} className="home-services">
+        {services.map((service, index) => (
+          <article
+            key={service.title}
+            className={`home-service${index % 2 ? " reverse" : ""}`}
+            style={{ backgroundColor: service.color }}
+            data-cursor="-view"
+            data-cursor-text={workCursorArrow}
+          >
+            <div className="section-container home-service-inner">
+              <div className="home-service-copy">
+                <h2 className="home-service-title">{service.title}</h2>
+                <p className="home-service-desc">{service.description}</p>
+              </div>
+              <div className="home-service-media">
+                <img src={withBasePath(service.media)} alt="" draggable="false" />
+              </div>
+            </div>
+          </article>
+        ))}
+      </section>
+
+      <section className="home-blog">
+        <div className="section-container">
+          <h2 className="section-heading">Case Studies</h2>
+        </div>
+        <div className="section-container home-blog-list">
+          {blogPosts.slice(0, 3).map((post) => (
+            <TransitionLink
+              key={post.slug}
+              href="/blog"
+              className="home-blog-card"
+              data-cursor="-view"
+              data-cursor-text={workCursorArrow}
+            >
+              <span className="home-blog-media">
+                <img src={withBasePath(post.image)} alt="" draggable="false" />
+              </span>
+              <span className="home-blog-meta">
+                {post.category} <i aria-hidden="true" /> {post.readTime}
+              </span>
+              <span className="home-blog-title">{post.title}</span>
+            </TransitionLink>
+          ))}
         </div>
       </section>
 
