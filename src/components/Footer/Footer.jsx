@@ -1,6 +1,6 @@
 "use client";
 
-import Logo from "@/components/Logo/Logo";
+import FluidText from "@/components/FluidText/FluidText";
 import TransitionLink from "@/components/PageTransition/TransitionLink";
 import Typography from "@/components/Typography/Typography";
 import { NavItems } from "@/constants";
@@ -13,8 +13,6 @@ const siteLabel = SITE_URL.replace(/^https?:\/\//, "");
 export default function Footer() {
   return (
     <footer className="site-footer">
-      <Logo className="site-footer-mark" />
-
       <div className="section-container site-footer-inner">
         <Typography variant="label-medium" as="p" className="site-footer-kicker">
           <span className="site-footer-dot" aria-hidden="true" />
@@ -78,6 +76,8 @@ export default function Footer() {
             </svg>
           </button>
         </div>
+
+        <FluidText text="M.Bilal" className="site-footer-fluid" />
 
         <div className="site-footer-bar">
           <span>© {new Date().getFullYear()} {profile.name}</span>
