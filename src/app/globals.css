@@ -21,11 +21,56 @@
   --mobile-menu-border: rgba(0, 0, 0, 0.1);
   --section-padding: clamp(1.25rem, 4vw, 3rem);
   --max-width: 1700px;
+
+  /* Typography — Material Design 3 type scale
+     https://m3.material.io/styles/typography/type-scale-tokens
+     font shorthand: weight size/line-height family. Tracking is a separate token.
+     Consume via <Typography variant="…" /> or the .type-* classes. */
+  --font-sans: "DM Sans", sans-serif;
+
+  --type-display-large: 400 3.5625rem/4rem var(--font-sans);
+  --type-display-large-tracking: -0.25px;
+  --type-display-medium: 400 2.8125rem/3.25rem var(--font-sans);
+  --type-display-medium-tracking: 0;
+  --type-display-small: 400 2.25rem/2.75rem var(--font-sans);
+  --type-display-small-tracking: 0;
+
+  --type-headline-large: 400 2rem/2.5rem var(--font-sans);
+  --type-headline-large-tracking: 0;
+  --type-headline-medium: 400 1.75rem/2.25rem var(--font-sans);
+  --type-headline-medium-tracking: 0;
+  --type-headline-small: 400 1.5rem/2rem var(--font-sans);
+  --type-headline-small-tracking: 0;
+
+  --type-title-large: 400 1.375rem/1.75rem var(--font-sans);
+  --type-title-large-tracking: 0;
+  --type-title-medium: 500 1rem/1.5rem var(--font-sans);
+  --type-title-medium-tracking: 0.15px;
+  --type-title-small: 500 0.875rem/1.25rem var(--font-sans);
+  --type-title-small-tracking: 0.1px;
+
+  --type-label-large: 500 0.875rem/1.25rem var(--font-sans);
+  --type-label-large-tracking: 0.1px;
+  --type-label-medium: 500 0.75rem/1rem var(--font-sans);
+  --type-label-medium-tracking: 0.5px;
+  --type-label-small: 500 0.6875rem/1rem var(--font-sans);
+  --type-label-small-tracking: 0.5px;
+
+  --type-body-large: 400 1rem/1.5rem var(--font-sans);
+  --type-body-large-tracking: 0.5px;
+  --type-body-medium: 400 0.875rem/1.25rem var(--font-sans);
+  --type-body-medium-tracking: 0.25px;
+  --type-body-small: 400 0.75rem/1rem var(--font-sans);
+  --type-body-small-tracking: 0.4px;
+
+  /* Project extension above MD3 display-large, for oversized editorial type. */
+  --type-display-xl: 500 clamp(2.5rem, 8vw, 7.5rem)/1 var(--font-sans);
+  --type-display-xl-tracking: -0.03em;
 }
 
 *, body, html {
   box-sizing: border-box;
-  font-family: "DM Sans", sans-serif;
+  font-family: var(--font-sans);
   margin: 0;
   padding: 0;
 }
@@ -74,19 +119,16 @@ body {
 }
 
 .section-label {
-  font-size: clamp(0.75rem, 1.5vw, 0.875rem);
-  font-weight: 600;
+  font: var(--type-label-large);
+  letter-spacing: var(--type-label-large-tracking);
   color: var(--text-muted);
   text-transform: uppercase;
-  letter-spacing: 0.05em;
   margin-bottom: 1.5rem;
 }
 
 .section-heading {
-  font-size: clamp(2rem, 5vw, 3.5rem);
-  font-weight: 600;
-  line-height: 1.1;
-  letter-spacing: -0.02em;
+  font: var(--type-display-medium);
+  letter-spacing: var(--type-display-medium-tracking);
   margin-bottom: clamp(2rem, 5vw, 4rem);
 }
 
@@ -117,10 +159,9 @@ body {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  font-size: clamp(0.875rem, 1.5vw, 1rem);
-  font-weight: 600;
+  font: var(--type-label-large);
+  letter-spacing: var(--type-label-large-tracking);
   text-transform: uppercase;
-  letter-spacing: 0.03em;
   transition: gap 300ms cubic-bezier(0.25, 1.08, 0.68, 0.98);
 }
 

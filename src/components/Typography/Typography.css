@@ -1,0 +1,22 @@
+/* MD3 type scale classes. Tokens live in globals.css. */
+.type-display-xl { font: var(--type-display-xl); letter-spacing: var(--type-display-xl-tracking); }
+
+.type-display-large { font: var(--type-display-large); letter-spacing: var(--type-display-large-tracking); }
+.type-display-medium { font: var(--type-display-medium); letter-spacing: var(--type-display-medium-tracking); }
+.type-display-small { font: var(--type-display-small); letter-spacing: var(--type-display-small-tracking); }
+
+.type-headline-large { font: var(--type-headline-large); letter-spacing: var(--type-headline-large-tracking); }
+.type-headline-medium { font: var(--type-headline-medium); letter-spacing: var(--type-headline-medium-tracking); }
+.type-headline-small { font: var(--type-headline-small); letter-spacing: var(--type-headline-small-tracking); }
+
+.type-title-large { font: var(--type-title-large); letter-spacing: var(--type-title-large-tracking); }
+.type-title-medium { font: var(--type-title-medium); letter-spacing: var(--type-title-medium-tracking); }
+.type-title-small { font: var(--type-title-small); letter-spacing: var(--type-title-small-tracking); }
+
+.type-label-large { font: var(--type-label-large); letter-spacing: var(--type-label-large-tracking); }
+.type-label-medium { font: var(--type-label-medium); letter-spacing: var(--type-label-medium-tracking); }
+.type-label-small { font: var(--type-label-small); letter-spacing: var(--type-label-small-tracking); }
+
+.type-body-large { font: var(--type-body-large); letter-spacing: var(--type-body-large-tracking); }
+.type-body-medium { font: var(--type-body-medium); letter-spacing: var(--type-body-medium-tracking); }
+.type-body-small { font: var(--type-body-small); letter-spacing: var(--type-body-small-tracking); }

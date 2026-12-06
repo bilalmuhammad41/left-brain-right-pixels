@@ -31,9 +31,8 @@
   align-items: center;
   gap: 0.55em;
   margin: 0;
-  font-size: clamp(0.65rem, 0.85vw, 0.78rem);
-  font-weight: 600;
-  letter-spacing: 0.08em;
+  font: var(--type-label-medium);
+  letter-spacing: var(--type-label-medium-tracking);
   text-transform: uppercase;
   color: var(--text);
 }
@@ -69,7 +68,7 @@
   align-items: flex-start;
   width: 100%;
   margin: 0;
-  font-size: clamp(2.1rem, 7.4vw, 7.75rem);
+  font: var(--type-display-xl);
   font-weight: 900;
   letter-spacing: -0.045em;
   line-height: 0.85;
@@ -124,9 +123,8 @@
 .home-hero-summary {
   max-width: 28rem;
   margin: 0;
-  font-size: clamp(0.8rem, 1.05vw, 0.95rem);
-  font-weight: 500;
-  line-height: 1.45;
+  font: var(--type-body-medium);
+  letter-spacing: var(--type-body-medium-tracking);
   color: var(--text-muted);
 }
 
@@ -148,10 +146,9 @@
 }
 
 .home-paragraph {
-  font-size: clamp(1rem, 2vw, 1.25rem);
-  line-height: 1.6;
+  font: var(--type-body-large);
+  letter-spacing: var(--type-body-large-tracking);
   color: var(--text-muted);
-  font-weight: 500;
 }
 
 .home-cta {
@@ -167,20 +164,18 @@
 }
 
 .home-meta-item {
-  font-size: clamp(0.75rem, 1.2vw, 0.875rem);
-  font-weight: 600;
+  font: var(--type-label-large);
+  letter-spacing: var(--type-label-large-tracking);
   text-transform: uppercase;
-  letter-spacing: 0.04em;
   color: var(--text-muted);
 }
 
 .home-hero-link {
   position: relative;
   display: inline-block;
-  font-size: clamp(0.75rem, 1.2vw, 0.875rem);
-  font-weight: 600;
+  font: var(--type-label-large);
+  letter-spacing: var(--type-label-large-tracking);
   text-transform: uppercase;
-  letter-spacing: 0.04em;
   color: var(--text);
   text-decoration: none;
   overflow: hidden;
@@ -284,10 +279,8 @@
 
 .home-intro-statement {
   width: 100%;
-  font-size: clamp(1.75rem, 5vw, 3.5rem);
-  font-weight: 400;
-  line-height: 1.15;
-  letter-spacing: -0.02em;
+  font: var(--type-display-medium);
+  letter-spacing: var(--type-display-medium-tracking);
 }
 
 .delay-200 {

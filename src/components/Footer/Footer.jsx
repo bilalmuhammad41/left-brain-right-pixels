@@ -2,6 +2,7 @@
 
 import Logo from "@/components/Logo/Logo";
 import TransitionLink from "@/components/PageTransition/TransitionLink";
+import Typography from "@/components/Typography/Typography";
 import { NavItems } from "@/constants";
 import { SITE_URL, profile, socials } from "@/constants/profile";
 import { scrollToTop } from "@/lib/gsap";
@@ -15,22 +16,22 @@ export default function Footer() {
       <Logo className="site-footer-mark" />
 
       <div className="section-container site-footer-inner">
-        <p className="site-footer-kicker">
+        <Typography variant="label-medium" as="p" className="site-footer-kicker">
           <span className="site-footer-dot" aria-hidden="true" />
           Not sure what your product needs?
-        </p>
+        </Typography>
 
-        <h2 className="site-footer-title">
+        <Typography variant="display-large" as="h2" className="site-footer-title">
           Let&apos;s figure it out <span className="site-footer-title-accent">together.</span>
-        </h2>
+        </Typography>
 
-        <TransitionLink href="/contact" className="site-footer-contact">
+        <TransitionLink href="/contact" className="site-footer-contact type-title-medium">
           Book a free discovery call
         </TransitionLink>
 
         <div className="site-footer-lower">
           <div>
-            <p className="site-footer-label">Sitemap</p>
+            <Typography variant="label-medium" as="p" className="site-footer-label">Sitemap</Typography>
             <ul className="site-footer-list">
               {NavItems.map((item) => (
                 <li key={item.link}>
@@ -41,7 +42,7 @@ export default function Footer() {
           </div>
 
           <div>
-            <p className="site-footer-label">Elsewhere</p>
+            <Typography variant="label-medium" as="p" className="site-footer-label">Elsewhere</Typography>
             <ul className="site-footer-list">
               {socials.map((item) => (
                 <li key={item.link}>

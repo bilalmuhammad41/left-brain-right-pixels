@@ -48,6 +48,6 @@
 
 .mf-cursor-text {
   color: var(--bg);
-  font-size: 0.75rem;
-  letter-spacing: -0.01em;
+  font: var(--type-label-medium);
+  letter-spacing: var(--type-label-medium-tracking);
 }

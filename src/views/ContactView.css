@@ -3,10 +3,8 @@
 }
 
 .contact-headline {
-  font-size: clamp(2.5rem, 8vw, 5.5rem);
-  font-weight: 600;
-  line-height: 1.05;
-  letter-spacing: -0.03em;
+  font: var(--type-display-large);
+  letter-spacing: var(--type-display-large-tracking);
   margin-bottom: clamp(2.5rem, 6vw, 4rem);
   justify-content: center;
   text-align: center;
@@ -26,8 +24,8 @@
 }
 
 .contact-legend {
-  font-size: clamp(1rem, 2vw, 1.25rem);
-  font-weight: 600;
+  font: var(--type-title-medium);
+  letter-spacing: var(--type-title-medium-tracking);
   color: var(--text-muted);
   margin-bottom: 1rem;
 }
@@ -39,11 +37,9 @@
 }
 
 .contact-chip {
-  font-family: inherit;
-  font-size: 0.875rem;
-  font-weight: 600;
+  font: var(--type-label-large);
+  letter-spacing: var(--type-label-large-tracking);
   text-transform: uppercase;
-  letter-spacing: 0.04em;
   padding: 0.75rem 1.25rem;
   border-radius: 100px;
   border: 1px solid var(--border);
@@ -74,17 +70,15 @@
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
-  font-size: 0.875rem;
-  font-weight: 600;
+  font: var(--type-label-large);
+  letter-spacing: var(--type-label-large-tracking);
   text-transform: uppercase;
-  letter-spacing: 0.04em;
   color: var(--text-muted);
 }
 
 .contact-input {
-  font-family: inherit;
-  font-size: 1rem;
-  font-weight: 500;
+  font: var(--type-body-large);
+  letter-spacing: var(--type-body-large-tracking);
   color: var(--text);
   background: var(--bg-elevated);
   border: 1px solid var(--border);
@@ -114,10 +108,9 @@
   align-items: center;
   justify-content: center;
   width: fit-content;
-  font-size: 0.875rem;
-  font-weight: 600;
+  font: var(--type-label-large);
+  letter-spacing: var(--type-label-large-tracking);
   text-transform: uppercase;
-  letter-spacing: 0.04em;
   padding: 0.875rem 1.5rem;
   border: 1px dashed var(--border);
   border-radius: 8px;
@@ -134,16 +127,15 @@
 }
 
 .contact-file-name {
-  font-size: 0.875rem;
+  font: var(--type-body-medium);
+  letter-spacing: var(--type-body-medium-tracking);
   color: var(--text-dim);
 }
 
 .contact-submit {
-  font-family: inherit;
-  font-size: 0.875rem;
-  font-weight: 600;
+  font: var(--type-label-large);
+  letter-spacing: var(--type-label-large-tracking);
   text-transform: uppercase;
-  letter-spacing: 0.06em;
   padding: 1.125rem 2.5rem;
   border: none;
   border-radius: 100px;
@@ -160,14 +152,14 @@
 }
 
 .contact-success {
-  font-size: 1rem;
+  font: var(--type-body-large);
+  letter-spacing: var(--type-body-large-tracking);
   color: var(--text);
-  font-weight: 500;
 }
 
 .contact-recaptcha {
-  font-size: 0.75rem;
-  line-height: 1.5;
+  font: var(--type-body-small);
+  letter-spacing: var(--type-body-small-tracking);
   color: var(--text-dim);
   max-width: 480px;
 }
