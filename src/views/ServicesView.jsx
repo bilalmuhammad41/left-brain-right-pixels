@@ -1,5 +1,5 @@
 import { skills } from "@/constants";
-import { servicesIntro } from "@/constants/profile";
+import Footer from "@/components/Footer/Footer";
 import JsonLd from "@/components/JsonLd/JsonLd";
 import PageTitle from "@/components/PageTransition/PageTitle";
 import TransitionLink from "@/components/PageTransition/TransitionLink";
@@ -18,8 +18,6 @@ export default function ServicesView() {
         </div>
 
         <div className="page-enter-fade">
-        <p className="skills-subtitle">{servicesIntro}</p>
-
         <div className="skills-grid">
           {skills.map((skill, index) => (
             <article key={index} className="skill-card">
@@ -36,6 +34,8 @@ export default function ServicesView() {
         </div>
         </div>
       </section>
+
+      <Footer />
     </div>
   );
 }

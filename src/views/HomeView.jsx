@@ -5,6 +5,7 @@ import Image from "next/image";
 import JsonLd from "@/components/JsonLd/JsonLd";
 import PageTitle from "@/components/PageTransition/PageTitle";
 import TypeText from "@/components/TypeText/TypeText";
+import Typography from "@/components/Typography/Typography";
 import Footer from "@/components/Footer/Footer";
 import TransitionLink from "@/components/PageTransition/TransitionLink";
 import { projects, services } from "@/constants";
@@ -12,6 +13,7 @@ import { blogPosts } from "@/constants/blog";
 import { profile } from "@/constants/profile";
 import { withBasePath } from "@/lib/basePath";
 import { homeJsonLd } from "@/lib/seo";
+import { animateTitleStagger, revealOnScroll } from "@/components/PageTransition/transitions";
 import { gsap, ScrollTrigger } from "@/lib/gsap";
 import "@/sections/Home/Home.css";
 import "./views.css";
@@ -42,6 +44,7 @@ const workCursorArrow =
 export default function HomeView() {
   const introSectionRef = useRef(null);
   const circleRef = useRef(null);
+  const servicesRef = useRef(null);
   const [pillIndex, setPillIndex] = useState(0);
 
   useEffect(() => {
@@ -173,14 +176,50 @@ export default function HomeView() {
     };
   }, []);
   const featured = projects.slice(0, 3);
-  const servicesRef = useRef(null);
 
   useEffect(() => {
     const root = servicesRef.current;
-    if (!root || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (!root) return;
 
-    // Very subtle parallax: image drifts inside its overflow-hidden square.
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
     const ctx = gsap.context(() => {
+      gsap.utils.toArray(".home-service", root).forEach((panel) => {
+        const copy = panel.querySelector(".home-service-copy");
+        const title = panel.querySelector(".home-service-title");
+        const desc = panel.querySelector(".home-service-desc");
+        const media = panel.querySelector(".home-service-media");
+
+        // Letters are hidden by `.page-view .page-title-letter`; reveal them without motion.
+        if (reduce) {
+          gsap.set(title.querySelectorAll(".page-title-letter"), { y: "0%" });
+          return;
+        }
+
+        revealOnScroll(
+          copy,
+          (timeline) => {
+            animateTitleStagger(title, timeline, 0);
+            timeline.fromTo(
+              desc,
+              { opacity: 0, y: 48 },
+              { opacity: 0.7, y: 0, duration: 0.6, ease: "power3.out" },
+              0.12,
+            );
+            timeline.fromTo(
+              media,
+              { scale: 0.68 },
+              { scale: 1, duration: 1.15, ease: "power3.out" },
+              0,
+            );
+          },
+          "top 58%",
+        );
+      });
+
+      if (reduce) return;
+
+      // Very subtle parallax: image drifts inside its overflow-hidden square.
       gsap.utils.toArray(".home-service", root).forEach((panel) => {
         gsap.fromTo(
           panel.querySelector(".home-service-media img"),
@@ -236,10 +275,13 @@ export default function HomeView() {
             </div>
 
             <div className="home-hero-footer">
-              <p className="home-hero-summary page-enter-fade">
-               I build interfaces that look good and feel effortless to use. <br/>I do the thinking so your users don&apos;t have to.
-                
-              </p>
+              <Typography
+                variant="body-large"
+                as="p"
+                className="home-hero-summary page-enter-fade"
+              >
+                Creating delightful user experiences that look good and feel effortless to use.
+              </Typography>
               
             </div>
           </div>
@@ -256,8 +298,18 @@ export default function HomeView() {
             ))}
           </div>
           <div className="overflow-hidden home-intro-text-wrap">
+            <Typography
+              variant="label-large"
+              as="h2"
+              className="home-intro-heading page-enter-fade"
+            >
+              Who Am I?
+            </Typography>
             <p className="home-intro-statement page-enter-fade">
-             An engineer who speaks fluent design.
+              An engineer who speaks fluent design.
+            </p>
+            <p className="home-intro-statement-highlighted page-enter-fade">
+              I do the thinking so your users don&apos;t have to.
             </p>
           </div>
         </div>
@@ -326,12 +378,13 @@ export default function HomeView() {
             key={service.title}
             className={`home-service${index % 2 ? " reverse" : ""}`}
             style={{ backgroundColor: service.color }}
+            data-scroll-reveal
             data-cursor="-view"
             data-cursor-text={workCursorArrow}
           >
             <div className="section-container home-service-inner">
               <div className="home-service-copy">
-                <h2 className="home-service-title">{service.title}</h2>
+                <PageTitle title={service.title} as="h2" className="home-service-title" />
                 <p className="home-service-desc">{service.description}</p>
               </div>
               <div className="home-service-media">

@@ -6,6 +6,7 @@ import Footer from "@/components/Footer/Footer";
 import PageTitle from "@/components/PageTransition/PageTitle";
 import TransitionLink from "@/components/PageTransition/TransitionLink";
 import { usePageTransition } from "@/components/PageTransition/PageTransitionContext";
+import { revealOnScroll } from "@/components/PageTransition/transitions";
 import { projectJsonLd } from "@/lib/seo";
 import { gsap, ScrollTrigger, refreshScroll } from "@/lib/gsap";
 import { withBasePath } from "@/lib/basePath";
@@ -209,41 +210,31 @@ export default function ProjectDetailView({ project }) {
         const targets = launch ? [...words, launch] : [...words];
         if (!targets.length && !rules.length) return;
 
-        // Populate the timeline before attaching ScrollTrigger. An empty
-        // timeline keeps end at 0, and the parallax refresh below then reads
-        // a trigger that this list has already dropped.
-        const timeline = gsap.timeline({ paused: true });
+        revealOnScroll(block, (timeline) => {
+          if (targets.length) {
+            timeline.to(
+              targets,
+              {
+                y: "0%",
+                duration: 0.9,
+                ease: "power3.out",
+                stagger: 0.028,
+              },
+              0,
+            );
+          }
 
-        if (targets.length) {
-          timeline.to(
-            targets,
-            {
-              y: "0%",
-              duration: 0.9,
-              ease: "power3.out",
-              stagger: 0.028,
-            },
-            0,
-          );
-        }
-
-        if (rules.length) {
-          timeline.to(
-            rules,
-            {
-              scaleX: 1,
-              duration: 1,
-              ease: "power3.out",
-            },
-            0,
-          );
-        }
-
-        ScrollTrigger.create({
-          trigger: block,
-          start: "top 80%",
-          animation: timeline,
-          toggleActions: "play none none none",
+          if (rules.length) {
+            timeline.to(
+              rules,
+              {
+                scaleX: 1,
+                duration: 1,
+                ease: "power3.out",
+              },
+              0,
+            );
+          }
         });
       });
 

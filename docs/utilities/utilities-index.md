@@ -17,6 +17,7 @@ Shared utilities in `src/lib/`, `src/constants/`, and `src/assets/`.
 | `scrollToTop(instant?)` | Reset scroll position | Page transitions | Manual `window.scrollTo` in transition flow |
 | `refreshScroll()` | Refresh smoother + ST | After DOM/layout changes | Per-component ST refresh without central call |
 | `setScrollPaused(paused)` | Pause/resume scroll | During transitions/overlays | CSS `overflow: hidden` alone |
+| `revealOnScroll(trigger, build, start?)` (`PageTransition/transitions.js`) | One-shot scroll-triggered timeline | Scroll reveals (`HomeView` services, `ProjectDetailView` blocks) | Hand-rolled `gsap.timeline` + `ScrollTrigger.create` |
 
 **Import:** `import { gsap, ScrollTrigger, refreshScroll } from "@/lib/gsap"`
 

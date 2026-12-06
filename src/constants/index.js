@@ -540,16 +540,10 @@ const services = [
     title: "Software Engineering",
     description:
       "Scalable, maintainable front-end and full-stack systems, built to ship fast and stay clean as products grow.",
-    color: "#cfe3ff",
+    color: "var(--bg-elevated)",
     media: "/project-assets/blanx/ai-builder.png",
   },
-  {
-    title: "Design Systems",
-    description:
-      "Component libraries and tokens that keep teams consistent, speed up delivery and make white-labelling painless.",
-    color: "#e4d6ff",
-    media: "/project-assets/blanx/signin.png",
-  },
+  
   {
     title: "Motion & Interaction",
     description:

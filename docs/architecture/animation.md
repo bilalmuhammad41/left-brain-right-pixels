@@ -117,7 +117,7 @@ CSS initial states: `src/components/PageTransition/PageViews.css`
 
 | Location | Effect |
 |----------|--------|
-| `src/views/HomeView.jsx` | Intro shape scrubs circle → pill → 16:9 rectangle and moves to page center; project highlights crossfade on their own timer |
+| `src/views/HomeView.jsx` | Intro shape scrubs circle → pill → 16:9 rectangle and moves to page center; project highlights crossfade on their own timer; service panels (`[data-scroll-reveal]`, excluded from page-enter titles) reveal title via `animateTitleStagger`, fade description and scale the media square on scroll |
 | `src/views/ProjectDetailView.jsx` | One-shot section reveals, frame image parallax (±5%), direction-aware next-project reel |
 | `src/components/Nav/Nav.jsx` | Close desktop menu on scroll |
 
