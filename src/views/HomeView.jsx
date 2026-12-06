@@ -250,10 +250,10 @@ export default function HomeView() {
                       <span className="home-work-meta-label">Year</span>
                       <span className="home-work-meta-value">{project.year}</span>
                     </span>
-                    {focus?.label ? (
+                    {project.industry ? (
                       <span>
-                        <span className="home-work-meta-label">Focus</span>
-                        <span className="home-work-meta-value">{focus.label}</span>
+                        <span className="home-work-meta-label">Industry</span>
+                        <span className="home-work-meta-value">{project.industry}</span>
                       </span>
                     ) : null}
                   </span>

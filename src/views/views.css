@@ -33,7 +33,7 @@
   grid-template-columns: 1fr;
   gap: clamp(1.15rem, 2vw, 2rem);
   padding: clamp(0.7rem, 1.1vw, 0.95rem);
-  background: color-mix(in srgb, var(--bg-elevated) 7%, var(--dark-color));
+  background: color-mix(in srgb, var(--bg-elevated) 2%, var(--dark-color));
   color: var(--bg-elevated);
   border-radius: 1.6rem;
   text-decoration: none;
@@ -65,8 +65,8 @@
 
 .home-work-title {
   font-size: clamp(1.85rem, 3.2vw, 2.85rem);
-  font-weight: 700;
-  letter-spacing: -0.035em;
+  font-weight: 500;
+  letter-spacing: -0.02em;
   line-height: 1.02;
 }
 
@@ -74,7 +74,7 @@
   max-width: 36rem;
   margin-top: 1.15rem;
   font-size: clamp(0.84rem, 1.05vw, 0.98rem);
-  font-weight: 500;
+  font-weight: 400;
   line-height: 1.55;
   color: color-mix(in srgb, var(--bg-elevated) 64%, transparent);
 }
