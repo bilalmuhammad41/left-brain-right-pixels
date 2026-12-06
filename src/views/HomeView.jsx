@@ -1,9 +1,10 @@
 "use client";
 
-import { useEffect, useRef } from "react";
-import { profile_picture } from "@/assets";
+import { useEffect, useRef, useState } from "react";
+import Image from "next/image";
 import JsonLd from "@/components/JsonLd/JsonLd";
 import PageTitle from "@/components/PageTransition/PageTitle";
+import TypeText from "@/components/TypeText/TypeText";
 import Footer from "@/components/Footer/Footer";
 import TransitionLink from "@/components/PageTransition/TransitionLink";
 import { projects, services } from "@/constants";
@@ -14,6 +15,12 @@ import { homeJsonLd } from "@/lib/seo";
 import { gsap, ScrollTrigger } from "@/lib/gsap";
 import "@/sections/Home/Home.css";
 import "./views.css";
+
+const PILL_IMAGE_INTERVAL_MS = 700;
+
+const pillImages = JSON.parse(process.env.NEXT_PUBLIC_PROFILE_PICTURES ?? "[]").map((name) =>
+  withBasePath(`/project-assets/profile-pictures/${encodeURIComponent(name)}`),
+);
 
 const introHighlightSources = [
   "/project-assets/blanx/ai-builder.png",
@@ -35,6 +42,15 @@ const workCursorArrow =
 export default function HomeView() {
   const introSectionRef = useRef(null);
   const circleRef = useRef(null);
+  const [pillIndex, setPillIndex] = useState(0);
+
+  useEffect(() => {
+    const id = setInterval(
+      () => setPillIndex((i) => (i + 1) % pillImages.length),
+      PILL_IMAGE_INTERVAL_MS,
+    );
+    return () => clearInterval(id);
+  }, []);
 
   useEffect(() => {
     const section = introSectionRef.current;
@@ -186,24 +202,31 @@ export default function HomeView() {
       <JsonLd data={homeJsonLd()} />
       <section className="home section-container">
         <div className="home-hero">
-          <div className="home-hero-meta page-enter-fade">
-            <p className="home-hero-kicker">
+          <div className="home-hero-meta">
+            <TypeText text={`${profile.name} — ${profile.jobTitle}`} className="home-hero-kicker">
               <span className="home-hero-dot" aria-hidden="true" />
-              {profile.name} — {profile.jobTitle}
-            </p>
-            <p className="home-hero-kicker">Portfolio — 2026</p>
+            </TypeText>
+            <TypeText text="Portfolio — 2026" className="home-hero-kicker" />
           </div>
 
           <div className="home-hero-main">
             <div className="home-headline-wrap">
               <div className="home-headline-line">
                 <PageTitle title="I build" className="home-headline" />
-                <span className="home-hero-pill page-enter-fade">
-                  <img
-                    src={profile_picture}
-                    alt=""
-                    className="home-hero-pill-image home-hero-pill-image--portrait"
-                  />
+                <span className="home-hero-pill page-enter-pill">
+                  {pillImages.map((src, i) => (
+                    <Image
+                      key={src}
+                      src={src}
+                      alt=""
+                      width={600}
+                      height={300}
+                      priority={i === 0}
+                      className={`home-hero-pill-image home-hero-pill-image--portrait${
+                        i === pillIndex ? " active" : ""
+                      }`}
+                    />
+                  ))}
                 </span>
               </div>
               <div className="home-headline-line">
@@ -228,7 +251,7 @@ export default function HomeView() {
           <div ref={circleRef} className="home-intro-circle" aria-hidden="true">
             {introHighlights.map((image) => (
               <span key={image.src} className="home-intro-slide">
-                <img src={image.src} alt="" draggable="false" />
+                <Image src={image.src} alt="" width={1200} height={1200} draggable={false} />
               </span>
             ))}
           </div>
@@ -258,10 +281,12 @@ export default function HomeView() {
               >
                 <span className="home-work-media">
                   {project.thumbnail?.src ? (
-                    <img
+                    <Image
                       src={withBasePath(project.thumbnail.src)}
                       alt={project.thumbnail.alt ?? ""}
-                      draggable="false"
+                      width={1200}
+                      height={900}
+                      draggable={false}
                     />
                   ) : null}
                 </span>
@@ -310,7 +335,13 @@ export default function HomeView() {
                 <p className="home-service-desc">{service.description}</p>
               </div>
               <div className="home-service-media">
-                <img src={withBasePath(service.media)} alt="" draggable="false" />
+                <Image
+                  src={withBasePath(service.media)}
+                  alt=""
+                  width={800}
+                  height={800}
+                  draggable={false}
+                />
               </div>
             </div>
           </article>
@@ -331,7 +362,13 @@ export default function HomeView() {
               data-cursor-text={workCursorArrow}
             >
               <span className="home-blog-media">
-                <img src={withBasePath(post.image)} alt="" draggable="false" />
+                <Image
+                  src={withBasePath(post.image)}
+                  alt=""
+                  width={800}
+                  height={600}
+                  draggable={false}
+                />
               </span>
               <span className="home-blog-meta">
                 {post.category} <i aria-hidden="true" /> {post.readTime}

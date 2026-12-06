@@ -1,0 +1,7 @@
+.page-view .type-char {
+  opacity: 0;
+}
+
+.type-char {
+  white-space: pre;
+}

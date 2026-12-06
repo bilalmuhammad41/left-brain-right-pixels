@@ -60,6 +60,10 @@
   transform: translate3d(0, 100%, 0);
 }
 
+.page-view .page-enter-pill {
+  clip-path: inset(50% 100% 50% 0 round 999px);
+}
+
 .page-view .page-enter-fade {
   opacity: 0;
   transform: translate3d(0, 3rem, 0);

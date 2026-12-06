@@ -21,6 +21,63 @@ function getTitleLetters(rootEl) {
   return rootEl?.querySelectorAll(".page-title-letter") ?? [];
 }
 
+export const TYPE_CHAR_DURATION = 0.04;
+export const TYPE_LINE_DELAY = 0.2;
+
+const pillSizes = new WeakMap();
+
+function getTypeTargets(rootEl) {
+  return rootEl ? Array.from(rootEl.querySelectorAll(".type-text")) : [];
+}
+
+function getPillTargets(rootEl) {
+  return rootEl ? Array.from(rootEl.querySelectorAll(".page-enter-pill")) : [];
+}
+
+/** Types every `.type-text` (see TypeText) character by character. No translate. */
+export function animateTyping(rootEl, timeline, position = 0) {
+  getTypeTargets(rootEl).forEach((el, index) => {
+    const chars = el.querySelectorAll(".type-char");
+    if (!chars.length) return;
+    timeline.to(
+      chars,
+      { opacity: 1, duration: 0.001, ease: "none", stagger: TYPE_CHAR_DURATION },
+      typeof position === "number" ? position + index * TYPE_LINE_DELAY : position
+    );
+  });
+}
+
+/** `.page-enter-pill`: pops from nothing to a circle, then stretches into a pill. */
+export function animatePill(rootEl, timeline, position = 0) {
+  getPillTargets(rootEl).forEach((el) => {
+    const size = pillSizes.get(el);
+    if (!size) return;
+    const { w, h } = size;
+    const at = typeof position === "number" ? position : 0;
+
+    // One continuous tween (point -> circle -> pill) on a single decelerating ease,
+    // so the shape is always moving and never holds as a circle.
+    const CIRCLE_AT = 0.3;
+    const state = { p: 0 };
+    timeline.to(
+      state,
+      {
+        p: 1,
+        duration: 1.3,
+        ease: "power3.out",
+        onUpdate: () => {
+          const grow = Math.min(state.p / CIRCLE_AT, 1);
+          const stretch = Math.max((state.p - CIRCLE_AT) / (1 - CIRCLE_AT), 0);
+          const inset = (h / 2) * (1 - grow);
+          const right = (w - h) * (1 - stretch) + (h / 2) * (1 - grow);
+          el.style.clipPath = `inset(${inset}px ${right}px ${inset}px ${inset}px round 999px)`;
+        },
+      },
+      at
+    );
+  });
+}
+
 function preparePageEnter(contentEl, rootEl) {
   if (!contentEl) return;
 
@@ -28,6 +85,17 @@ function preparePageEnter(contentEl, rootEl) {
 
   const letters = getTitleLetters(rootEl);
   gsap.set(letters, { y: "100%", opacity: 1 });
+
+  getTypeTargets(rootEl).forEach((el) => {
+    gsap.set(el.querySelectorAll(".type-char"), { opacity: 0 });
+  });
+
+  getPillTargets(rootEl).forEach((el) => {
+    const w = el.offsetWidth;
+    const h = el.offsetHeight;
+    pillSizes.set(el, { w, h });
+    gsap.set(el, { clipPath: `inset(${h / 2}px ${w - h / 2}px ${h / 2}px ${h / 2}px round 999px)` });
+  });
 
   getFadeTargets(rootEl).forEach((el) => {
     gsap.set(el, { opacity: 0, y: 48 });
@@ -105,6 +173,8 @@ export function fadeContentIn(contentEl, rootEl) {
 
   const tl = gsap.timeline();
   animateTitleStagger(rootEl, tl, 0);
+  animateTyping(rootEl, tl, 0);
+  animatePill(rootEl, tl, 0);
   animateBodyFadeIn(rootEl, tl);
 
   return tl;
@@ -183,7 +253,10 @@ export function revealContentUnderCurtain(curtainEl, overlayEl, contentEl, rootE
     tl.set(overlayEl, { opacity: 0 }, 0);
   }
 
+  const enterAt = tl.duration();
   animateTitleStagger(rootEl, tl, "+=0.00");
+  animateTyping(rootEl, tl, enterAt);
+  animatePill(rootEl, tl, enterAt);
   animateBodyFadeIn(rootEl, tl, "+=0.0");
 
   tl.set(curtainEl, { yPercent: 100, opacity: 1 });
