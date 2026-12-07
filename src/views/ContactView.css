@@ -131,22 +131,7 @@
 }
 
 .contact-submit {
-  font: var(--type-label-large);
-  letter-spacing: var(--type-label-large-tracking);
-  text-transform: uppercase;
-  padding: 1.125rem 2.5rem;
-  border: none;
-  border-radius: 100px;
-  background: var(--text);
-  color: var(--bg);
-  cursor: pointer;
   width: fit-content;
-  transition: opacity 300ms ease, transform 300ms ease;
-}
-
-.contact-submit:hover {
-  opacity: 0.9;
-  transform: scale(1.02);
 }
 
 .contact-success {

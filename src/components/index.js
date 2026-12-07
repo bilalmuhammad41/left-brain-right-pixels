@@ -4,6 +4,7 @@ export { default as NavRollLink } from "./Nav/NavRollLink";
 export { default as SplashScreen } from "./Splash Screen/SplashScreen";
 export { default as CustomCursor } from "./CustomCursor/CustomCursor";
 export { default as HomeHeroLinkArrow } from "./HomeHeroLinkArrow/HomeHeroLinkArrow";
+export { default as Button } from "./Button/Button";
 export { default as Logo } from "./Logo/Logo";
 export { default as Footer } from "./Footer/Footer";
 export { default as ScrollSmootherWrapper } from "./ScrollSmoother/ScrollSmootherWrapper";

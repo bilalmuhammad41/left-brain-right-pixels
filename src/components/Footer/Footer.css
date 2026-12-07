@@ -41,16 +41,6 @@
   color: var(--primary);
 }
 
-.site-footer-contact {
-  color: var(--bg-elevated);
-  text-decoration: none;
-}
-
-.site-footer-contact:hover {
-  text-decoration: underline;
-  text-underline-offset: 0.2em;
-}
-
 .site-footer-lower {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -89,21 +79,6 @@
 .site-footer-top {
   justify-self: end;
   align-self: end;
-  width: 3.25rem;
-  height: 3.25rem;
-  display: grid;
-  place-items: center;
-  padding: 0;
-  border-radius: 50%;
-  border: 1px solid color-mix(in srgb, var(--bg-elevated) 40%, transparent);
-  background: transparent;
-  color: var(--bg-elevated);
-  cursor: pointer;
-}
-
-.site-footer-top svg {
-  width: 1rem;
-  height: 1rem;
 }
 
 .site-footer-fluid-scale {

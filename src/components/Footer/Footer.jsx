@@ -1,5 +1,6 @@
 "use client";
 
+import Button from "@/components/Button/Button";
 import FluidText from "@/components/FluidText/FluidText";
 import TransitionLink from "@/components/PageTransition/TransitionLink";
 import Typography from "@/components/Typography/Typography";
@@ -23,9 +24,9 @@ export default function Footer() {
           Let&apos;s figure it out <span className="site-footer-title-accent">together.</span>
         </Typography>
 
-        <TransitionLink href="/contact" className="site-footer-contact type-title-medium">
+        <Button href="/contact" color="var(--primary)">
           Book a free discovery call
-        </TransitionLink>
+        </Button>
 
         <div className="site-footer-lower">
           <div>
@@ -57,8 +58,10 @@ export default function Footer() {
             </ul>
           </div>
 
-          <button
-            type="button"
+          <Button
+            icon
+            color="var(--bg-elevated)"
+            hoverColor="var(--dark-color)"
             className="site-footer-top"
             aria-label="Back to top"
             data-cursor="-exclusion"
@@ -74,7 +77,7 @@ export default function Footer() {
                 strokeLinejoin="round"
               />
             </svg>
-          </button>
+          </Button>
         </div>
 
         <div className="site-footer-fluid-scale">

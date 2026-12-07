@@ -310,7 +310,7 @@ export default function HomeView() {
               as="p"
               className="home-intro-statement page-enter-fade"
             >
-              An engineer who speaks fluent design.
+              As an engineer who speaks fluent design, I create interfaces that feel alive and purpose built.
             </Typography>
            
           </div>

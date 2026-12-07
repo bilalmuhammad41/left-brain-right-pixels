@@ -1,7 +1,12 @@
 import { skills } from "@/constants";
+import Chip from "@/components/Chip/Chip";
 import Footer from "@/components/Footer/Footer";
 import JsonLd from "@/components/JsonLd/JsonLd";
 import PageTitle from "@/components/PageTransition/PageTitle";
+import Image from "next/image";
+import TypeText from "@/components/TypeText/TypeText";
+import { typographyClass } from "@/components/Typography/Typography";
+import { withBasePath } from "@/lib/basePath";
 import TransitionLink from "@/components/PageTransition/TransitionLink";
 import { servicesJsonLd } from "@/lib/seo";
 import "@/sections/Skills/Skills.css";
@@ -17,12 +22,31 @@ export default function ServicesView() {
           <PageTitle title="SKILLS ONLY" />
         </div>
 
-        <div className="page-enter-fade">
         <div className="skills-grid">
-          {skills.map((skill, index) => (
-            <article key={index} className="skill-card">
-              <h3 className="skill-card-title">{skill.title}</h3>
-              <p className="skill-card-desc">{skill.description}</p>
+          {skills.map((skill) => (
+            <article key={skill.title} className="skill-card">
+              <div className="skill-card-media">
+                <Image
+                  src={withBasePath(skill.media)}
+                  alt=""
+                  width={800}
+                  height={800}
+                  draggable={false}
+                />
+              </div>
+              <div className="skill-card-copy">
+                <Chip className="page-enter-pill">{skill.tag}</Chip>
+                <PageTitle
+                  as="h3"
+                  title={skill.title}
+                  variant="headline-large"
+                  className="skill-card-title"
+                />
+                <TypeText
+                  text={skill.description}
+                  className={`skill-card-desc ${typographyClass("body-large")}`}
+                />
+              </div>
             </article>
           ))}
         </div>
@@ -31,7 +55,6 @@ export default function ServicesView() {
           <TransitionLink href="/projects" className="link-arrow">
             View all projects
           </TransitionLink>
-        </div>
         </div>
       </section>
 

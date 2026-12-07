@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { interestOptions } from "@/constants/blog";
 import { contactIntro } from "@/constants/profile";
+import Button from "@/components/Button/Button";
 import JsonLd from "@/components/JsonLd/JsonLd";
 import PageTitle from "@/components/PageTransition/PageTitle";
 import { contactJsonLd } from "@/lib/seo";
@@ -119,9 +120,9 @@ export default function ContactView() {
             </div>
           </div>
 
-          <button type="submit" className="contact-submit">
+          <Button type="submit" color="var(--text)" hoverColor="var(--primary)" className="contact-submit">
             Send request
-          </button>
+          </Button>
 
           {submitted && (
             <p className="contact-success" role="status">
