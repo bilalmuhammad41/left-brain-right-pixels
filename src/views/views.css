@@ -131,13 +131,38 @@
   align-items: stretch;
 }
 
+/* Full-viewport title hero: list content starts below the fold. */
+.page-header.hero {
+  justify-content: center;
+  min-height: 100svh;
+  padding-block: 4rem;
+}
+
+.projects,
+.blog,
+.skills {
+  padding-top: 0 !important;
+}
+
+.page-header.hero .page-title {
+  font-size: clamp(3.5rem, 15vw, 17rem);
+  letter-spacing: var(--type-display-xl-tracking);
+  line-height: 1;
+}
+
+.page-header.hero .page-title-letter {
+  padding-bottom: 0.15em;
+}
+
+.page-header.hero .page-title-word {
+  margin-bottom: -0.15em;
+}
+
 .home-service-title.page-title {
   justify-content: flex-start;
   text-align: left;
   width: 100%;
   margin: 0;
-  font: var(--type-display-xl);
-  letter-spacing: var(--type-display-xl-tracking);
   line-height: 0.95;
 }
 

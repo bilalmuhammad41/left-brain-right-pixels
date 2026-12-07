@@ -9,12 +9,15 @@ import { projectsJsonLd } from "@/lib/seo";
 import "@/sections/Projects/Projects.css";
 import "./views.css";
 
+const projectCursorArrow =
+  '<svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M9 7h8v8"/></svg>';
+
 export default function ProjectsView() {
   return (
     <div className="view-page">
       <JsonLd data={projectsJsonLd()} />
       <section className="projects section-container">
-        <div className="page-header">
+        <div className="page-header hero">
           <PageTitle title="MY" />
           <PageTitle title="GAME" />
         </div>
@@ -26,6 +29,8 @@ export default function ProjectsView() {
                 key={project.slug}
                 href={getProjectDetailSlug(project)}
                 className="project-card"
+                data-cursor="-view"
+                data-cursor-text={projectCursorArrow}
               >
                 <div className="project-card-visual">
                   <div className="project-card-placeholder">
@@ -49,8 +54,6 @@ export default function ProjectsView() {
                 <div className="project-card-info">
                   <h3 className="project-card-title">
                     <strong>{project.title}</strong>
-                    <span className="project-card-dash"> – </span>
-                    {project.description}
                   </h3>
                   <span className="project-card-year">{project.year}</span>
                 </div>

@@ -11,7 +11,7 @@ export default function BlogView() {
     <div className="view-page">
       <JsonLd data={blogJsonLd()} />
       <section className="blog section-container">
-        <div className="page-header">
+        <div className="page-header hero">
           <PageTitle noEndSpace title="99 WAYS" />
           <PageTitle noEndSpace title="TO BE" />
           <PageTitle title="INSPIRED" />

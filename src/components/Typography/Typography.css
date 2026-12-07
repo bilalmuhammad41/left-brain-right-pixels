@@ -1,4 +1,7 @@
-/* MD3 type scale classes. Tokens live in globals.css. */
+/* MD3 type scale classes. Tokens live in globals.css.
+   Plain class specificity so they beat Tailwind preflight's element rules (h1–h6 { font-size: inherit }).
+   Component CSS that overrides layout-specific values (line-height, tracking) must use a
+   two-class selector. Weight modifiers below win by source order. */
 .type-display-xl { font: var(--type-display-xl); letter-spacing: var(--type-display-xl-tracking); }
 
 .type-display-large { font: var(--type-display-large); letter-spacing: var(--type-display-large-tracking); }
@@ -20,3 +23,9 @@
 .type-body-large { font: var(--type-body-large); letter-spacing: var(--type-body-large-tracking); }
 .type-body-medium { font: var(--type-body-medium); letter-spacing: var(--type-body-medium-tracking); }
 .type-body-small { font: var(--type-body-small); letter-spacing: var(--type-body-small-tracking); }
+
+/* Weight modifiers (<Typography weight="…" />). Must stay after the variants above. */
+.type-weight-regular { font-weight: 400; }
+.type-weight-medium { font-weight: 500; }
+.type-weight-bold { font-weight: 700; }
+.type-weight-black { font-weight: 900; }

@@ -3,8 +3,6 @@
 }
 
 .contact-headline {
-  font: var(--type-display-large);
-  letter-spacing: var(--type-display-large-tracking);
   margin-bottom: clamp(2.5rem, 6vw, 4rem);
   justify-content: center;
   text-align: center;

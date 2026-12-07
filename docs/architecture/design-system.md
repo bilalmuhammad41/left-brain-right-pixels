@@ -57,7 +57,11 @@ Usage:
 
 ```jsx
 <Typography variant="headline-small" as="h2">Title</Typography>
+<Typography variant="display-medium" weight="black" as="p">Statement</Typography>
+<PageTitle title="Services" variant="display-xl" weight="black" /> {/* defaults */}
 ```
+
+`weight` (`regular` | `medium` | `bold` | `black`) overrides the variant's token weight via `.type-weight-*`. `.type-*` classes are plain single-class selectors (so they beat Tailwind preflight's `h1–h6` element rules). Component CSS that overrides a layout-specific value such as `line-height` must use a two-class selector; never re-declare `font` shorthand in component CSS.
 
 ```css
 .my-label {

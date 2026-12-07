@@ -34,7 +34,9 @@ export default function ContactView() {
         <div className="page-header contact-intro">
           <PageTitle
             title="HEY! LET'S WORK TOGETHER"
-            className="contact-headline page-title"
+            variant="display-xl"
+            weight="bold"
+            className="contact-headline"
           />
         </div>
 

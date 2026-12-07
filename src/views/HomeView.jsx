@@ -208,12 +208,12 @@ export default function HomeView() {
             );
             timeline.fromTo(
               media,
-              { scale: 0.68 },
+              { scale: 0 },
               { scale: 1, duration: 1.15, ease: "power3.out" },
               0,
             );
           },
-          "top 58%",
+          "top 85%",
         );
       });
 
@@ -249,7 +249,7 @@ export default function HomeView() {
           </div>
 
           <div className="home-hero-main">
-            <div className="home-headline-wrap">
+            <Typography variant="display-xl" weight="bold" as="div" className="home-headline-wrap">
               <div className="home-headline-line">
                 <PageTitle title="I build" className="home-headline" />
                 <span className="home-hero-pill page-enter-pill">
@@ -270,9 +270,8 @@ export default function HomeView() {
               </div>
               <div className="home-headline-line">
                 <PageTitle title="products with taste" className="home-headline" />
-                
               </div>
-            </div>
+            </Typography>
 
             <div className="home-hero-footer">
               <Typography
@@ -305,12 +304,15 @@ export default function HomeView() {
             >
               Who Am I?
             </Typography>
-            <p className="home-intro-statement page-enter-fade">
+            <Typography
+              variant="display-medium"
+              weight="medium"
+              as="p"
+              className="home-intro-statement page-enter-fade"
+            >
               An engineer who speaks fluent design.
-            </p>
-            <p className="home-intro-statement-highlighted page-enter-fade">
-              I do the thinking so your users don&apos;t have to.
-            </p>
+            </Typography>
+           
           </div>
         </div>
       </section>

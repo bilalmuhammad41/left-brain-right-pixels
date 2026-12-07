@@ -12,7 +12,7 @@ export default function ServicesView() {
     <div className="view-page">
       <JsonLd data={servicesJsonLd()} />
       <section className="skills section-container">
-        <div className="page-header">
+        <div className="page-header hero">
           <PageTitle title="SERIOUS" />
           <PageTitle title="SKILLS ONLY" />
         </div>
