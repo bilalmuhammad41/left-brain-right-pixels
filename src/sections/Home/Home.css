@@ -295,12 +295,6 @@
   letter-spacing: var(--type-display-medium-tracking);
 }
 
-.home-intro-statement-highlighted {
-  font: var(--type-display-medium);
-  letter-spacing: var(--type-display-medium-tracking);
-  color: var(--primary);
-}
-
 .delay-200 {
   transition-delay: 200ms;
 }
