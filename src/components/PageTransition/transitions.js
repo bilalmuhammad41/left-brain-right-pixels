@@ -34,9 +34,17 @@ export const TYPE_CHAR_DURATION = 0.04;
 export const TYPE_LINE_DELAY = 0.2;
 
 const pillSizes = new WeakMap();
+const chipSizes = new WeakMap();
 
 function getTypeTargets(rootEl) {
   return rootEl ? Array.from(rootEl.querySelectorAll(".type-text")) : [];
+}
+
+/** Chips inside a `[data-scroll-reveal]` container are expanded on scroll, not on page enter. */
+function getChipTargets(rootEl) {
+  return rootEl
+    ? Array.from(rootEl.querySelectorAll(".page-enter-chip")).filter(notScrollRevealed(rootEl))
+    : [];
 }
 
 function getPillTargets(rootEl) {
@@ -87,6 +95,37 @@ export function animatePill(rootEl, timeline, position = 0) {
   });
 }
 
+/**
+ * Records a chip's natural size, then collapses it to a hidden dot with its label hidden.
+ * Required before `animateChip`; call it directly for scroll-revealed chips.
+ */
+export function prepareChip(el) {
+  gsap.set(el, { clearProps: "width,transform" });
+  chipSizes.set(el, { w: el.offsetWidth, h: el.offsetHeight });
+  const { h } = chipSizes.get(el);
+  gsap.set(el, { width: h, scale: 0, opacity: 1 });
+  gsap.set(el.querySelector(".chip-label"), { opacity: 0 });
+}
+
+/** `.page-enter-chip`: pops in as a circle, widens into the full chip, then fades the label in. */
+export function animateChip(rootEl, timeline, position = 0) {
+  getChipTargets(rootEl).forEach((el) => {
+    const size = chipSizes.get(el);
+    if (!size) return;
+    const at = typeof position === "number" ? position : 0;
+
+    timeline
+      .to(el, { scale: 1, duration: 0.2, ease: "back.out(1.7)" }, at)
+      .to(el, { width: size.w, duration: 0.35, ease: "power3.inOut" }, at + 0.2)
+      .to(
+        el.querySelector(".chip-label"),
+        { opacity: 1, duration: 0.2, ease: "none" },
+        at + 0.4
+      )
+      .set(el, { clearProps: "width,transform" }, at + 0.6);
+  });
+}
+
 function preparePageEnter(contentEl, rootEl) {
   if (!contentEl) return;
 
@@ -98,6 +137,8 @@ function preparePageEnter(contentEl, rootEl) {
   getTypeTargets(rootEl).forEach((el) => {
     gsap.set(el.querySelectorAll(".type-char"), { opacity: 0 });
   });
+
+  getChipTargets(rootEl).forEach(prepareChip);
 
   getPillTargets(rootEl).forEach((el) => {
     const w = el.offsetWidth;
@@ -202,6 +243,7 @@ export function fadeContentIn(contentEl, rootEl) {
   animateTitleStagger(rootEl, tl, 0);
   animateTyping(rootEl, tl, 0);
   animatePill(rootEl, tl, 0);
+  animateChip(rootEl, tl, 0);
   animateBodyFadeIn(rootEl, tl);
 
   return tl;
@@ -284,6 +326,7 @@ export function revealContentUnderCurtain(curtainEl, overlayEl, contentEl, rootE
   animateTitleStagger(rootEl, tl, "+=0.00");
   animateTyping(rootEl, tl, enterAt);
   animatePill(rootEl, tl, enterAt);
+  animateChip(rootEl, tl, enterAt);
   animateBodyFadeIn(rootEl, tl, "+=0.0");
 
   tl.set(curtainEl, { yPercent: 100, opacity: 1 });

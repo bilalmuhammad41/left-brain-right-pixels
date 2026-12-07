@@ -230,7 +230,7 @@
 }
 
 .home-intro-section {
-  --intro-pill-height: 550px;
+  --intro-pill-height: min(550px, 60vw);
   background-color: var(--dark-color);
   color: var(--bg-elevated);
   padding-block: clamp(4rem, 12vw, 8rem);

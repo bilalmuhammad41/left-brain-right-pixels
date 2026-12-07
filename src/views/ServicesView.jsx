@@ -35,7 +35,7 @@ export default function ServicesView() {
                 />
               </div>
               <div className="skill-card-copy">
-                <Chip className="page-enter-pill">{skill.tag}</Chip>
+                <Chip className="page-enter-chip">{skill.tag}</Chip>
                 <PageTitle
                   as="h3"
                   title={skill.title}

@@ -11,9 +11,16 @@ export default function TypeText({ text, as: Tag = "p", className = "", children
     <Tag className={`type-text ${className}`.trim()} aria-label={text}>
       {children}
       <span aria-hidden="true">
-        {text.split("").map((char, index) => (
-          <span key={index} className="type-char">
-            {char}
+        {text.split(" ").map((word, wordIndex, words) => (
+          <span key={wordIndex}>
+            <span className="type-word">
+              {word.split("").map((char, index) => (
+                <span key={index} className="type-char">
+                  {char}
+                </span>
+              ))}
+            </span>
+            {wordIndex < words.length - 1 ? " " : null}
           </span>
         ))}
       </span>

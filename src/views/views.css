@@ -121,7 +121,7 @@
   display: flex;
   align-items: center;
   min-height: 100vh;
-  padding-block: clamp(3rem, 8vw, 6rem);
+  padding-block: clamp(4rem, 12vw, 8rem);
 }
 
 .home-service-inner {
@@ -158,6 +158,10 @@
   margin-bottom: -0.15em;
 }
 
+.home-service-copy .chip {
+  margin-bottom: clamp(0.75rem, 1.5vw, 1.25rem);
+}
+
 .home-service-title.page-title {
   justify-content: flex-start;
   text-align: left;
@@ -172,6 +176,15 @@
 
 .home-service-title .page-title-word {
   line-height: 0.85;
+}
+
+.home-service-desc.page-title {
+  justify-content: flex-start;
+  text-align: left;
+}
+
+.home-service-desc .page-title-word {
+  line-height: 1.5;
 }
 
 .home-service-desc {

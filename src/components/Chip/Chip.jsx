@@ -10,7 +10,7 @@ export default function Chip({ children, className = "", ...rest }) {
       className={`chip ${className}`.trim()}
       {...rest}
     >
-      {children}
+      <span className="chip-label">{children}</span>
     </Typography>
   );
 }
