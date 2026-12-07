@@ -411,7 +411,7 @@ export default function HomeView() {
           {blogPosts.slice(0, 3).map((post) => (
             <TransitionLink
               key={post.slug}
-              href="/blog"
+              href={`/blog/${post.slug}`}
               className="home-blog-card"
               data-cursor="-view"
               data-cursor-text={workCursorArrow}

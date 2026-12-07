@@ -233,7 +233,7 @@ const PageTransitionShell = ({ formattedTime, children, introReady = true }) => 
                   isActive={activeSlug === slug}
                   registerPageRef={registerPageRef}
                 >
-                  <View project={entry.project} formattedTime={formattedTime} />
+                  <View project={entry.project} post={entry.post} formattedTime={formattedTime} />
                 </PageView>
               );
             })}

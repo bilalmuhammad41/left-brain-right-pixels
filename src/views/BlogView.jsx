@@ -1,4 +1,8 @@
+import Image from "next/image";
 import { blogPosts } from "@/constants/blog";
+import Chip from "@/components/Chip/Chip";
+import Typography from "@/components/Typography/Typography";
+import { withBasePath } from "@/lib/basePath";
 import Footer from "@/components/Footer/Footer";
 import JsonLd from "@/components/JsonLd/JsonLd";
 import PageTitle from "@/components/PageTransition/PageTitle";
@@ -20,14 +24,28 @@ export default function BlogView() {
         <div className="page-enter-fade">
         <div className="blog-list">
           {blogPosts.map((post) => (
-            <article key={post.slug} className="blog-card">
-              <div className="blog-card-meta">
-                <span className="blog-card-tag">{post.tag}</span>
-                <span className="blog-card-date">{post.date}</span>
+            <TransitionLink
+              key={post.slug}
+              href={`/blog/${post.slug}`}
+              className="blog-card"
+            >
+              <div className="blog-card-media">
+                <Image
+                  src={withBasePath(post.image)}
+                  alt=""
+                  width={800}
+                  height={600}
+                  draggable={false}
+                />
               </div>
-              <h3 className="blog-card-title">{post.title}</h3>
-              <p className="blog-card-excerpt">{post.excerpt}</p>
-            </article>
+              <Chip>{post.tag}</Chip>
+              <Typography variant="headline-medium" className="blog-card-title">
+                {post.title}
+              </Typography>
+              <Typography variant="body-medium" className="blog-card-date">
+                {post.date}
+              </Typography>
+            </TransitionLink>
           ))}
         </div>
 
