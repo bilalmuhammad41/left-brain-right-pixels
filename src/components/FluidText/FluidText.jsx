@@ -66,6 +66,8 @@ export default function FluidText({ text, className = "" }) {
       sim.setColors({
         a: cssColor(ctx, "--primary"),
         b: cssColor(ctx, "--bg-elevated"),
+        base: [0.36, 0.35, 0.34],
+        baseTop: [0.11, 0.11, 0.115],
       });
       sim.render();
       wrap.classList.add("ready");

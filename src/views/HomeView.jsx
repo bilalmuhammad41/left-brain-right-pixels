@@ -268,9 +268,8 @@ export default function HomeView() {
                       width={600}
                       height={300}
                       priority={i === 0}
-                      className={`home-hero-pill-image home-hero-pill-image--portrait${
-                        i === pillIndex ? " active" : ""
-                      }`}
+                      className={`home-hero-pill-image home-hero-pill-image--portrait${i === pillIndex ? " active" : ""
+                        }`}
                     />
                   ))}
                 </span>
@@ -288,7 +287,7 @@ export default function HomeView() {
               >
                 Creating delightful user experiences that look good and feel effortless to use.
               </Typography>
-              
+
             </div>
           </div>
         </div>
@@ -317,9 +316,9 @@ export default function HomeView() {
               as="p"
               className="home-intro-statement page-enter-fade"
             >
-              As an engineer who speaks fluent design, I create interfaces that feel alive and purpose built.
+              An engineer who speaks fluent design.
             </Typography>
-           
+
           </div>
         </div>
       </section>

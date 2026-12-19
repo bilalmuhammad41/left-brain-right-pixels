@@ -118,6 +118,10 @@
     justify-self: start;
   }
 
+  .site-footer-fluid-scale {
+    display: none;
+  }
+
   .site-footer-bar {
     flex-direction: column;
     align-items: flex-start;

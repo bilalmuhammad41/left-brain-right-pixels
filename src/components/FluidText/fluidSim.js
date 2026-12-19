@@ -108,6 +108,7 @@ uniform sampler2D uMask;
 uniform vec3 uColorA;
 uniform vec3 uColorB;
 uniform vec3 uBase;
+uniform vec3 uBaseTop;
 uniform float uBaseAlpha;
 void main() {
   vec2 v = texture(uVel, vUv).xy;
@@ -117,7 +118,10 @@ void main() {
   vec4 m = texture(uMask, vUv);
   float fa = smoothstep(0.02, 0.6, speed) * m.a;
   float fillA = uBaseAlpha * m.a * (1.0 - fa);
-  o = vec4(fluid * fa + uBase * fillA, fa + fillA);
+  // vUv.y is 1 at the top of the text: dark up top, light concentrated at the very bottom.
+  float glow = pow(1.0 - vUv.y, 4.0); // stays near zero until the last stretch
+  vec3 base = mix(uBaseTop, uBase, glow);
+  o = vec4(fluid * fa + base * fillA, fa + fillA);
 }`,
 };
 
@@ -152,7 +156,7 @@ export class FluidSim {
     this.vao = vao;
 
     this.maskTex = gl.createTexture();
-    this.colors = { a: [1, 1, 1], b: [1, 1, 1], base: [0, 0, 0], baseAlpha: 1 };
+    this.colors = { a: [1, 1, 1], b: [1, 1, 1], base: [0, 0, 0], baseTop: [0, 0, 0], baseAlpha: 1 };
   }
 
   createProgram(fragSrc) {
@@ -332,7 +336,7 @@ export class FluidSim {
 
   render() {
     const gl = this.gl;
-    const { a, b, base, baseAlpha } = this.colors;
+    const { a, b, base, baseTop, baseAlpha } = this.colors;
     const p = this.use("render", [
       ["uVel", this.vel.read.tex],
       ["uMask", this.maskTex],
@@ -340,6 +344,7 @@ export class FluidSim {
     gl.uniform3f(p.loc("uColorA"), a[0], a[1], a[2]);
     gl.uniform3f(p.loc("uColorB"), b[0], b[1], b[2]);
     gl.uniform3f(p.loc("uBase"), base[0], base[1], base[2]);
+    gl.uniform3f(p.loc("uBaseTop"), baseTop[0], baseTop[1], baseTop[2]);
     gl.uniform1f(p.loc("uBaseAlpha"), baseAlpha);
     this.blit(null);
   }
