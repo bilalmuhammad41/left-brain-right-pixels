@@ -6,12 +6,11 @@ import Image from "next/image";
 import TransitionLink from "@/components/PageTransition/TransitionLink";
 import { usePageTransition } from "@/components/PageTransition/PageTransitionContext";
 import { withBasePath } from "@/lib/basePath";
-import { CustomEase, gsap, ScrollTrigger } from "@/lib/gsap";
+import { gsap, ScrollTrigger } from "@/lib/gsap";
 import { useIsClient } from "@/lib/useIsClient";
 import "./HeroAvatar.css";
 
 const IMAGE_INTERVAL_MS = 700;
-const FLIGHT_DURATION = 2.2;
 const RING_SPIN_DURATION = 14;
 /** Scroll distance, in viewport heights, past which the avatar docks and before which it goes home. */
 const DOCK_AFTER = 0.18;
@@ -25,8 +24,6 @@ const images = JSON.parse(process.env.NEXT_PUBLIC_PROFILE_PICTURES ?? "[]").map(
 
 const { interpolate } = gsap.utils;
 
-/** Both axes share one curve so the avatar travels in a straight line: explosive start, long glide to a stop. */
-const leadEase = CustomEase.create("heroAvatarLead", "0.2,0.55,0.25,1");
 
 function AvatarImages({ activeIndex, priority = false }) {
   return images.map((src, i) => (
@@ -46,11 +43,11 @@ function AvatarImages({ activeIndex, priority = false }) {
 }
 
 /**
- * Hero pill that, once the page scrolls, arcs to the bottom-right corner while rounding into a
- * circle, and docks there as a "Contact me" link. Scrolling back up retraces the arc.
+ * Hero pill that, once the page scrolls, rounds into a circle and shrinks to nothing, while a
+ * "Contact me" avatar scales up from nothing in the bottom-right corner. Scrolling back up reverses it.
  *
- * The flight uses a fixed twin portaled to `body`, because ScrollSmoother's transform would
- * otherwise capture `position: fixed`.
+ * The dock is portaled to `body`, because ScrollSmoother's transform would otherwise capture
+ * `position: fixed`.
  */
 export default function HeroAvatar() {
   const isClient = useIsClient();
@@ -76,40 +73,43 @@ export default function HeroAvatar() {
     const shape = dock.querySelector(".hero-avatar-shape");
     const ring = dock.querySelector(".hero-avatar-ring");
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    // Every value runs 0 (pill in the hero) to 1 (docked).
-    const state = { x: 0, y: 0, morph: 0, ring: 0 };
+    // morph: hero pill rounds into a circle. hide: that circle shrinks to nothing.
+    // show: the docked avatar grows from nothing. ring: the "Contact me" text appears.
+    const state = { morph: 0, hide: 0, show: 0, ring: 0 };
     let target = 0;
     let flight = null;
 
     const render = () => {
       // Named keys only: GSAP stores its own cache on tweened objects.
-      const values = [state.x, state.y, state.morph, state.ring];
-      const isHomed = values.every((value) => value === 0);
-      const isDocked = values.every((value) => value === 1);
+      const isHomed = state.morph === 0 && state.hide === 0 && state.show === 0 && state.ring === 0;
+      const isDocked = state.hide === 1 && state.show === 1 && state.ring === 1;
 
-      dock.style.visibility = isHomed ? "" : "visible";
-      slotShape.style.visibility = isHomed || reduce ? "" : "hidden";
+      dock.style.visibility = state.show > 0 || state.ring > 0 ? "visible" : "";
+
+      if (isHomed) {
+        gsap.set(slotShape, { clearProps: "all" });
+      } else {
+        const width = interpolate(slot.offsetWidth, slot.offsetHeight, state.morph);
+        gsap.set(slotShape, {
+          inset: "auto",
+          top: "50%",
+          left: "50%",
+          xPercent: -50,
+          yPercent: -50,
+          width,
+          height: slot.offsetHeight,
+          borderRadius: "999px",
+          scale: Math.max(0, 1 - state.hide),
+        });
+      }
 
       // Docked or hidden: the stylesheet describes the resting state, so resizes need no work.
       if (isHomed || isDocked) {
-        gsap.set([shape, ring], { clearProps: "width,height,transform,opacity" });
+        gsap.set([shape, ring], { clearProps: "transform,opacity" });
         return;
       }
 
-      const from = slot.getBoundingClientRect();
-      const to = dock.getBoundingClientRect();
-      const height = interpolate(from.height, shape.parentElement.offsetWidth, state.morph);
-      // The hero keeps scrolling away during the flight; don't let it drag the avatar off-screen.
-      const fromY = Math.max(from.top + from.height / 2, from.height);
-
-      gsap.set(shape, {
-        width: height * interpolate(from.width / from.height, 1, state.morph),
-        height,
-        xPercent: -50,
-        yPercent: -50,
-        x: (from.left + from.width / 2 - (to.left + to.width / 2)) * (1 - state.x),
-        y: (fromY - (to.top + to.height / 2)) * (1 - state.y),
-      });
+      gsap.set(shape, { scale: Math.max(0, state.show) });
       gsap.set(ring, {
         scale: interpolate(0.55, 1, state.ring),
         rotation: -90 * (1 - state.ring),
@@ -123,30 +123,26 @@ export default function HeroAvatar() {
       flight?.kill();
 
       if (reduce) {
-        gsap.set(state, { x: next, y: next, morph: next, ring: next });
+        gsap.set(state, { morph: next, hide: next, show: next, ring: next });
         render();
         return;
       }
 
-      const docking = next === 1;
-      const duration = FLIGHT_DURATION;
-      // Out: sweep right, then fall into the corner. Home: rise first, then sweep left.
-      flight = gsap
-        .timeline({ onUpdate: render })
-        .to(state, { x: next, duration, ease: leadEase }, 0)
-        .to(state, { y: next, duration, ease: leadEase }, 0)
-        .to(
-          state,
-          { morph: next, duration: duration * 0.65, ease: docking ? "sine.out" : "sine.inOut" },
-          docking ? 0 : duration * 0.15,
-        )
-        .to(
-          state,
-          docking
-            ? { ring: 1, duration: 0.9, ease: "power3.out" }
-            : { ring: 0, duration: 0.3, ease: "power2.out" },
-          docking ? duration * 0.6 : 0,
-        );
+      const tl = gsap.timeline({ onUpdate: render });
+      flight = tl;
+      if (next === 1) {
+        // Pill becomes a circle, the circle collapses, then the dock avatar pops up.
+        tl.to(state, { morph: 1, duration: 0.45, ease: "power2.inOut" }, 0)
+          .to(state, { hide: 1, duration: 0.4, ease: "power3.in" }, 0.25)
+          .to(state, { show: 1, duration: 0.8, ease: "back.out(1.5)" }, 0.6)
+          .to(state, { ring: 1, duration: 0.7, ease: "power3.out" }, 0.9);
+      } else {
+        // The same beats, backwards.
+        tl.to(state, { ring: 0, duration: 0.25, ease: "power2.out" }, 0)
+          .to(state, { show: 0, duration: 0.45, ease: "power3.in" }, 0)
+          .to(state, { hide: 0, duration: 0.6, ease: "power3.out" }, 0.4)
+          .to(state, { morph: 0, duration: 0.5, ease: "power2.inOut" }, 0.7);
+      }
     };
 
     const ctx = gsap.context(() => {
@@ -171,7 +167,7 @@ export default function HeroAvatar() {
     return () => {
       ctx.revert();
       flight?.kill();
-      Object.assign(state, { x: 0, y: 0, morph: 0, ring: 0 });
+      Object.assign(state, { morph: 0, hide: 0, show: 0, ring: 0 });
       render();
     };
   }, [isClient, isHome]);

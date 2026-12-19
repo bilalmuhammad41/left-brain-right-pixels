@@ -1,6 +1,7 @@
 .hero-avatar-slot {
   position: absolute;
   inset: 0;
+  overflow: hidden;
 }
 
 /* Fixed "Contact me" link. Below the nav (50) and the page-transition layers. */
