@@ -200,8 +200,8 @@
   position: relative;
   overflow: hidden;
   width: 100%;
-  max-width: clamp(20rem, 42vw, 40rem);
-  aspect-ratio: 1;
+  max-width: clamp(20rem, 44vw, 50rem);
+  aspect-ratio: 1.2;
   border-radius: 999px;
   will-change: transform;
 }

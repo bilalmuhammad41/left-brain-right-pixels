@@ -1,0 +1,82 @@
+.hero-avatar-slot {
+  position: absolute;
+  inset: 0;
+}
+
+/* Fixed "Contact me" link. Below the nav (50) and the page-transition layers. */
+.hero-avatar-dock {
+  --hero-avatar-dock-size: clamp(6.5rem, 9vw, 8.5rem);
+  position: fixed;
+  right: clamp(0.75rem, 2vw, 2rem);
+  bottom: clamp(0.75rem, 2vw, 2rem);
+  z-index: 45;
+  width: var(--hero-avatar-dock-size);
+  height: var(--hero-avatar-dock-size);
+  border-radius: 50%;
+  color: var(--bg-elevated);
+  visibility: hidden;
+}
+
+.hero-avatar-dock:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px var(--bg-elevated);
+}
+
+.hero-avatar-ring {
+  position: absolute;
+  inset: 0;
+}
+
+.hero-avatar-ring svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.hero-avatar-ring text {
+  fill: var(--text-muted);
+  font-family: var(--font-sans);
+  font-size: 7px;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+/* Docked size and centre of the avatar; the shape flies relative to it. */
+.hero-avatar-seat {
+  position: absolute;
+  inset: 17%;
+}
+
+.hero-avatar-shape {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 100%;
+  height: 100%;
+  transform: translate(-50%, -50%);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+/* Keeps the pill's proportions so the circle shows the same crop as in the hero. */
+.hero-avatar-frame {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  height: 100%;
+  aspect-ratio: 2.2 / 1;
+  transform: translateX(-50%);
+  transition: transform 400ms cubic-bezier(0.25, 1.08, 0.68, 0.98);
+}
+
+.hero-avatar-dock:hover .hero-avatar-frame {
+  transform: translateX(-50%) scale(1.08);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-avatar-frame {
+    transition: none;
+  }
+}
