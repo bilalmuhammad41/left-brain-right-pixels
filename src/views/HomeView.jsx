@@ -213,11 +213,19 @@ export default function HomeView() {
             animateChip(copy, timeline, 0);
             animateTitleStagger(title, timeline, 0);
             animateTitleStagger(desc, timeline, 0.12);
+            // Circle reveal: scales up from the centre.
             timeline.fromTo(
               media,
-              { scale: 0 },
-              { scale: 1, duration: 1.15, ease: "power3.out" },
+              { scale: 0, transformOrigin: "50% 50%" },
+              { scale: 1, duration: 1.6, ease: "expo.out" },
               0,
+            );
+            // Image counter-moves for a kinetic, settling feel.
+            timeline.fromTo(
+              media.querySelector("img"),
+              { scale: 1.5, transformOrigin: "50% 50%" },
+              { scale: 1, duration: 1.8, ease: "expo.out" },
+              0.05,
             );
           },
           "top 85%",
