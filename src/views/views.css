@@ -166,6 +166,7 @@
   justify-content: flex-start;
   text-align: left;
   width: 100%;
+  max-width: 6.5em;
   margin: 0;
   line-height: 0.95;
 }
@@ -199,9 +200,9 @@
   position: relative;
   overflow: hidden;
   width: 100%;
-  max-width: clamp(18rem, 36vw, 34rem);
-  aspect-ratio: 1;
-  border-radius: 1.4rem;
+  max-width: clamp(20rem, 44vw, 50rem);
+  aspect-ratio: 1.2;
+  border-radius: 999px;
   will-change: transform;
 }
 

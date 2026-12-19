@@ -1,7 +1,8 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import Image from "next/image";
+import HeroAvatar from "@/components/HeroAvatar/HeroAvatar";
 import Chip from "@/components/Chip/Chip";
 import JsonLd from "@/components/JsonLd/JsonLd";
 import PageTitle from "@/components/PageTransition/PageTitle";
@@ -24,12 +25,6 @@ import { gsap, ScrollTrigger } from "@/lib/gsap";
 import "@/sections/Home/Home.css";
 import "./views.css";
 
-const PILL_IMAGE_INTERVAL_MS = 700;
-
-const pillImages = JSON.parse(process.env.NEXT_PUBLIC_PROFILE_PICTURES ?? "[]").map((name) =>
-  withBasePath(`/project-assets/profile-pictures/${encodeURIComponent(name)}`),
-);
-
 const introHighlightSources = [
   "/project-assets/blanx/ai-builder.png",
   "/project-assets/blanx/signin.png",
@@ -51,15 +46,6 @@ export default function HomeView() {
   const introSectionRef = useRef(null);
   const circleRef = useRef(null);
   const servicesRef = useRef(null);
-  const [pillIndex, setPillIndex] = useState(0);
-
-  useEffect(() => {
-    const id = setInterval(
-      () => setPillIndex((i) => (i + 1) % pillImages.length),
-      PILL_IMAGE_INTERVAL_MS,
-    );
-    return () => clearInterval(id);
-  }, []);
 
   useEffect(() => {
     const section = introSectionRef.current;
@@ -213,11 +199,19 @@ export default function HomeView() {
             animateChip(copy, timeline, 0);
             animateTitleStagger(title, timeline, 0);
             animateTitleStagger(desc, timeline, 0.12);
+            // Circle reveal: scales up from the centre.
             timeline.fromTo(
               media,
-              { scale: 0 },
-              { scale: 1, duration: 1.15, ease: "power3.out" },
+              { scale: 0, transformOrigin: "50% 50%" },
+              { scale: 1, duration: 1.6, ease: "expo.out" },
               0,
+            );
+            // Image counter-moves for a kinetic, settling feel.
+            timeline.fromTo(
+              media.querySelector("img"),
+              { scale: 1.5, transformOrigin: "50% 50%" },
+              { scale: 1, duration: 1.8, ease: "expo.out" },
+              0.05,
             );
           },
           "top 85%",
@@ -259,20 +253,7 @@ export default function HomeView() {
             <Typography variant="display-xl" weight="bold" as="div" className="home-headline-wrap">
               <div className="home-headline-line">
                 <PageTitle title="I build" className="home-headline" />
-                <span className="home-hero-pill page-enter-pill">
-                  {pillImages.map((src, i) => (
-                    <Image
-                      key={src}
-                      src={src}
-                      alt=""
-                      width={600}
-                      height={300}
-                      priority={i === 0}
-                      className={`home-hero-pill-image home-hero-pill-image--portrait${i === pillIndex ? " active" : ""
-                        }`}
-                    />
-                  ))}
-                </span>
+                <HeroAvatar />
               </div>
               <div className="home-headline-line">
                 <PageTitle title="products with taste" className="home-headline" />
@@ -285,7 +266,7 @@ export default function HomeView() {
                 as="p"
                 className="home-hero-summary page-enter-fade"
               >
-                Creating delightful user experiences that look good and feel effortless to use.
+                I do the thinking so your users don&apos;t have to.
               </Typography>
 
             </div>

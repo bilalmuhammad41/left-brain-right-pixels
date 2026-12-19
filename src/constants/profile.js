@@ -1,5 +1,5 @@
 /** Canonical origin for the deployed portfolio. Discovery URLs always use this. */
-export const SITE_URL = "https://bilalmuhammad41.github.io/left-brain-right-pixels";
+export const SITE_URL = "https://muhammadbilal.dev";
 
 /** Date the public profile copy was last updated. */
 export const PROFILE_UPDATED = "2026-09-27";

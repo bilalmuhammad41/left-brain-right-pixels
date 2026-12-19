@@ -23,9 +23,6 @@ defaults:
   run:
     shell: bash
 
-env:
-  NEXT_PUBLIC_BASE_PATH: /left-brain-right-pixels
-
 jobs:
   deploy:
     runs-on: ubuntu-latest

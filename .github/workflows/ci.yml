@@ -14,9 +14,6 @@ defaults:
   run:
     shell: bash
 
-env:
-  NEXT_PUBLIC_BASE_PATH: /left-brain-right-pixels
-
 jobs:
   quality:
     name: Lint & static build
@@ -54,8 +51,8 @@ jobs:
             echo "::error::Missing out/.nojekyll (required for GitHub Pages)."
             exit 1
           fi
-          if ! grep -q '"/left-brain-right-pixels/_next/' out/index.html; then
-            echo "::error::Built index.html is missing /left-brain-right-pixels base path prefixes."
+          if grep -q '/left-brain-right-pixels/_next/' out/index.html; then
+            echo "::error::Built index.html still contains the old /left-brain-right-pixels base path (custom domain serves from /)."
             exit 1
           fi
           echo "Static export verified."
