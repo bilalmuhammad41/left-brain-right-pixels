@@ -4,10 +4,10 @@ import { fileURLToPath } from "node:url";
 import { blogPosts } from "../src/constants/blog.js";
 import { projects, skills } from "../src/constants/index.js";
 import {
+  CONTACT_EMAIL,
   SITE_URL,
   absoluteUrl,
   blogIntro,
-  contactIntro,
   faqs,
   markdownUrl,
   profile,
@@ -176,7 +176,7 @@ function contactMarkdown() {
 
 Canonical page: ${absoluteUrl("/contact")}
 
-${contactIntro}
+Email: [${CONTACT_EMAIL}](mailto:${CONTACT_EMAIL})
 
 ## Profiles
 

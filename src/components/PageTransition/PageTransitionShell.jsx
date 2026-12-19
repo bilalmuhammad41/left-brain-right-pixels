@@ -113,6 +113,10 @@ const PageTransitionShell = ({ formattedTime, children, introReady = true }) => 
 
       ensureRendered(toSlug);
       await waitForPage(toSlug);
+      // The curtain takes the next page's palette so the swap behind it is seamless.
+      if (curtainRef.current) {
+        curtainRef.current.dataset.theme = PAGE_REGISTRY[toSlug]?.theme ?? "light";
+      }
       await slideCurtainUp(curtainRef.current, overlayRef.current);
 
       skipPathSync.current = true;
@@ -230,6 +234,7 @@ const PageTransitionShell = ({ formattedTime, children, introReady = true }) => 
                 <PageView
                   key={slug}
                   slug={slug}
+                  theme={entry.theme}
                   isActive={activeSlug === slug}
                   registerPageRef={registerPageRef}
                 >
@@ -246,7 +251,7 @@ const PageTransitionShell = ({ formattedTime, children, introReady = true }) => 
   );
 };
 
-function PageView({ slug, isActive, registerPageRef, children }) {
+function PageView({ slug, theme = "light", isActive, registerPageRef, children }) {
   const rootRef = useRef(null);
   const contentRef = useRef(null);
 
@@ -259,6 +264,7 @@ function PageView({ slug, isActive, registerPageRef, children }) {
       ref={rootRef}
       className={`page-view ${isActive ? "page-view--active" : ""}`}
       data-page={slug}
+      data-theme={theme}
       aria-hidden={!isActive}
     >
       <div ref={contentRef} className="page-view__content">

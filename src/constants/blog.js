@@ -97,12 +97,14 @@ const blogPosts = [
 ];
 
 const interestOptions = [
-  "Software Engineering",
-  "UI/UX Workflow Design",
-  "Travel & Aviation Software",
-  "Branding",
-  "Motion Design",
-  "Other",
+  "Software Development",
+  "UI/UX Design",
+  "Product Design",
+  "AI Integration",
+  "App Development",
+  "Website Design",
+  "Website Redesign",
+  "Motion & Interaction",
 ];
 
 export { blogPosts, interestOptions };

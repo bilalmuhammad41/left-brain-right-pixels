@@ -246,7 +246,7 @@ export default function HomeView() {
             <TypeText text={`${profile.name} — ${profile.jobTitle}`} className="home-hero-kicker">
               <span className="home-hero-dot" aria-hidden="true" />
             </TypeText>
-            <TypeText text="Portfolio — 2026" className="home-hero-kicker" />
+            <TypeText text="Portfolio — 2027" className="home-hero-kicker" />
           </div>
 
           <div className="home-hero-main">
@@ -284,13 +284,7 @@ export default function HomeView() {
             ))}
           </div>
           <div className="overflow-hidden home-intro-text-wrap">
-            <Typography
-              variant="label-large"
-              as="h2"
-              className="home-intro-heading page-enter-fade"
-            >
-              Who Am I?
-            </Typography>
+           
             <Typography
               variant="display-medium"
               weight="medium"

@@ -31,7 +31,7 @@ export const PAGE_REGISTRY = {
   "/projects/{slug}": { component: ProjectDetailView, title, project },
   "/services": { component: ServicesView, title: "Services" },
   "/blog": { component: BlogView, title: "Blog" },
-  "/contact": { component: ContactView, title: "Contact" },
+  "/contact": { component: ContactView, title: "Contact", theme: "dark" },
 };
 ```
 

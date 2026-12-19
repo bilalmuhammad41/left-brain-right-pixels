@@ -14,20 +14,22 @@ Semantic tokens, typography, breakpoints, and interaction attributes. Source of 
 
 ### Palette
 
-| Token | Value |
-|-------|-------|
-| `--bg` | `#ebebeb` |
-| `--bg-elevated` | `#ffffff` |
-| `--text` | `#161616` |
-| `--text-muted` | `#6b6b6b` |
-| `--text-dim` | `#9a9a9a` |
-| `--border` | `rgba(0,0,0,0.12)` |
-| `--accent` | `#161616` |
-| `--overlay-scrim` | `rgba(0,0,0,0.5)` |
-| `--curtain-shadow` | `0 -28px 80px rgba(0,0,0,0.16)` |
-| `--mobile-menu-bg` | `#ebebea` |
-| `--mobile-menu-text` | `#161616` |
-| `--mobile-menu-border` | `rgba(0,0,0,0.1)` |
+Dark applies while a page registered with `theme: "dark"` is active.
+
+| Token | Light | Dark |
+|-------|-------|------|
+| `--bg` | `#ebebeb` | `#161616` |
+| `--bg-elevated` | `#ffffff` | `#242424` |
+| `--text` | `#161616` | `#ffffff` |
+| `--text-muted` | `#6b6b6b` | `#a8a8a8` |
+| `--text-dim` | `#9a9a9a` | `#8c8c8c` |
+| `--border` | `rgba(0,0,0,0.12)` | `rgba(255,255,255,0.2)` |
+| `--accent` | `#161616` | `#ffffff` |
+| `--overlay-scrim` | `rgba(0,0,0,0.5)` | same |
+| `--curtain-shadow` | `0 -28px 80px rgba(0,0,0,0.16)` | same |
+| `--mobile-menu-bg` | `#ebebea` | `#161616` |
+| `--mobile-menu-text` | `#161616` | `#ffffff` |
+| `--mobile-menu-border` | `rgba(0,0,0,0.1)` | `rgba(255,255,255,0.16)` |
 
 ## Layout tokens
 

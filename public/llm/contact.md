@@ -2,7 +2,7 @@
 
 Canonical page: https://muhammadbilal.dev/contact/
 
-For software engineering, UI/UX workflow design, and travel or aviation product work, send the brief below.
+Email: [hello@muhammadbilal.dev](mailto:hello@muhammadbilal.dev)
 
 ## Profiles
 
