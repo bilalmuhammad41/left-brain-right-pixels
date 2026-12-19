@@ -110,3 +110,7 @@ No Redux/Zustand. One React context:
 - [design-system.md](./design-system.md) — tokens, typography, interaction attrs
 - [../features/feature-map.md](../features/feature-map.md) — feature boundaries
 - [../components/component-index.md](../components/component-index.md) — component inventory
+
+## Analytics
+
+Cloudflare Web Analytics beacon is injected in `src/app/layout.jsx` only when `NEXT_PUBLIC_CF_ANALYTICS_TOKEN` is set at build time. In CI it comes from the GitHub repo **variable** `CF_ANALYTICS_TOKEN` (`deploy-github-pages.yml`). Cookie-free; no consent banner needed. The beacon tracks SPA route changes via `history.pushState`.
