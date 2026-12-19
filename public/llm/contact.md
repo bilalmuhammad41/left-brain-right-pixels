@@ -1,6 +1,6 @@
 # Contact
 
-Canonical page: https://bilalmuhammad41.github.io/left-brain-right-pixels/contact/
+Canonical page: https://muhammadbilal.dev/contact/
 
 For software engineering, UI/UX workflow design, and travel or aviation product work, send the brief below.
 

@@ -1,6 +1,6 @@
 # THIS IS DIGITAL
 
-Canonical page: https://bilalmuhammad41.github.io/left-brain-right-pixels/projects/this-is-digital/
+Canonical page: https://muhammadbilal.dev/projects/this-is-digital/
 
 A digital agency landing page recreation
 

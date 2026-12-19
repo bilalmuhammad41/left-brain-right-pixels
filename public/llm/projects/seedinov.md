@@ -1,6 +1,6 @@
 # SEEDINOV
 
-Canonical page: https://bilalmuhammad41.github.io/left-brain-right-pixels/projects/seedinov/
+Canonical page: https://muhammadbilal.dev/projects/seedinov/
 
 Studio site for custom software, AI products, and shipped case studies
 

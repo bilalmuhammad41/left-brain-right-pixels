@@ -1,6 +1,6 @@
 # Services
 
-Canonical page: https://bilalmuhammad41.github.io/left-brain-right-pixels/services/
+Canonical page: https://muhammadbilal.dev/services/
 
 Muhammad Bilal specializes in software engineering for travel and aviation products, and in UI/UX workflow design. He is a software engineer with a design practice: design thinking up front, then a reliable interface in code.
 

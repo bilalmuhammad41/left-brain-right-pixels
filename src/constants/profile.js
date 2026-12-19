@@ -16,6 +16,7 @@ export const profile = {
   name: "Muhammad Bilal",
   alternateName: "M Bilal",
   jobTitle: "Software Engineer",
+  tagline: "An engineer who speaks fluent design",
   location: "Pakistan",
   worksFor: {
     name: "Aeroglobe",
@@ -67,6 +68,8 @@ export const sitePages = {
     markdown: "llm/index.md",
     title: "Muhammad Bilal — Software Engineer",
     absoluteTitle: true,
+    ogTitle: "Muhammad Bilal",
+    ogDescription: "An engineer who speaks fluent design",
     description:
       "Software engineer with a design practice. Muhammad Bilal builds reliable interfaces and UI/UX workflows, including travel and aviation software at Aeroglobe.",
     changeFrequency: "monthly",
