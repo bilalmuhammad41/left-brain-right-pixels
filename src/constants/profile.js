@@ -74,7 +74,7 @@ export const sitePages = {
     ogTitle: "Muhammad Bilal",
     ogDescription: "An engineer who speaks fluent design",
     description:
-      "Software engineer with a design practice. Muhammad Bilal builds reliable interfaces and UI/UX workflows, including travel and aviation software at Aeroglobe.",
+      "An engineer who speaks fluent design.",
     changeFrequency: "monthly",
     priority: 1,
   },
@@ -83,7 +83,7 @@ export const sitePages = {
     markdown: "llm/services.md",
     title: "Services",
     description:
-      "Software engineering, design thinking, and UI/UX workflow design for product teams, including travel and aviation software.",
+      "Software engineering, design thinking, and UI/UX workflow design for product teams.",
     changeFrequency: "monthly",
     priority: 0.9,
   },
@@ -92,16 +92,16 @@ export const sitePages = {
     markdown: "llm/projects.md",
     title: "Work",
     description:
-      "A curated collection of projects across  web design, development, and product design. Each project here represents a specific brief, a specific challenge, and a specific outcome.",
+      "A curated collection of projects across  web design, development, and product design.",
     changeFrequency: "monthly",
     priority: 0.8,
   },
   blog: {
     path: "/blog",
     markdown: "llm/blog.md",
-    title: "Notes",
+    title: "Blogs",
     description:
-      "Notes from Muhammad Bilal on interface craft, motion, and frontend engineering.",
+      "Blogs studies on motion, interface design and frontend engineering.",
     changeFrequency: "monthly",
     priority: 0.5,
   },
@@ -110,20 +110,20 @@ export const sitePages = {
     markdown: "llm/contact.md",
     title: "Contact",
     description:
-      "Hire Muhammad Bilal for software engineering, UI/UX workflow design, and travel or aviation product work.",
+      "Reach out to me!",
     changeFrequency: "yearly",
     priority: 0.7,
   },
 };
 
 export const servicesIntro =
-  "Muhammad Bilal specializes in software engineering for travel and aviation products, and in UI/UX workflow design. He is a software engineer with a design practice: design thinking up front, then a reliable interface in code.";
+  "I am a software engineer with a design practice: design thinking up front, then a reliable interface in code.";
 
 export const projectsIntro =
-  "A curated collection of projects across  web design, development, and product design. Each project here represents a specific brief, a specific challenge, and a specific outcome.";
+  "A curated collection of projects across  web design, development, and product design.";
 
 export const blogIntro =
-  "Notes on interface craft, motion, and frontend engineering from Muhammad Bilal.";
+  "Blogs on interface motion, interface design and frontend engineering.";
 
 /** Absolute URL for an HTML route. Always includes a trailing slash. */
 export function absoluteUrl(path = "/") {
