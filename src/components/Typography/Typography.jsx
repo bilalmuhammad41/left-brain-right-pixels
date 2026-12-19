@@ -20,8 +20,17 @@ export const TYPOGRAPHY_VARIANTS = {
   "body-small": "p",
 };
 
+/** Optional weight override; omit to use the variant's token weight. */
+export const TYPOGRAPHY_WEIGHTS = ["regular", "medium", "bold", "black"];
+
+/** Class string for a variant + optional weight, for components that own their own markup. */
+export function typographyClass(variant, weight) {
+  return `type-${variant}${weight ? ` type-weight-${weight}` : ""}`;
+}
+
 export default function Typography({
   variant = "body-medium",
+  weight,
   as,
   className = "",
   children,
@@ -30,7 +39,7 @@ export default function Typography({
   const Tag = as ?? TYPOGRAPHY_VARIANTS[variant] ?? "p";
 
   return (
-    <Tag className={`type-${variant} ${className}`.trim()} {...rest}>
+    <Tag className={`${typographyClass(variant, weight)} ${className}`.trim()} {...rest}>
       {children}
     </Tag>
   );

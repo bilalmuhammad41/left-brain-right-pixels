@@ -29,11 +29,11 @@
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  font: var(--type-display-xl);
-  font-weight: 900;
-  line-height: 1.2;
-  letter-spacing: 0;
   text-align: center;
+}
+
+.page-view .page-title {
+  line-height: 1.2;
 }
 
 .page-header {

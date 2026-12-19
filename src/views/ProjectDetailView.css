@@ -7,8 +7,6 @@
 .project-detail-kicker.page-title {
   justify-content: flex-start;
   margin: 0 0 0.85rem;
-  font: var(--type-body-large);
-  letter-spacing: var(--type-body-large-tracking);
   text-align: left;
 }
 
@@ -16,8 +14,6 @@
   justify-content: flex-start;
   max-width: 11em;
   margin: 0;
-  font: var(--type-display-large);
-  letter-spacing: var(--type-display-large-tracking);
   text-align: left;
 }
 

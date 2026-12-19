@@ -1,16 +1,22 @@
 "use client";
 
+import { typographyClass } from "@/components/Typography/Typography";
+
 export function PageTitle({
   title,
   className = "",
   noEndSpace = false,
   as: Tag = "h1",
+  variant = "display-xl",
+  weight = "bold",
 }) {
   const words = (title || "").split(" ");
 
   return (
     <Tag
-      className={`page-title ${noEndSpace ? "page-title--no-end-space" : ""} ${className}`.trim()}
+      className={`page-title ${typographyClass(variant, weight)} ${
+        noEndSpace ? "page-title--no-end-space" : ""
+      } ${className}`.trim()}
       aria-label={title}
     >
       {words.map((word, wordIndex) => {

@@ -55,6 +55,15 @@ export function projectMetadata(project) {
   });
 }
 
+export function blogPostMetadata(post) {
+  return pageMetadata({
+    path: `/blog/${post.slug}`,
+    markdown: sitePages.blog.markdown,
+    title: post.title,
+    description: post.excerpt,
+  });
+}
+
 function personNode() {
   return {
     "@type": "Person",

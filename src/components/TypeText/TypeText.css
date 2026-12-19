@@ -5,3 +5,9 @@
 .type-char {
   white-space: pre;
 }
+
+/* Keeps each word intact so long text wraps between words. */
+.type-word {
+  display: inline-block;
+  white-space: nowrap;
+}

@@ -1,0 +1,97 @@
+.btn-pill {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.9em 2em;
+  color: var(--btn-color);
+  background: transparent;
+  border: 1.5px solid var(--btn-color);
+  border-radius: 999px;
+  cursor: pointer;
+  text-decoration: none;
+  transition: color 0.25s ease 0.05s;
+}
+
+.btn-pill::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: -15%;
+  top: 100%;
+  width: 130%;
+  height: 220%;
+  border-radius: 50% 50% 0 0;
+  background-color: var(--btn-color);
+  transform: translateY(0);
+  transition:
+    transform 0.4s cubic-bezier(0.65, 0, 0.15, 1),
+    border-radius 0.4s cubic-bezier(0.65, 0, 0.15, 1);
+}
+
+.btn-pill:hover::before {
+  transform: translateY(-62%);
+  border-radius: 50% 50% 0 0 / 22% 22% 0 0;
+}
+
+.btn-pill .roll {
+  display: block;
+  overflow: hidden;
+  height: 1.25em;
+  line-height: 1.25;
+}
+
+.btn-pill .roll-track {
+  display: block;
+  transition: transform 0.4s cubic-bezier(0.65, 0, 0.15, 1);
+  will-change: transform;
+}
+
+.btn-pill:hover .roll-track {
+  transform: translateY(-50%);
+}
+
+.btn-pill .roll-text {
+  display: block;
+  height: 1.25em;
+  line-height: 1.25;
+  white-space: nowrap;
+}
+
+.btn-pill .roll-text:last-child {
+  color: var(--btn-hover-color);
+}
+
+/* icon-only circle variant: children is an svg, rolled like the text label */
+.btn-pill.btn-icon {
+  width: 3.25rem;
+  height: 3.25rem;
+  padding: 0;
+  border-radius: 50%;
+}
+
+.btn-pill.btn-icon .roll,
+.btn-pill.btn-icon .roll-text {
+  height: 1rem;
+}
+
+.btn-pill.btn-icon .roll-text {
+  display: grid;
+  place-items: center;
+}
+
+.btn-pill.btn-icon svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn-pill,
+  .btn-pill::before,
+  .btn-pill .roll-track {
+    transition-duration: 0.01s;
+    transition-delay: 0s;
+  }
+}

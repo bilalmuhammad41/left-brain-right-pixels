@@ -302,9 +302,16 @@ export default function ProjectDetailView({ project }) {
       <JsonLd data={projectJsonLd(project)} />
 
       <header className="project-detail-hero">
-        <PageTitle title={project.title} className="project-detail-kicker" />
+        <PageTitle
+          title={project.title}
+          variant="body-large"
+          weight="regular"
+          className="project-detail-kicker"
+        />
         <PageTitle
           as="p"
+          variant="display-large"
+          weight="regular"
           title={project.description}
           className="project-detail-headline"
         />

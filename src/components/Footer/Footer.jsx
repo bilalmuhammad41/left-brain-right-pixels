@@ -1,44 +1,19 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import Button from "@/components/Button/Button";
 import FluidText from "@/components/FluidText/FluidText";
 import TransitionLink from "@/components/PageTransition/TransitionLink";
 import Typography from "@/components/Typography/Typography";
 import { NavItems } from "@/constants";
 import { SITE_URL, profile, socials } from "@/constants/profile";
-import { gsap, scrollToTop } from "@/lib/gsap";
+import { scrollToTop } from "@/lib/gsap";
 import "./Footer.css";
 
 const siteLabel = SITE_URL.replace(/^https?:\/\//, "");
 
 export default function Footer() {
-  const footerRef = useRef(null);
-  const fluidRef = useRef(null);
-
-  // Squeeze the wordmark vertically, then expand it as the footer scrolls into view (scrubbed).
-  useEffect(() => {
-    const ctx = gsap.context(() => {
-      gsap.fromTo(
-        fluidRef.current,
-        { scaleY: 0 },
-        {
-          scaleY: 1,
-          ease: "none",
-          scrollTrigger: {
-            trigger: fluidRef.current,
-            endTrigger: footerRef.current,
-            start: "top bottom",
-            end: "bottom bottom",
-            scrub: true,
-          },
-        },
-      );
-    }, footerRef);
-    return () => ctx.revert();
-  }, []);
-
   return (
-    <footer ref={footerRef} className="site-footer">
+    <footer className="site-footer">
       <div className="section-container site-footer-inner">
         <Typography variant="label-medium" as="p" className="site-footer-kicker">
           <span className="site-footer-dot" aria-hidden="true" />
@@ -49,9 +24,9 @@ export default function Footer() {
           Let&apos;s figure it out <span className="site-footer-title-accent">together.</span>
         </Typography>
 
-        <TransitionLink href="/contact" className="site-footer-contact type-title-medium">
+        <Button href="/contact" color="var(--primary)">
           Book a free discovery call
-        </TransitionLink>
+        </Button>
 
         <div className="site-footer-lower">
           <div>
@@ -83,8 +58,10 @@ export default function Footer() {
             </ul>
           </div>
 
-          <button
-            type="button"
+          <Button
+            icon
+            color="var(--bg-elevated)"
+            hoverColor="var(--dark-color)"
             className="site-footer-top"
             aria-label="Back to top"
             data-cursor="-exclusion"
@@ -100,11 +77,11 @@ export default function Footer() {
                 strokeLinejoin="round"
               />
             </svg>
-          </button>
+          </Button>
         </div>
 
-        <div ref={fluidRef} className="site-footer-fluid-scale">
-          <FluidText text="M.Bilal" className="site-footer-fluid" />
+        <div className="site-footer-fluid-scale">
+          <FluidText text="MBILAL" className="site-footer-fluid" />
         </div>
 
         <div className="site-footer-bar">

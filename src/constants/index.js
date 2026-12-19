@@ -502,7 +502,6 @@ const projects = [
 
 const NavItems = [
   { title: "Work", link: "/projects" },
-  { title: "Services", link: "/services" },
   { title: "Blog", link: "/blog" },
   { title: "Contact", link: "/contact" },
 ];
@@ -510,7 +509,6 @@ const NavItems = [
 const MobileNavItems = [
   { title: "Home", link: "/" },
   { title: "Work", link: "/projects" },
-  { title: "Services", link: "/services" },
   { title: "Blog", link: "/blog" },
   { title: "Contact", link: "/contact" },
   ...socials.map((item) => ({ title: item.name, link: item.link })),
@@ -518,17 +516,23 @@ const MobileNavItems = [
 
 const skills = [
   {
+    tag: "React & Next.js",
     title: "Software Engineering",
+    media: "/project-assets/blanx/ai-builder.png", // placeholder
     description:
       "Reliable product engineering in React and Next.js. Interfaces built to stay clear and maintainable after launch.",
   },
   {
+    tag: "User Flows",
     title: "UI/UX Workflow Design",
+    media: "/project-assets/this-is-digital/sub-hero-section.png", // placeholder
     description:
       "Design thinking applied to real workflows. He maps the steps a person takes, then designs the interface around that path.",
   },
   {
+    tag: "Booking Systems",
     title: "Travel and Aviation",
+    media: "/project-assets/this-is-digital/case-studies.png", // placeholder
     description:
       "Software for travel and aviation products, from the booking flow to the operational interface. Currently at Aeroglobe.",
   },
@@ -537,6 +541,7 @@ const skills = [
 // Placeholder images — swap `media` for gif/video later.
 const services = [
   {
+    tag: "Full-Stack",
     title: "Software Engineering",
     description:
       "Scalable, maintainable front-end and full-stack systems, built to ship fast and stay clean as products grow.",
@@ -545,6 +550,7 @@ const services = [
   },
   
   {
+    tag: "GSAP Animation",
     title: "Motion & Interaction",
     description:
       "GSAP-driven transitions and micro-interactions that give interfaces rhythm, feedback and personality.",
@@ -552,6 +558,7 @@ const services = [
     media: "/project-assets/this-is-digital/sub-hero-section.png",
   },
   {
+    tag: "Roadmapping",
     title: "Product Strategy",
     description:
       "Turning fuzzy goals into clear scope, priorities and flows, so the right thing gets built first.",

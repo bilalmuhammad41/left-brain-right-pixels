@@ -62,14 +62,12 @@
   width: 100%;
 }
 
-.home-headline-wrap {
+.home-hero-main .home-headline-wrap {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   width: 100%;
   margin: 0;
-  font: var(--type-display-xl);
-  font-weight: 900;
   letter-spacing: -0.045em;
   line-height: 0.85;
 }
@@ -232,7 +230,7 @@
 }
 
 .home-intro-section {
-  --intro-pill-height: 550px;
+  --intro-pill-height: min(550px, 60vw);
   background-color: var(--dark-color);
   color: var(--bg-elevated);
   padding-block: clamp(4rem, 12vw, 8rem);
@@ -291,14 +289,7 @@
 
 .home-intro-statement {
   width: 100%;
-  font: var(--type-display-medium);
-  letter-spacing: var(--type-display-medium-tracking);
-}
-
-.home-intro-statement-highlighted {
-  font: var(--type-display-medium);
-  letter-spacing: var(--type-display-medium-tracking);
-  color: var(--primary);
+  max-width: 65rem;
 }
 
 .delay-200 {
