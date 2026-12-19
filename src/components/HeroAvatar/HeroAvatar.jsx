@@ -10,6 +10,7 @@ import { gsap, ScrollTrigger } from "@/lib/gsap";
 import { useIsClient } from "@/lib/useIsClient";
 import "./HeroAvatar.css";
 
+const CONTACT_SLUG = "/contact";
 const IMAGE_INTERVAL_MS = 700;
 const RING_SPIN_DURATION = 14;
 /** Scroll distance, in viewport heights, past which the avatar docks and before which it goes home. */
@@ -68,7 +69,7 @@ export default function HeroAvatar() {
     const slot = slotRef.current;
     const slotShape = slotShapeRef.current;
     const dock = dockRef.current;
-    if (!isClient || !isHome || !slot || !slotShape || !dock) return;
+    if (!isClient || !slot || !slotShape || !dock) return;
 
     const shape = dock.querySelector(".hero-avatar-shape");
     const ring = dock.querySelector(".hero-avatar-ring");
@@ -76,8 +77,6 @@ export default function HeroAvatar() {
     // morph: hero pill rounds into a circle. hide: that circle shrinks to nothing.
     // show: the docked avatar grows from nothing. ring: the "Contact me" text appears.
     const state = { morph: 0, hide: 0, show: 0, ring: 0 };
-    let target = 0;
-    let flight = null;
 
     const render = () => {
       // Named keys only: GSAP stores its own cache on tweened objects.
@@ -89,14 +88,15 @@ export default function HeroAvatar() {
       if (isHomed) {
         gsap.set(slotShape, { clearProps: "all" });
       } else {
-        const width = interpolate(slot.offsetWidth, slot.offsetHeight, state.morph);
+        // Pill -> circle is a mask change only: the images live in a fixed-size frame inside.
         gsap.set(slotShape, {
-          inset: "auto",
           top: "50%",
           left: "50%",
+          right: "auto",
+          bottom: "auto",
           xPercent: -50,
           yPercent: -50,
-          width,
+          width: interpolate(slot.offsetWidth, slot.offsetHeight, state.morph),
           height: slot.offsetHeight,
           borderRadius: "999px",
           scale: Math.max(0, 1 - state.hide),
@@ -117,31 +117,25 @@ export default function HeroAvatar() {
       });
     };
 
-    const flyTo = (next) => {
+    // One paused timeline is the single source of truth. Scrolling plays or reverses it from
+    // wherever it currently is, so interrupting a flight never restarts or skips a beat.
+    // Pill becomes a circle, the circle collapses, then the dock avatar pops up.
+    const flight = gsap.timeline({ paused: true, onUpdate: render });
+    flight
+      .to(state, { morph: 1, duration: 0.45, ease: "power2.inOut" }, 0)
+      .to(state, { hide: 1, duration: 0.4, ease: "power3.in" }, 0.25)
+      .to(state, { show: 1, duration: 0.8, ease: "back.out(1.5)" }, 0.6)
+      .to(state, { ring: 1, duration: 0.7, ease: "power3.out" }, 0.9);
+
+    let target = 0;
+    const flyTo = (next, instant = false) => {
       if (next === target) return;
       target = next;
-      flight?.kill();
-
-      if (reduce) {
-        gsap.set(state, { morph: next, hide: next, show: next, ring: next });
+      if (instant || reduce) {
+        flight.progress(next).pause();
         render();
-        return;
-      }
-
-      const tl = gsap.timeline({ onUpdate: render });
-      flight = tl;
-      if (next === 1) {
-        // Pill becomes a circle, the circle collapses, then the dock avatar pops up.
-        tl.to(state, { morph: 1, duration: 0.45, ease: "power2.inOut" }, 0)
-          .to(state, { hide: 1, duration: 0.4, ease: "power3.in" }, 0.25)
-          .to(state, { show: 1, duration: 0.8, ease: "back.out(1.5)" }, 0.6)
-          .to(state, { ring: 1, duration: 0.7, ease: "power3.out" }, 0.9);
       } else {
-        // The same beats, backwards.
-        tl.to(state, { ring: 0, duration: 0.25, ease: "power2.out" }, 0)
-          .to(state, { show: 0, duration: 0.45, ease: "power3.in" }, 0)
-          .to(state, { hide: 0, duration: 0.6, ease: "power3.out" }, 0.4)
-          .to(state, { morph: 0, duration: 0.5, ease: "power2.inOut" }, 0.7);
+        next === 1 ? flight.play() : flight.reverse();
       }
     };
 
@@ -156,27 +150,38 @@ export default function HeroAvatar() {
       }
 
       // The gap between the two lines stops small scrolls from flipping the avatar back and forth.
-      ScrollTrigger.create({
+      if (!isHome) {
+        // Every other page keeps the avatar docked, except the contact page it links to.
+        if (activeSlug !== CONTACT_SLUG) flyTo(1, true);
+        return;
+      }
+
+      const trigger = ScrollTrigger.create({
         start: () => window.innerHeight * HOME_BEFORE,
         end: () => window.innerHeight * DOCK_AFTER,
         onLeave: () => flyTo(1),
         onLeaveBack: () => flyTo(0),
       });
+
+      // Mounting while already scrolled past the dock line (restored scroll, back navigation).
+      if (trigger.scroll() > trigger.end) flyTo(1, true);
     });
 
     return () => {
       ctx.revert();
-      flight?.kill();
+      flight.kill();
       Object.assign(state, { morph: 0, hide: 0, show: 0, ring: 0 });
       render();
     };
-  }, [isClient, isHome]);
+  }, [isClient, isHome, activeSlug]);
 
   return (
     <>
       <span ref={slotRef} className="home-hero-pill page-enter-pill">
         <span ref={slotShapeRef} className="hero-avatar-slot">
-          <AvatarImages activeIndex={imageIndex} priority />
+          <span className="hero-avatar-frame">
+            <AvatarImages activeIndex={imageIndex} priority />
+          </span>
         </span>
       </span>
 
