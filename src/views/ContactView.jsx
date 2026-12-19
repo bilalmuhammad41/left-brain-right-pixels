@@ -1,19 +1,32 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { interestOptions } from "@/constants/blog";
-import { contactIntro } from "@/constants/profile";
+import { CONTACT_EMAIL } from "@/constants/profile";
 import Button from "@/components/Button/Button";
 import JsonLd from "@/components/JsonLd/JsonLd";
 import PageTitle from "@/components/PageTransition/PageTitle";
+import { MAX_ATTACHMENT_BYTES, sendContactRequest } from "@/lib/contact";
+import { refreshScroll } from "@/lib/gsap";
 import { contactJsonLd } from "@/lib/seo";
 import "./ContactView.css";
 import "./views.css";
 
 export default function ContactView() {
   const [interests, setInterests] = useState([]);
-  const [fileName, setFileName] = useState("No file chosen");
-  const [submitted, setSubmitted] = useState(false);
+  const [fileName, setFileName] = useState("");
+  const fileInputRef = useRef(null);
+  // idle | sending | sent | error | file-too-large
+  const [status, setStatus] = useState("idle");
+  const sending = status === "sending";
+
+  // The status message changes the form height.
+  const previousStatus = useRef(status);
+  useEffect(() => {
+    if (previousStatus.current === status) return;
+    previousStatus.current = status;
+    refreshScroll();
+  }, [status]);
 
   const toggleInterest = (option) => {
     setInterests((prev) =>
@@ -23,9 +36,50 @@ export default function ContactView() {
     );
   };
 
-  const handleSubmit = (event) => {
+  const handleFileChange = (event) => {
+    setFileName(event.target.files?.[0]?.name ?? "");
+    if (status === "file-too-large") setStatus("idle");
+  };
+
+  const removeFile = () => {
+    fileInputRef.current.value = "";
+    setFileName("");
+    if (status === "file-too-large") setStatus("idle");
+    fileInputRef.current.focus({ preventScroll: true });
+  };
+
+  const handleSubmit = async (event) => {
     event.preventDefault();
-    setSubmitted(true);
+    if (sending) return;
+
+    const form = event.currentTarget;
+    const data = new FormData(form);
+    const file = data.get("attachment");
+
+    if (file?.size > MAX_ATTACHMENT_BYTES) {
+      setStatus("file-too-large");
+      return;
+    }
+    if (file?.name) {
+      // Also sent as text, so a dropped upload is still noticeable in the email.
+      data.set("attachment_name", file.name);
+    } else {
+      data.delete("attachment");
+    }
+    data.set("interests", interests.join(", ") || "Not specified");
+    data.set("_subject", `Project request from ${data.get("name")}`);
+    data.set("_template", "table");
+
+    setStatus("sending");
+    try {
+      await sendContactRequest(data);
+      form.reset();
+      setInterests([]);
+      setFileName("");
+      setStatus("sent");
+    } catch {
+      setStatus("error");
+    }
   };
 
   return (
@@ -41,9 +95,16 @@ export default function ContactView() {
           />
         </div>
 
-        <p className="page-lead page-enter-fade">{contactIntro}</p>
+        <form className="contact-form page-enter-fade" onSubmit={handleSubmit}>
+          <input
+            type="text"
+            name="_honey"
+            className="contact-honey"
+            tabIndex={-1}
+            autoComplete="off"
+            aria-hidden="true"
+          />
 
-        <form className="contact-form page-enter-fade" onSubmit={handleSubmit} noValidate>
           <fieldset className="contact-fieldset">
             <legend className="contact-legend">I&apos;m interested in...</legend>
             <div className="contact-chips">
@@ -51,6 +112,7 @@ export default function ContactView() {
                 <button
                   key={option}
                   type="button"
+                  aria-pressed={interests.includes(option)}
                   className={`contact-chip ${interests.includes(option) ? "contact-chip--active" : ""}`}
                   onClick={() => toggleInterest(option)}
                 >
@@ -109,30 +171,51 @@ export default function ContactView() {
                 <span>Add attachment</span>
                 <input
                   type="file"
+                  name="attachment"
                   className="contact-file-input"
-                  onChange={(event) => {
-                    const file = event.target.files?.[0];
-                    setFileName(file ? file.name : "No file chosen");
-                  }}
+                  ref={fileInputRef}
+                  onChange={handleFileChange}
                 />
               </label>
-              <span className="contact-file-name">{fileName}</span>
+              {fileName ? (
+                <div className="contact-file-chosen">
+                  <span className="contact-file-name">{fileName}</span>
+                  <button
+                    type="button"
+                    className="contact-file-remove"
+                    aria-label={`Remove ${fileName}`}
+                    disabled={sending}
+                    onClick={removeFile}
+                  >
+                    Remove
+                  </button>
+                </div>
+              ) : (
+                <span className="contact-file-empty">No file chosen</span>
+              )}
             </div>
           </div>
 
-          <Button type="submit" color="var(--text)" hoverColor="var(--primary)" className="contact-submit">
-            Send request
+          <Button type="submit" className="contact-submit" disabled={sending}>
+            {sending ? "Sending..." : "Send request"}
           </Button>
 
-          {submitted && (
-            <p className="contact-success" role="status">
-              Thanks — your message has been recorded. We&apos;ll be in touch soon.
-            </p>
-          )}
+          <div className="contact-status" role="status">
+            {status === "sent" && (
+              <p>
+                Thanks, your message is on its way. I&apos;ll get back to you soon.
+              </p>
+            )}
+            {status === "file-too-large" && (
+              <p>That file is over 10 MB. Please attach a smaller one or share a link instead.</p>
+            )}
+            {status === "error" && (
+              <p>Your message couldn&apos;t be sent. Please try again, or email me directly.</p>
+            )}
+          </div>
 
-          <p className="contact-recaptcha">
-            This site is protected by reCAPTCHA and the Google Privacy Policy
-            and Terms of Service apply.
+          <p className="contact-direct">
+            Prefer email? <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
           </p>
         </form>
       </section>

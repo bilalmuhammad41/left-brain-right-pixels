@@ -16,7 +16,7 @@
 
 1. `@tailwind base/components/utilities`
 2. `:root` accent aliases (`--yellow-color`)
-3. Color tokens on `:root` (single light palette)
+3. Color tokens: light palette on `:root`, dark palette for pages that opt in
 4. Base reset (`*, body, html`)
 5. ScrollSmoother layout (`#smooth-wrapper`, `#smooth-content`)
 6. Shared section utilities
@@ -24,7 +24,7 @@
 
 ## Color
 
-The site uses one light palette. Tokens live on `:root` in `src/app/globals.css`. There is no theme switch.
+The site is light by default. A page opts into the dark palette with `theme: "dark"` in `src/lib/pages.js` (currently `/contact`); while it is active, the tokens change for the whole site, including nav, cursor, and transition curtain. Both palettes live in `src/app/globals.css`. There is no user-facing theme switch.
 
 All semantic colors use CSS variables — never hardcode `#161616` / `#ffffff` in new components.
 

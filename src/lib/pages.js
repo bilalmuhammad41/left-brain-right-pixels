@@ -26,6 +26,7 @@ const blogPages = Object.fromEntries(
   ])
 );
 
+/** `theme: "dark"` switches the whole site to the dark palette while that page is active. */
 export const PAGE_REGISTRY = {
   "/": { component: HomeView, title: "Home" },
   "/projects": { component: ProjectsView, title: "Projects" },
@@ -33,7 +34,7 @@ export const PAGE_REGISTRY = {
   "/services": { component: ServicesView, title: "Services" },
   "/blog": { component: BlogView, title: "Blog" },
   ...blogPages,
-  "/contact": { component: ContactView, title: "Contact" },
+  "/contact": { component: ContactView, title: "Contact", theme: "dark" },
 };
 
 export const PAGE_SLUGS = Object.keys(PAGE_REGISTRY);

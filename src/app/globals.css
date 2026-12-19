@@ -5,20 +5,7 @@
 :root {
   --yellow-color: #FCF55F;
   --primary: #daf820;
-  color-scheme: light;
   --dark-color: #161616;
-  --bg: #ebebeb;
-  --bg-elevated: #ffffff;
-  --text: #161616;
-  --text-muted: #6b6b6b;
-  --text-dim: #9a9a9a;
-  --border: rgba(0, 0, 0, 0.12);
-  --accent: #161616;
-  --overlay-scrim: rgba(0, 0, 0, 0.5);
-  --curtain-shadow: 0 -28px 80px rgba(0, 0, 0, 0.16);
-  --mobile-menu-bg: #ebebea;
-  --mobile-menu-text: #161616;
-  --mobile-menu-border: rgba(0, 0, 0, 0.1);
   --section-padding: clamp(1.25rem, 4vw, 3rem);
   --max-width: 1700px;
 
@@ -66,6 +53,39 @@
   /* Project extension above MD3 display-large, for oversized editorial type. */
   --type-display-xl: 500 clamp(2.5rem, 8vw, 7.5rem)/1 var(--font-sans);
   --type-display-xl-tracking: -0.03em;
+}
+
+/* Palettes. A page picks one with `theme` in src/lib/pages.js; the active page sets it for the whole site. */
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+  --bg: #ebebeb;
+  --bg-elevated: #ffffff;
+  --text: #161616;
+  --text-muted: #6b6b6b;
+  --text-dim: #9a9a9a;
+  --border: rgba(0, 0, 0, 0.12);
+  --accent: #161616;
+  --overlay-scrim: rgba(0, 0, 0, 0.5);
+  --curtain-shadow: 0 -28px 80px rgba(0, 0, 0, 0.16);
+  --mobile-menu-bg: #ebebea;
+  --mobile-menu-text: #161616;
+  --mobile-menu-border: rgba(0, 0, 0, 0.1);
+}
+
+:root:has(.page-view--active[data-theme="dark"]),
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: var(--dark-color);
+  --bg-elevated: #242424;
+  --text: #ffffff;
+  --text-muted: #a8a8a8;
+  --text-dim: #8c8c8c;
+  --border: rgba(255, 255, 255, 0.2);
+  --accent: #ffffff;
+  --mobile-menu-bg: var(--dark-color);
+  --mobile-menu-text: #ffffff;
+  --mobile-menu-border: rgba(255, 255, 255, 0.16);
 }
 
 *, body, html {

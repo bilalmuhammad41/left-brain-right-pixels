@@ -1,6 +1,9 @@
 /** Canonical origin for the deployed portfolio. Discovery URLs always use this. */
 export const SITE_URL = "https://muhammadbilal.dev";
 
+/** Public inbox. The contact form delivers here. */
+export const CONTACT_EMAIL = "hello@muhammadbilal.dev";
+
 /** Date the public profile copy was last updated. */
 export const PROFILE_UPDATED = "2026-09-27";
 
@@ -121,9 +124,6 @@ export const projectsIntro =
 
 export const blogIntro =
   "Notes on interface craft, motion, and frontend engineering from Muhammad Bilal.";
-
-export const contactIntro =
-  "For software engineering, UI/UX workflow design, and travel or aviation product work, send the brief below.";
 
 /** Absolute URL for an HTML route. Always includes a trailing slash. */
 export function absoluteUrl(path = "/") {
