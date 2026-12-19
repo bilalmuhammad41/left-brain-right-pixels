@@ -1,6 +1,6 @@
 # SMARTCHOICE
 
-Canonical page: https://bilalmuhammad41.github.io/left-brain-right-pixels/projects/smartchoice/
+Canonical page: https://muhammadbilal.dev/projects/smartchoice/
 
 Insurance comparison for car, bike, health, and travel cover in Pakistan
 

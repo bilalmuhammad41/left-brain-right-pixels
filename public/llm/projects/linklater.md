@@ -1,6 +1,6 @@
 # LINKLATER
 
-Canonical page: https://bilalmuhammad41.github.io/left-brain-right-pixels/projects/linklater/
+Canonical page: https://muhammadbilal.dev/projects/linklater/
 
 A one-page way to ask a friend out, built around Richard Linklater
 

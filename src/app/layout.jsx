@@ -1,4 +1,5 @@
 import { SITE_URL, markdownUrl, profile } from "@/constants/profile";
+import { OG_IMAGE } from "@/lib/seo";
 import { withBasePath } from "@/lib/basePath";
 import { getFontFacesCSS } from "@/lib/fontFaces";
 import "./globals.css";
@@ -30,16 +31,15 @@ export const metadata = {
     type: "website",
     locale: "en_US",
     siteName: profile.name,
-    images: [
-      {
-        url: `${SITE_URL}/Logo.png`,
-        alt: profile.name,
-      },
-    ],
+    title: profile.name,
+    description: profile.tagline,
+    images: [OG_IMAGE],
   },
   twitter: {
-    card: "summary",
-    images: [`${SITE_URL}/Logo.png`],
+    card: "summary_large_image",
+    title: profile.name,
+    description: profile.tagline,
+    images: [OG_IMAGE.url],
   },
   icons: {
     icon: withBasePath("/logo.svg"),

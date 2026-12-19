@@ -1,6 +1,6 @@
 # BLANX
 
-Canonical page: https://bilalmuhammad41.github.io/left-brain-right-pixels/projects/blanx/
+Canonical page: https://muhammadbilal.dev/projects/blanx/
 
 Custom apparel shop with a generative art studio built in
 

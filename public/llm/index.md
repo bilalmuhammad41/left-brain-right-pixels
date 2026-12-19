@@ -1,6 +1,6 @@
 # Muhammad Bilal
 
-Canonical page: https://bilalmuhammad41.github.io/left-brain-right-pixels/
+Canonical page: https://muhammadbilal.dev/
 
 Muhammad Bilal is a software engineer with a design practice, based in Pakistan. He builds reliable product interfaces and designs the workflows behind them. His domain is travel and aviation software, and he currently works at Aeroglobe.
 

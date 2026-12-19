@@ -13,6 +13,13 @@ import {
 export const PERSON_ID = `${SITE_URL}/#person`;
 export const WEBSITE_ID = `${SITE_URL}/#website`;
 
+export const OG_IMAGE = {
+  url: `${SITE_URL}/og-image.png`,
+  width: 1200,
+  height: 630,
+  alt: `${profile.name} — ${profile.tagline}`,
+};
+
 export function pageMetadata(page) {
   const canonical = absoluteUrl(page.path);
   const title = page.absoluteTitle ? { absolute: page.title } : page.title;
@@ -30,15 +37,17 @@ export function pageMetadata(page) {
       },
     },
     openGraph: {
-      title: fullTitle,
-      description: page.description,
+      title: page.ogTitle ?? fullTitle,
+      description: page.ogDescription ?? page.description,
       url: canonical,
       type: "website",
+      images: [OG_IMAGE],
     },
     twitter: {
-      card: "summary",
-      title: fullTitle,
-      description: page.description,
+      card: "summary_large_image",
+      title: page.ogTitle ?? fullTitle,
+      description: page.ogDescription ?? page.description,
+      images: [OG_IMAGE.url],
     },
   };
 }
