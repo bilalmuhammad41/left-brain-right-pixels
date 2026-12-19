@@ -5,6 +5,8 @@ import { getFontFacesCSS } from "@/lib/fontFaces";
 import "./globals.css";
 import "@/components/Typography/Typography.css";
 
+const CF_ANALYTICS_TOKEN = process.env.NEXT_PUBLIC_CF_ANALYTICS_TOKEN;
+
 export const metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
@@ -53,7 +55,16 @@ export default function RootLayout({ children }) {
         <style dangerouslySetInnerHTML={{ __html: getFontFacesCSS() }} />
         <link rel="describedby" href={markdownUrl("llms.txt")} />
       </head>
-      <body>{children}</body>
+      <body>
+        {children}
+        {CF_ANALYTICS_TOKEN && (
+          <script
+            defer
+            src="https://static.cloudflareinsights.com/beacon.min.js"
+            data-cf-beacon={JSON.stringify({ token: CF_ANALYTICS_TOKEN })}
+          />
+        )}
+      </body>
     </html>
   );
 }
