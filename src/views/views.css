@@ -184,8 +184,15 @@
   text-align: left;
 }
 
-.home-service-desc .page-title-word {
+/* The letter-reveal mask (overflow-hidden wrapper) clips descenders (g, y, p)
+   when the line box is tight; pad the letters and pull the word back up. */
+.page-view .home-service-desc .page-title-word {
   line-height: 1.5;
+  margin-bottom: -0.2em;
+}
+
+.home-service-desc .page-title-letter {
+  padding-bottom: 0.2em;
 }
 
 .home-service-desc {
@@ -213,6 +220,12 @@
   height: 112%;
   max-width: none;
   object-fit: cover;
+}
+
+@media (max-width: 767px) {
+  .home-service-media {
+    max-width: none;
+  }
 }
 
 @media (min-width: 768px) {
