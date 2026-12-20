@@ -15,9 +15,9 @@ const projects = [
     sections: [
       {
         type: "media",
-        src: "/project-assets/blanx/hero.jpg",
+        src: "/project-assets/blanx/blanx-details-main.jpg",
         alt: "BLANX hero with a skater in a printed shirt and the line Fill in the Blanx",
-        ratio: "2000 / 1216",
+        ratio: "1920 / 1080",
       },
       {
         type: "text",
@@ -103,9 +103,9 @@ const projects = [
     sections: [
       {
         type: "media",
-        src: "/project-assets/linklater/hero.png",
+        src: "/project-assets/linklater/linklater-details-main.jpg",
         alt: "Linklater wordmark with a portrait in the lettering and the start of the photo picker",
-        ratio: "1898 / 959",
+        ratio: "1920 / 1080",
       },
       {
         type: "text",
@@ -171,9 +171,9 @@ const projects = [
     sections: [
       {
         type: "media",
-        src: "/project-assets/smartchoice/hero.jpg",
+        src: "/project-assets/smartchoice/smartchoice-details-main.jpg",
         alt: "Smartchoice hero with category shortcuts for car, bike, health, and travel insurance",
-        ratio: "1147 / 571",
+        ratio: "1920 / 1080",
       },
       {
         type: "text",
@@ -226,9 +226,9 @@ const projects = [
     sections: [
       {
         type: "media",
-        src: "/project-assets/seedinov/hero.jpg",
+        src: "/project-assets/seedinov/seedinov-details-main.jpg",
         alt: "SeedInov hero with a dark field, a wireframe seedling, and services across the navigation",
-        ratio: "1147 / 645",
+        ratio: "1920 / 1080",
       },
       {
         type: "text",
@@ -281,9 +281,9 @@ const projects = [
     sections: [
       {
         type: "media",
-        src: "/project-assets/this-is-digital/thumbnail.png",
+        src: "/project-assets/this-is-digital/this-is-digital-details-main.jpg",
         alt: "This Is Digital landing page hero",
-        ratio: "1901 / 964",
+        ratio: "1920 / 1080",
       },
       {
         type: "text",
