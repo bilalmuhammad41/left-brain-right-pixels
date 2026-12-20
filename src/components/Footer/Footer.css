@@ -38,7 +38,14 @@
 }
 
 .site-footer-title-accent {
-  color: var(--primary);
+  color: inherit;
+}
+
+@media (max-width: 640px) {
+  .site-footer-title.type-display-large {
+    font-size: clamp(1.75rem, 8.5vw, 2.25rem);
+    line-height: 1.15;
+  }
 }
 
 .site-footer-lower {

@@ -11,7 +11,7 @@ import Typography from "@/components/Typography/Typography";
 import Footer from "@/components/Footer/Footer";
 import TransitionLink from "@/components/PageTransition/TransitionLink";
 import { projects, services } from "@/constants";
-import { blogPosts } from "@/constants/blog";
+// import { blogPosts } from "@/constants/blog"; // used by the hidden Case Studies section
 import { profile } from "@/constants/profile";
 import { withBasePath } from "@/lib/basePath";
 import { homeJsonLd } from "@/lib/seo";
@@ -26,13 +26,11 @@ import "@/sections/Home/Home.css";
 import "./views.css";
 
 const introHighlightSources = [
-  "/project-assets/blanx/ai-builder.png",
-  "/project-assets/blanx/signin.png",
-  "/project-assets/blanx/orders.png",
-  "/project-assets/seedinov/hero.jpg",
-  "/project-assets/this-is-digital/case-studies.png",
-  "/project-assets/this-is-digital/sub-hero-section.png",
-  "/project-assets/this-is-digital/thumbnail.png",
+  "/project-assets/blanx/blanx-details-main.jpg",
+  "/project-assets/linklater/linklater-details-main.jpg",
+  "/project-assets/smartchoice/smartchoice-details-main.jpg",
+  "/project-assets/seedinov/seedinov-details-main.jpg",
+  "/project-assets/this-is-digital/this-is-digital-details-main.jpg",
 ];
 
 const introHighlights = introHighlightSources.slice(0, 8).map((src) => ({
@@ -45,6 +43,7 @@ const workCursorArrow =
 export default function HomeView() {
   const introSectionRef = useRef(null);
   const circleRef = useRef(null);
+  const heroPillRef = useRef(null);
   const servicesRef = useRef(null);
 
   useEffect(() => {
@@ -90,12 +89,13 @@ export default function HomeView() {
     };
 
     const ctx = gsap.context(() => {
-      const slides = gsap.utils.toArray(".home-intro-slide", circle);
       const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-      if (slides[0]) gsap.set(slides[0], { autoAlpha: 1, zIndex: 1 });
+      [circle, heroPillRef.current].filter(Boolean).forEach((container) => {
+        const slides = gsap.utils.toArray(".home-intro-slide", container);
+        if (slides[0]) gsap.set(slides[0], { autoAlpha: 1, zIndex: 1 });
+        if (reduce || slides.length < 2) return;
 
-      if (!reduce && slides.length > 1) {
         const hold = 1.7;
         const fade = 0.65;
         const loop = slides.length * hold;
@@ -126,7 +126,7 @@ export default function HomeView() {
           { autoAlpha: 1, duration: fade, ease: "sine.out", immediateRender: false },
           loop - fade,
         );
-      }
+      });
 
       if (reduce) return;
 
@@ -157,7 +157,7 @@ export default function HomeView() {
         { x: getCenterShift, ease: "none", duration: 0.5 },
         0.5,
       );
-    }, introSectionRef);
+    });
 
     const handleResize = () => ScrollTrigger.refresh();
     window.addEventListener("resize", handleResize);
@@ -250,6 +250,20 @@ export default function HomeView() {
           </div>
 
           <div className="home-hero-main">
+            <div ref={heroPillRef} className="home-hero-mobile-pill" aria-hidden="true">
+              {introHighlights.map((image) => (
+                <span key={image.src} className="home-intro-slide">
+                  <Image
+                    src={image.src}
+                    alt=""
+                    width={1200}
+                    height={1200}
+                    loading="eager"
+                    draggable={false}
+                  />
+                </span>
+              ))}
+            </div>
             <Typography variant="display-xl" weight="bold" as="div" className="home-headline-wrap">
               <div className="home-headline-line">
                 <PageTitle title="I build" className="home-headline" />
@@ -279,7 +293,14 @@ export default function HomeView() {
           <div ref={circleRef} className="home-intro-circle" aria-hidden="true">
             {introHighlights.map((image) => (
               <span key={image.src} className="home-intro-slide">
-                <Image src={image.src} alt="" width={1200} height={1200} draggable={false} />
+                <Image
+                  src={image.src}
+                  alt=""
+                  width={1200}
+                  height={1200}
+                  loading="eager"
+                  draggable={false}
+                />
               </span>
             ))}
           </div>
@@ -389,6 +410,7 @@ export default function HomeView() {
         ))}
       </section>
 
+      {/* Case Studies section hidden for now
       <section className="home-blog">
         <div className="section-container">
           <h2 className="section-heading">Case Studies</h2>
@@ -419,6 +441,7 @@ export default function HomeView() {
           ))}
         </div>
       </section>
+      */}
 
       <Footer />
     </div>
