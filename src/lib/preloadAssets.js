@@ -1,10 +1,4 @@
-import {
-  arrow_down,
-  arrow_right_up,
-  close,
-  lines,
-  profile_picture,
-} from "@/assets";
+import { arrow_down, arrow_right_up, close, lines } from "@/assets";
 import { withBasePath } from "@/lib/basePath";
 import { PRELOAD_FONT_DESCRIPTORS } from "@/lib/fontFaces";
 
@@ -13,7 +7,6 @@ const IMAGE_ASSETS = [
   close,
   arrow_down,
   arrow_right_up,
-  profile_picture,
   withBasePath("/Logo.png"),
 ];
 

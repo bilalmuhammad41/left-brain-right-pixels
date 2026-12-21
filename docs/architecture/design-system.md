@@ -161,7 +161,6 @@ Base styles from `mouse-follower/dist/mouse-follower.min.css`. Theme overrides i
 | `close` | `/close.png` | Nav close icon |
 | `arrow_down` | `/arrow-down-line.png` | UI arrow |
 | `arrow_right_up` | `/arrow-right-up-line.png` | UI arrow |
-| `profile_picture` | `/profile_picture.jpg` | Profile |
 
 Source: `src/assets/index.js` (base-path aware via `withBasePath`)
 

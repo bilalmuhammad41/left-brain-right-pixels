@@ -2,6 +2,7 @@
   width: min(100%, 68rem);
   margin-inline: auto;
   padding-block: clamp(3rem, 9vh, 6.5rem);
+  padding-inline: var(--section-padding);
 }
 
 .project-detail-kicker.page-title {
@@ -28,7 +29,7 @@
 }
 
 .project-detail-preview {
-  width: min(calc(100% - clamp(1.25rem, 5vw, 4rem)), 76rem);
+  width: min(calc(100% - var(--section-padding) * 2), 76rem);
   margin-inline: auto;
 }
 
@@ -168,7 +169,7 @@
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: clamp(1.25rem, 2.5vw, 2rem);
-  width: min(calc(100% - clamp(2rem, 10vw, 8rem)), 58rem);
+  width: min(calc(100% - var(--section-padding) * 2), 58rem);
   margin-inline: auto;
   padding-bottom: clamp(1rem, 4vh, 2rem);
 }
