@@ -209,7 +209,7 @@ const projects = [
   {
     title: "SMARTCHOICE",
     slug: "smartchoice",
-    description: "Insurance comparison for car, bike, health, and travel cover in Pakistan",
+    description: "Case study: Website for insurance comparison for car, bike, health and travel cover in Pakistan",
     industry: "Insurance",
     link: "https://smartchoice.pk/",
     year: "2024",
@@ -226,38 +226,44 @@ const projects = [
       },
       {
         type: "text",
-        label: "The comparison",
+        label: "Project Overview",
+        heading: "Project Overview",
         paragraphs: [
-          "Four products, one decision. Car, bike, health, and travel sit in the navigation and again as shortcuts under the headline.",
-          "The page is built for someone comparing policies in Pakistan, then buying from the insurer that fits.",
+          "Smartchoice is an online insurance marketplace and comparison platform. During my internship at Wenawa, I was tasked to recreate there website. Why? I have no clue - probably to test my skills.",
+          "I was just starting out as a software dev and this challenge was a big one due to the number of pages and content that needed to be created. Luckily, I was not a noob and had experience in creating websites like these from my personal projects",
+          "I created a pixel perfect replica. From font-family, to font sizes, layouts, colors, animations and interaction and responsiveness across screen sizes.",
+          "I liked how it turned out and I ended up being hired :)"
         ],
         launch: true,
       },
       {
         type: "media",
-        src: "/project-assets/smartchoice/promotions.jpg",
+        src: "/project-assets/smartchoice/smartchoice-project-overview.jpg",
         alt: "Bank promotions for health and travel insurance from Bank Alfalah, JS Bank, and Faysal Bank",
-        ratio: "1147 / 433",
+        ratio: "1913 / 942",
       },
       {
-        type: "text",
-        label: "The covers",
-        heading: "The covers",
-        paragraphs: [
-          "Under the offers, each line of cover gets its own story: a car under an umbrella, a trip, and a family plan. The number of comparisons sits above them as proof.",
+        type: "gallery",
+        items: [
+          {
+            src: "/project-assets/smartchoice/smartchoice-gallery-1.jpg",
+            alt: "Mobile hero with headline and call to action",
+            ratio: "square",
+            caption: "",
+          },
+          {
+            src: "/project-assets/smartchoice/smartchoice-gallery-2.jpg",
+            alt: "Grid of partner brand logos on mobile",
+            ratio: "square",  
+            caption: "",
+          },
+          {
+            src: "/project-assets/smartchoice/smartchoice-gallery-3.jpg",
+            alt: "Grid of partner brand logos on mobile",
+            ratio: "tall",  
+            caption: "",
+          },
         ],
-      },
-      {
-        type: "media",
-        src: "/project-assets/smartchoice/people-we-helped.jpg",
-        alt: "Three insurance stories for car, travel, and family, under a comparisons count",
-        ratio: "1147 / 1676",
-      },
-      {
-        type: "media",
-        src: "/project-assets/smartchoice/faqs.jpg",
-        alt: "Press logos and a How It Works list of insurance questions",
-        ratio: "1147 / 540",
       },
     ],
   },
