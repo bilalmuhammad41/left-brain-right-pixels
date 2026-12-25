@@ -94,32 +94,55 @@ const projects = [
       },
       {
         type: "text",
-        label: "The studio",
+        label: "The Challenge",
         paragraphs: [
-          "A software studio introducing itself through the work. AI, app development, commerce, agriculture, digital health, and cloud sit in the bar above a single claim.",
-          "The picture is a seedling drawn as a mesh. The line under it is the offer: ideas grown into ventures.",
+          "I was hired by the SeedInov team for their website refresh and creating new pages that showcase their AI powered services as they began expanding in that vertical.",
+          "The challenge was to preserve the brand identity while making the new sections and pages look distinct.",
         ],
         launch: true,
       },
       {
         type: "media",
-        src: "/project-assets/seedinov/past-projects.jpg",
+        src: "/project-assets/seedinov/seedinov-project-overview.jpg",
         alt: "Case study grid of software products from Podcut.Ai to EsperWise",
-        ratio: "1147 / 1325",
+        ratio: "1897 / 1080",
       },
       {
         type: "text",
-        label: "The proof",
-        heading: "The proof",
+        label: "Project Overview",
+        heading: "Project Overview",
         paragraphs: [
-          "The case studies are the argument. Each card is a product already shipped, from a podcast editor to a clinic conversation recorder, with a link through to the write-up.",
+          "I mainly created new cards and sections for their already delivered products, AI services and refreshed their contact box.",
         ],
       },
-      {
-        type: "media",
-        src: "/project-assets/seedinov/upholding-commitments.jpg",
-        alt: "Studio figures for clients and projects, plus AI use cases for billiards and object detection",
-        ratio: "1147 / 953",
+        {
+        type: "gallery",
+        items: [
+          {
+            src: "/project-assets/seedinov/seedinov-gallery-projects.jpg",
+            alt: "Past projects of seedinov where they helped startups and businesses with their tech needs.",
+            ratio: "square",
+            caption: "",
+          },
+          {
+            src: "/project-assets/seedinov/seedinov-gallery-thermal.jpg",
+            alt: "Thermal imaging analysis for one of seedinov's product demo.",
+            ratio: "square",
+            caption: "",
+          },
+          {
+            src: "/project-assets/seedinov/seedinov-gallery-ai.jpg",
+            alt: "AI service cards that seedinov offers",
+            ratio: "square",
+            caption: "",
+          },
+          {
+            src: "/project-assets/seedinov/seedinov-gallery-ai.jpg",
+            alt: "AI service cards that seedinov offers",
+            ratio: "square",
+            caption: "",
+          },
+        ],
       },
     ],
   },
