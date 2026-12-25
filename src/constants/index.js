@@ -287,52 +287,42 @@ const projects = [
       },
       {
         type: "text",
-        label: "The invitation",
+        heading: "Project Overview",
+        label: "Project Overview",
         paragraphs: [
           "The whole product is a pun. Pick a photograph of Richard Linklater, name the kind of link you want, and send it to a friend.",
           "Pink, blue, and a face inside the wordmark. The page is one joke told in three steps.",
         ],
         launch: true,
       },
-      {
-        type: "media",
-        src: "/project-assets/linklater/steps-desktop.png",
-        alt: "Step two link choices and step three phone number, ending in a sent confirmation",
-        ratio: "1900 / 959",
-      },
+    
       {
         type: "gallery",
         items: [
           {
-            src: "/project-assets/linklater/hero-mobile.png",
+            src: "/project-assets/linklater/linklater-thumbnail.jpg",
             alt: "Linklater on a phone, with five portraits in a grid under step one",
             ratio: "tall",
-            fit: "contain",
-            caption: "On a phone the portraits drop into a grid under the wordmark.",
+            fit: "",
+            caption: "",
           },
           {
-            src: "/project-assets/linklater/steps-mobile.png",
+            type: "media",
+            src: "/project-assets/linklater/footer.png",
+            alt: "Phone showing a delivered text with a Linklater portrait and a hangout message",
+            ratio: "tall",
+
+          },
+          {
+            src: "/project-assets/linklater/linklater-gallery-1.jpg",
             alt: "Link choices and phone field stacked on a phone, with the send button",
             ratio: "tall",
-            fit: "contain",
-            caption: "The link choices and the phone field stack into one column.",
+            fit: "",
+            caption: "",
           },
         ],
       },
-      {
-        type: "text",
-        label: "The message",
-        heading: "The message",
-        paragraphs: [
-          "Sending lands in a text. The friend gets the portrait and two lines: someone wants to link for a drink, and a nudge to link back.",
-        ],
-      },
-      {
-        type: "media",
-        src: "/project-assets/linklater/footer.png",
-        alt: "Phone showing a delivered text with a Linklater portrait and a hangout message",
-        ratio: "1899 / 962",
-      },
+      
     ],
   },
 ].filter((project) => !project.hidden);
