@@ -75,129 +75,6 @@ const projects = [
     ],
   },
   {
-    title: "LINKLATER",
-    slug: "linklater",
-    description: "A one-page way to ask a friend out, built around Richard Linklater",
-    industry: "Consumer",
-    link: "https://linklater.vercel.app/",
-    year: "2024",
-    thumbnail: {
-      src: "/project-assets/linklater/linklater-thumbnail.jpg",
-      alt: "Linklater wordmark with a portrait in the lettering and a row of photos to choose from",
-    },
-    sections: [
-      {
-        type: "media",
-        src: "/project-assets/linklater/linklater-details-main.jpg",
-        alt: "Linklater wordmark with a portrait in the lettering and the start of the photo picker",
-        ratio: "1920 / 1080",
-      },
-      {
-        type: "text",
-        label: "The invitation",
-        paragraphs: [
-          "The whole product is a pun. Pick a photograph of Richard Linklater, name the kind of link you want, and send it to a friend.",
-          "Pink, blue, and a face inside the wordmark. The page is one joke told in three steps.",
-        ],
-        launch: true,
-      },
-      {
-        type: "media",
-        src: "/project-assets/linklater/steps-desktop.png",
-        alt: "Step two link choices and step three phone number, ending in a sent confirmation",
-        ratio: "1900 / 959",
-      },
-      {
-        type: "gallery",
-        items: [
-          {
-            src: "/project-assets/linklater/hero-mobile.png",
-            alt: "Linklater on a phone, with five portraits in a grid under step one",
-            ratio: "tall",
-            fit: "contain",
-            caption: "On a phone the portraits drop into a grid under the wordmark.",
-          },
-          {
-            src: "/project-assets/linklater/steps-mobile.png",
-            alt: "Link choices and phone field stacked on a phone, with the send button",
-            ratio: "tall",
-            fit: "contain",
-            caption: "The link choices and the phone field stack into one column.",
-          },
-        ],
-      },
-      {
-        type: "text",
-        label: "The message",
-        heading: "The message",
-        paragraphs: [
-          "Sending lands in a text. The friend gets the portrait and two lines: someone wants to link for a drink, and a nudge to link back.",
-        ],
-      },
-      {
-        type: "media",
-        src: "/project-assets/linklater/footer.png",
-        alt: "Phone showing a delivered text with a Linklater portrait and a hangout message",
-        ratio: "1899 / 962",
-      },
-    ],
-  },
-  {
-    title: "SMARTCHOICE",
-    slug: "smartchoice",
-    description: "Insurance comparison for car, bike, health, and travel cover in Pakistan",
-    industry: "Insurance",
-    link: "https://smartchoice.pk/",
-    year: "2024",
-    thumbnail: {
-      src: "/project-assets/smartchoice/smartchoice-thumbnail.jpg",
-      alt: "Smartchoice hero, Insurance made simple for you, with car, bike, health, and travel",
-    },
-    sections: [
-      {
-        type: "media",
-        src: "/project-assets/smartchoice/smartchoice-details-main.jpg",
-        alt: "Smartchoice hero with category shortcuts for car, bike, health, and travel insurance",
-        ratio: "1920 / 1080",
-      },
-      {
-        type: "text",
-        label: "The comparison",
-        paragraphs: [
-          "Four products, one decision. Car, bike, health, and travel sit in the navigation and again as shortcuts under the headline.",
-          "The page is built for someone comparing policies in Pakistan, then buying from the insurer that fits.",
-        ],
-        launch: true,
-      },
-      {
-        type: "media",
-        src: "/project-assets/smartchoice/promotions.jpg",
-        alt: "Bank promotions for health and travel insurance from Bank Alfalah, JS Bank, and Faysal Bank",
-        ratio: "1147 / 433",
-      },
-      {
-        type: "text",
-        label: "The covers",
-        heading: "The covers",
-        paragraphs: [
-          "Under the offers, each line of cover gets its own story: a car under an umbrella, a trip, and a family plan. The number of comparisons sits above them as proof.",
-        ],
-      },
-      {
-        type: "media",
-        src: "/project-assets/smartchoice/people-we-helped.jpg",
-        alt: "Three insurance stories for car, travel, and family, under a comparisons count",
-        ratio: "1147 / 1676",
-      },
-      {
-        type: "media",
-        src: "/project-assets/smartchoice/faqs.jpg",
-        alt: "Press logos and a How It Works list of insurance questions",
-        ratio: "1147 / 540",
-      },
-    ],
-  },
-  {
     title: "SEEDINOV",
     slug: "seedinov",
     description: "Studio site for custom software, AI products, and shipped case studies",
@@ -323,6 +200,129 @@ const projects = [
         src: "/project-assets/this-is-digital/footer.png",
         alt: "Contact call-out and footer",
         ratio: "1914 / 903",
+      },
+    ],
+  },
+  {
+    title: "SMARTCHOICE",
+    slug: "smartchoice",
+    description: "Insurance comparison for car, bike, health, and travel cover in Pakistan",
+    industry: "Insurance",
+    link: "https://smartchoice.pk/",
+    year: "2024",
+    thumbnail: {
+      src: "/project-assets/smartchoice/smartchoice-thumbnail.jpg",
+      alt: "Smartchoice hero, Insurance made simple for you, with car, bike, health, and travel",
+    },
+    sections: [
+      {
+        type: "media",
+        src: "/project-assets/smartchoice/smartchoice-details-main.jpg",
+        alt: "Smartchoice hero with category shortcuts for car, bike, health, and travel insurance",
+        ratio: "1920 / 1080",
+      },
+      {
+        type: "text",
+        label: "The comparison",
+        paragraphs: [
+          "Four products, one decision. Car, bike, health, and travel sit in the navigation and again as shortcuts under the headline.",
+          "The page is built for someone comparing policies in Pakistan, then buying from the insurer that fits.",
+        ],
+        launch: true,
+      },
+      {
+        type: "media",
+        src: "/project-assets/smartchoice/promotions.jpg",
+        alt: "Bank promotions for health and travel insurance from Bank Alfalah, JS Bank, and Faysal Bank",
+        ratio: "1147 / 433",
+      },
+      {
+        type: "text",
+        label: "The covers",
+        heading: "The covers",
+        paragraphs: [
+          "Under the offers, each line of cover gets its own story: a car under an umbrella, a trip, and a family plan. The number of comparisons sits above them as proof.",
+        ],
+      },
+      {
+        type: "media",
+        src: "/project-assets/smartchoice/people-we-helped.jpg",
+        alt: "Three insurance stories for car, travel, and family, under a comparisons count",
+        ratio: "1147 / 1676",
+      },
+      {
+        type: "media",
+        src: "/project-assets/smartchoice/faqs.jpg",
+        alt: "Press logos and a How It Works list of insurance questions",
+        ratio: "1147 / 540",
+      },
+    ],
+  },
+  {
+    title: "LINKLATER",
+    slug: "linklater",
+    description: "A one-page way to ask a friend out, built around Richard Linklater",
+    industry: "Consumer",
+    link: "https://linklater.vercel.app/",
+    year: "2024",
+    thumbnail: {
+      src: "/project-assets/linklater/linklater-thumbnail.jpg",
+      alt: "Linklater wordmark with a portrait in the lettering and a row of photos to choose from",
+    },
+    sections: [
+      {
+        type: "media",
+        src: "/project-assets/linklater/linklater-details-main.jpg",
+        alt: "Linklater wordmark with a portrait in the lettering and the start of the photo picker",
+        ratio: "1920 / 1080",
+      },
+      {
+        type: "text",
+        label: "The invitation",
+        paragraphs: [
+          "The whole product is a pun. Pick a photograph of Richard Linklater, name the kind of link you want, and send it to a friend.",
+          "Pink, blue, and a face inside the wordmark. The page is one joke told in three steps.",
+        ],
+        launch: true,
+      },
+      {
+        type: "media",
+        src: "/project-assets/linklater/steps-desktop.png",
+        alt: "Step two link choices and step three phone number, ending in a sent confirmation",
+        ratio: "1900 / 959",
+      },
+      {
+        type: "gallery",
+        items: [
+          {
+            src: "/project-assets/linklater/hero-mobile.png",
+            alt: "Linklater on a phone, with five portraits in a grid under step one",
+            ratio: "tall",
+            fit: "contain",
+            caption: "On a phone the portraits drop into a grid under the wordmark.",
+          },
+          {
+            src: "/project-assets/linklater/steps-mobile.png",
+            alt: "Link choices and phone field stacked on a phone, with the send button",
+            ratio: "tall",
+            fit: "contain",
+            caption: "The link choices and the phone field stack into one column.",
+          },
+        ],
+      },
+      {
+        type: "text",
+        label: "The message",
+        heading: "The message",
+        paragraphs: [
+          "Sending lands in a text. The friend gets the portrait and two lines: someone wants to link for a drink, and a nudge to link back.",
+        ],
+      },
+      {
+        type: "media",
+        src: "/project-assets/linklater/footer.png",
+        alt: "Phone showing a delivered text with a Linklater portrait and a hangout message",
+        ratio: "1899 / 962",
       },
     ],
   },

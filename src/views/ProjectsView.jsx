@@ -3,6 +3,7 @@ import Footer from "@/components/Footer/Footer";
 import JsonLd from "@/components/JsonLd/JsonLd";
 import PageTitle from "@/components/PageTransition/PageTitle";
 import TransitionLink from "@/components/PageTransition/TransitionLink";
+import Typography from "@/components/Typography/Typography";
 import { withBasePath } from "@/lib/basePath";
 import { getProjectDetailSlug } from "@/lib/projects";
 import { projectsJsonLd } from "@/lib/seo";
@@ -52,10 +53,17 @@ export default function ProjectsView() {
                   </div>
                 </div>
                 <div className="project-card-info">
-                  <h3 className="project-card-title">
+                  <Typography
+                    variant="headline-small"
+                    as="h3"
+                    className="project-card-title"
+                  >
                     <strong>{project.title}</strong>
-                  </h3>
-                  <span className="project-card-year">{project.year}</span>
+                    <span className="project-card-dash"> - </span>
+                    <span className="project-card-headline">
+                      {project.description}
+                    </span>
+                  </Typography>
                 </div>
               </TransitionLink>
             ))}
