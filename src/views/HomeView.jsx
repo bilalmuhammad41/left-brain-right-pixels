@@ -250,7 +250,7 @@ export default function HomeView() {
           </div>
 
           <div className="home-hero-main">
-            <div ref={heroPillRef} className="home-hero-mobile-pill" aria-hidden="true">
+            <div ref={heroPillRef} className="home-hero-mobile-pill page-enter-pill" aria-hidden="true">
               {introHighlights.map((image) => (
                 <span key={image.src} className="home-intro-slide">
                   <Image

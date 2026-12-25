@@ -148,7 +148,7 @@ function GalleryColumn({ items, offset = false }) {
     >
       {items.map((item, index) => (
         <figure
-          key={item.src ?? item.mark ?? index}
+          key={`${item.src ?? item.mark}-${index}`}
           className={`project-detail-shot project-detail-shot--${
             item.ratio ?? "tall"
           }`}

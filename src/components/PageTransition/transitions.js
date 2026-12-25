@@ -64,6 +64,24 @@ export function animateTyping(rootEl, timeline, position = 0) {
   });
 }
 
+// Share of the pill tween spent growing the circle, before it starts stretching.
+const PILL_CIRCLE_AT = 0.8;
+
+/**
+ * Clip for a pill at progress `p` (0 = nothing, 1 = full size). Wide pills stretch rightwards
+ * from a circle at the left edge; tall pills stretch up and down from a circle in the centre.
+ */
+function getPillClipPath(w, h, p) {
+  const grow = Math.min(p / PILL_CIRCLE_AT, 1);
+  const stretch = Math.max((p - PILL_CIRCLE_AT) / (1 - PILL_CIRCLE_AT), 0);
+  const inset = (Math.min(w, h) / 2) * (1 - grow);
+  const rest = Math.abs(w - h) * (1 - stretch);
+  const top = h > w ? inset + rest / 2 : inset;
+  const right = h > w ? inset : inset + rest;
+
+  return `inset(${top}px ${right}px ${top}px ${inset}px round 999px)`;
+}
+
 /** `.page-enter-pill`: pops from nothing to a circle, then stretches into a pill. */
 export function animatePill(rootEl, timeline, position = 0) {
   getPillTargets(rootEl).forEach((el) => {
@@ -74,7 +92,6 @@ export function animatePill(rootEl, timeline, position = 0) {
 
     // One continuous tween (point -> circle -> pill) on a single decelerating ease,
     // so the shape is always moving and never holds as a circle.
-    const CIRCLE_AT = 0.3;
     const state = { p: 0 };
     timeline.to(
       state,
@@ -83,11 +100,7 @@ export function animatePill(rootEl, timeline, position = 0) {
         duration: 1.3,
         ease: "power3.out",
         onUpdate: () => {
-          const grow = Math.min(state.p / CIRCLE_AT, 1);
-          const stretch = Math.max((state.p - CIRCLE_AT) / (1 - CIRCLE_AT), 0);
-          const inset = (h / 2) * (1 - grow);
-          const right = (w - h) * (1 - stretch) + (h / 2) * (1 - grow);
-          el.style.clipPath = `inset(${inset}px ${right}px ${inset}px ${inset}px round 999px)`;
+          el.style.clipPath = getPillClipPath(w, h, state.p);
         },
       },
       at
@@ -144,7 +157,7 @@ function preparePageEnter(contentEl, rootEl) {
     const w = el.offsetWidth;
     const h = el.offsetHeight;
     pillSizes.set(el, { w, h });
-    gsap.set(el, { clipPath: `inset(${h / 2}px ${w - h / 2}px ${h / 2}px ${h / 2}px round 999px)` });
+    gsap.set(el, { clipPath: getPillClipPath(w, h, 0) });
   });
 
   getFadeTargets(rootEl).forEach((el) => {
