@@ -117,7 +117,7 @@ CSS initial states: `src/components/PageTransition/PageViews.css`
 
 | Location | Effect |
 |----------|--------|
-| `src/views/HomeView.jsx` | Intro shape scrubs circle → pill → 16:9 rectangle and moves to page center; project highlights crossfade on their own timer; service panels (`[data-scroll-reveal]`, excluded from page-enter titles) reveal title via `animateTitleStagger`, fade description and scale the media square on scroll |
+| `src/views/HomeView.jsx` | Intro shape scrubs circle → pill → 16:9 rectangle and moves to page center; project highlights crossfade on their own timer; service panels (`[data-scroll-reveal]`) reveal title and description line by line via `animateLines` and scale the media square on scroll |
 | `src/components/HeroAvatar/HeroAvatar.jsx` | Once scrolled, the hero pill rounds into a circle and scales to 0 while a fixed bottom-right avatar scales up from 0 (reversed on scroll up); the avatar is a "Contact me" link with a rotating text ring; home page only |
 | `src/views/ProjectDetailView.jsx` | Line-by-line text reveals (`animateLines`; hero uses `.page-enter-lines` on page enter), one-shot section reveals, frame image parallax (±5%), direction-aware next-project reel |
 | `src/components/Nav/Nav.jsx` | Close desktop menu on scroll |

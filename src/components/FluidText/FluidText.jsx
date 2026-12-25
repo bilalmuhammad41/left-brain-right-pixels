@@ -37,7 +37,10 @@ export default function FluidText({ text, className = "" }) {
     }
 
     let lastWidth = 0;
+    let disposed = false;
     const layout = () => {
+      // `fonts.ready` can resolve after cleanup, when the sim's textures are already deleted.
+      if (disposed) return;
       const width = wrap.clientWidth;
       if (!width || width === lastWidth) return;
       lastWidth = width;
@@ -83,6 +86,7 @@ export default function FluidText({ text, className = "" }) {
 
     if (!sim || reduceMotion) {
       return () => {
+        disposed = true;
         resizeObserver.disconnect();
         sim?.dispose();
       };
@@ -133,6 +137,7 @@ export default function FluidText({ text, className = "" }) {
     wrap.addEventListener("pointerleave", onLeave);
 
     return () => {
+      disposed = true;
       cancelAnimationFrame(raf);
       io.disconnect();
       resizeObserver.disconnect();

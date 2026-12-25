@@ -150,7 +150,8 @@ export function animateChip(rootEl, timeline, position = 0) {
 export function animateLines(elements, timeline, position = 0) {
   if (!elements.length) return;
 
-  gsap.set(elements, { visibility: "visible" });
+  // `inherit`, not `visible`: a visible child would show through its hidden, inactive page.
+  gsap.set(elements, { visibility: "inherit" });
   const splits = elements.map((el) =>
     SplitText.create(el, { type: "lines", mask: "lines", linesClass: "reveal-line" })
   );

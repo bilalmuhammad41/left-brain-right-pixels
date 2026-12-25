@@ -68,3 +68,10 @@
   opacity: 0;
   transform: translate3d(0, 3rem, 0);
 }
+
+/* Room for descenders inside the line mask, without changing the line's footprint. */
+.view-page .reveal-line-mask {
+  top: -0.18em;
+  margin-bottom: -0.36em;
+  padding-block: 0.18em;
+}

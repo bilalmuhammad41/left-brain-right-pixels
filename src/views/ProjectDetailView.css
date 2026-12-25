@@ -24,13 +24,6 @@
   visibility: hidden;
 }
 
-/* Room for descenders inside the line mask, without changing the line's footprint. */
-.view-page .reveal-line-mask {
-  top: -0.18em;
-  margin-bottom: -0.36em;
-  padding-block: 0.18em;
-}
-
 .project-detail-preview {
   width: min(calc(100% - var(--section-padding) * 2), 76rem);
   margin-inline: auto;
@@ -254,7 +247,7 @@
 
   .project-detail-hero .page-enter-lines,
   .project-detail-lines {
-    visibility: visible;
+    visibility: inherit;
   }
 
   .project-detail-launch,
