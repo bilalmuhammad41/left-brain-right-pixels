@@ -1,4 +1,4 @@
-import { gsap, ScrollTrigger } from "@/lib/gsap";
+import { gsap, ScrollTrigger, SplitText } from "@/lib/gsap";
 
 export const splitTitleLetters = (title) => title.split("");
 
@@ -11,6 +11,9 @@ export const TITLE_DURATION = 0.8;
 export const TITLE_STAGGER = 0.03; 
 export const WORD_DELAY = 0.05;
 export const LETTER_STAGGER = 0.03; 
+
+export const LINE_DURATION = 0.9;
+export const LINE_STAGGER = 0.08;
 
 function getFadeTargets(rootEl) {
   if (!rootEl) return [];
@@ -139,6 +142,42 @@ export function animateChip(rootEl, timeline, position = 0) {
   });
 }
 
+/**
+ * Raises `elements` into view line by line. They must be hidden by CSS (`visibility: hidden`)
+ * beforehand. The text is split only while it animates, so it reflows freely before and after.
+ * Style the clipping mask with `.reveal-line-mask`.
+ */
+export function animateLines(elements, timeline, position = 0) {
+  if (!elements.length) return;
+
+  gsap.set(elements, { visibility: "visible" });
+  const splits = elements.map((el) =>
+    SplitText.create(el, { type: "lines", mask: "lines", linesClass: "reveal-line" })
+  );
+
+  timeline.fromTo(
+    splits.flatMap((split) => split.lines),
+    { yPercent: 130 },
+    {
+      yPercent: 0,
+      duration: LINE_DURATION,
+      ease: "power3.out",
+      stagger: LINE_STAGGER,
+      onComplete: () => splits.forEach((split) => split.revert()),
+    },
+    position
+  );
+}
+
+/** `.page-enter-lines` outside scroll-reveal containers are revealed line by line on page enter. */
+function animatePageLines(rootEl, timeline, position = 0) {
+  if (!rootEl || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const elements = Array.from(rootEl.querySelectorAll(".page-enter-lines")).filter(
+    notScrollRevealed(rootEl)
+  );
+  animateLines(elements, timeline, position);
+}
+
 function preparePageEnter(contentEl, rootEl) {
   if (!contentEl) return;
 
@@ -254,6 +293,7 @@ export function fadeContentIn(contentEl, rootEl) {
 
   const tl = gsap.timeline();
   animateTitleStagger(rootEl, tl, 0);
+  animatePageLines(rootEl, tl, 0);
   animateTyping(rootEl, tl, 0);
   animatePill(rootEl, tl, 0);
   animateChip(rootEl, tl, 0);
@@ -337,6 +377,7 @@ export function revealContentUnderCurtain(curtainEl, overlayEl, contentEl, rootE
 
   const enterAt = tl.duration();
   animateTitleStagger(rootEl, tl, "+=0.00");
+  animatePageLines(rootEl, tl, enterAt);
   animateTyping(rootEl, tl, enterAt);
   animatePill(rootEl, tl, enterAt);
   animateChip(rootEl, tl, enterAt);

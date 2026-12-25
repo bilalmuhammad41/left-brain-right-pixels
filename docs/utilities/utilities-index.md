@@ -18,6 +18,7 @@ Shared utilities in `src/lib/`, `src/constants/`, and `src/assets/`.
 | `refreshScroll()` | Refresh smoother + ST | After DOM/layout changes | Per-component ST refresh without central call |
 | `setScrollPaused(paused)` | Pause/resume scroll | During transitions/overlays | CSS `overflow: hidden` alone |
 | `revealOnScroll(trigger, build, start?)` (`PageTransition/transitions.js`) | One-shot scroll-triggered timeline | Scroll reveals (`HomeView` services, `ProjectDetailView` blocks) | Hand-rolled `gsap.timeline` + `ScrollTrigger.create` |
+| `animateLines(elements, timeline, position?)` (`PageTransition/transitions.js`) | Line-by-line text reveal via `SplitText`; reverts the split when done. Page enter: add `.page-enter-lines` and hide it in CSS | `ProjectDetailView` hero and blocks | Manual word/letter wrapper spans for body text |
 
 **Import:** `import { gsap, ScrollTrigger, refreshScroll } from "@/lib/gsap"`
 
