@@ -184,7 +184,7 @@ function preparePageEnter(contentEl, rootEl) {
   gsap.set(contentEl, { opacity: 1, y: 0 });
 
   const letters = getTitleLetters(rootEl);
-  gsap.set(letters, { y: "100%", opacity: 1 });
+  if (letters.length) gsap.set(letters, { y: "100%", opacity: 1 });
 
   getTypeTargets(rootEl).forEach((el) => {
     gsap.set(el.querySelectorAll(".type-char"), { opacity: 0 });
