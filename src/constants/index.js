@@ -144,7 +144,7 @@ const projects = [
   {
     title: "THIS IS DIGITAL",
     slug: "this-is-digital",
-    description: "A digital agency landing page recreation",
+    description: "Case study: A digital agency landing page recreation",
     industry: "Agency",
     link: "https://bilalmuhammad41.github.io/this-is-digital-replica/",
     year: "2022",
@@ -165,59 +165,44 @@ const projects = [
         alt: "This Is Digital landing page hero",
         ratio: "1920 / 1080",
       },
-      {
+         {
         type: "text",
-        label: "The challenge",
+        label: "Project Overview",
+        heading: "Project Overview",
         paragraphs: [
-          "Crafting a premium digital presence with a focus on kinetics and typography.",
-          "The work is told in short blocks. Each one stays out of view until the scroll reaches it, so the page reads as a sequence.",
+          "this is digital is a digital performance solutions agency. When I was starting out in software development I found their page to be very clean and well-designed and wanted to give a shot at recreating it for learning and my introduction to web design.",
+          "The landing page is designed by Made By Shape - a separate design studio. I think I did justice at recreating the design, the animations and interactions. I was a great learning experience.",
         ],
-        launch: true,
       },
       {
         type: "media",
-        src: "/project-assets/this-is-digital/sub-hero-section.png",
+        src: "/project-assets/this-is-digital/thisisdigital-project-overview.jpg",
         alt: "Collage of office photography beside the services introduction",
         ratio: "1913 / 942",
       },
-      {
-        type: "text",
-        label: "The approach",
-        heading: "The approach",
-        paragraphs: [
-          "By prioritizing high-contrast typography and smooth GSAP animations, the layout stays direct while the scroll carries the story from the opening line through the frames.",
-        ],
-      },
+      
       {
         type: "gallery",
         items: [
           {
-            src: "/project-assets/this-is-digital/hero-mobile.png",
+            src: "/project-assets/this-is-digital/thisisdigital-gallery-mobile.jpg",
             alt: "Mobile hero with headline and call to action",
-            ratio: "tall",
-            fit: "contain",
-            caption: "The hero on mobile keeps the headline and one clear action.",
+            ratio: "square",
+            caption: "",
           },
           {
-            src: "/project-assets/this-is-digital/brand-mobile.png",
+            src: "/project-assets/this-is-digital/thisisdigital-gallery-pages.jpg",
             alt: "Grid of partner brand logos on mobile",
-            ratio: "tall",
-            fit: "contain",
-            caption: "Partner brands stack into a two-column grid.",
+            ratio: "square",  
+            caption: "",
+          },
+          {
+            src: "/project-assets/this-is-digital/thisisdigital-gallery-impact.jpg",
+            alt: "Grid of partner brand logos on mobile",
+            ratio: "square",  
+            caption: "",
           },
         ],
-      },
-      {
-        type: "media",
-        src: "/project-assets/this-is-digital/case-studies.png",
-        alt: "Two case study cards with results",
-        ratio: "5 / 2",
-      },
-      {
-        type: "media",
-        src: "/project-assets/this-is-digital/footer.png",
-        alt: "Contact call-out and footer",
-        ratio: "1914 / 903",
       },
     ],
   },
