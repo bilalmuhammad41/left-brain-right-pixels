@@ -136,12 +136,7 @@ const projects = [
             ratio: "square",
             caption: "",
           },
-          {
-            src: "/project-assets/seedinov/seedinov-gallery-ai.jpg",
-            alt: "AI service cards that seedinov offers",
-            ratio: "square",
-            caption: "",
-          },
+         
         ],
       },
     ],
