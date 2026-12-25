@@ -162,37 +162,22 @@
   margin-bottom: clamp(0.75rem, 1.5vw, 1.25rem);
 }
 
-.home-service-title.page-title {
-  justify-content: flex-start;
-  text-align: left;
+.home-service-copy .home-service-title {
   width: 100%;
   max-width: 6.5em;
   margin: 0;
-  line-height: 0.95;
+  line-height: 1;
 }
 
-.home-service-title .page-title-letter {
-  padding-bottom: 0.145em;
+/* Hidden until `animateLines` reveals them. */
+.home-service-lines {
+  visibility: hidden;
 }
 
-.home-service-title .page-title-word {
-  line-height: 0.85;
-}
-
-.home-service-desc.page-title {
-  justify-content: flex-start;
-  text-align: left;
-}
-
-/* The letter-reveal mask (overflow-hidden wrapper) clips descenders (g, y, p)
-   when the line box is tight; pad the letters and pull the word back up. */
-.page-view .home-service-desc .page-title-word {
-  line-height: 1.5;
-  margin-bottom: -0.2em;
-}
-
-.home-service-desc .page-title-letter {
-  padding-bottom: 0.2em;
+@media (prefers-reduced-motion: reduce) {
+  .home-service-lines {
+    visibility: inherit;
+  }
 }
 
 .home-service-desc {

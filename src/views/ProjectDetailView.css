@@ -2,39 +2,36 @@
   width: min(100%, 68rem);
   margin-inline: auto;
   padding-block: clamp(3rem, 9vh, 6.5rem);
+  padding-inline: var(--section-padding);
 }
 
-.project-detail-kicker.page-title {
-  justify-content: flex-start;
+.project-detail-kicker {
   margin: 0 0 0.85rem;
-  text-align: left;
 }
 
-.project-detail-headline.page-title {
-  justify-content: flex-start;
+.project-detail-headline {
   max-width: 11em;
   margin: 0;
-  text-align: left;
 }
 
-/* The tight line-height clips descenders (g, y, p) in the letter-reveal mask.
-   Pad the letters, then pull the word box back so the layout doesn't grow. */
-.project-detail-hero .page-title-letter {
-  padding-bottom: 0.2em;
+.project-detail-hero .project-detail-headline {
+  line-height: 1.15;
 }
 
-.project-detail-hero .page-title-word {
-  margin-bottom: -0.2em;
+/* Hidden until `animateLines` reveals them. */
+.project-detail-hero .page-enter-lines,
+.project-detail-lines {
+  visibility: hidden;
 }
 
 .project-detail-preview {
-  width: min(calc(100% - clamp(1.25rem, 5vw, 4rem)), 76rem);
+  width: min(calc(100% - var(--section-padding) * 2), 76rem);
   margin-inline: auto;
 }
 
-.project-detail-preview + .project-detail-preview,
-.project-detail-preview + .project-detail-gallery,
-.project-detail-gallery + .project-detail-preview {
+.project-detail-preview+.project-detail-preview,
+.project-detail-preview+.project-detail-gallery,
+.project-detail-gallery+.project-detail-preview {
   margin-top: clamp(1.25rem, 3vw, 2rem);
 }
 
@@ -87,6 +84,7 @@
 
 .project-detail-intro {
   margin-bottom: clamp(2rem, 5vh, 3.5rem);
+  font-weight: 600;
 }
 
 .project-detail-display,
@@ -99,6 +97,7 @@
 .project-detail-display {
   max-width: 10em;
   font: var(--type-display-large);
+  font-weight: 500;
   letter-spacing: var(--type-display-large-tracking);
 }
 
@@ -124,18 +123,20 @@
 }
 
 .project-detail-label {
-  font: var(--type-label-medium);
-  letter-spacing: var(--type-label-medium-tracking);
+  font: var(--type-label-large);
+  letter-spacing: var(--type-label-large-tracking);
   text-transform: uppercase;
+  color: var(--text);
 }
 
 .project-detail-copy {
-  max-width: 34rem;
-  font: var(--type-body-large);
-  letter-spacing: var(--type-body-large-tracking);
+  max-width: 38rem;
+  font: var(--type-title-large);
+  letter-spacing: var(--type-title-large-tracking);
+  color: var(--text);
 }
 
-.project-detail-copy p + p {
+.project-detail-copy p+p {
   margin-top: 1.15em;
 }
 
@@ -145,30 +146,22 @@
   margin-top: 1.75rem;
 }
 
-.project-detail-launch {
+.project-detail-launch.link-arrow {
+  font: var(--type-title-medium);
+  font-weight: 600;
+  letter-spacing: var(--type-title-large-tracking);
+
+  padding-bottom: 0.2em;
+  border-bottom: 1px solid currentColor;
   text-transform: none;
   transform: translate3d(0, 120%, 0);
-}
-
-.project-detail-word {
-  display: inline-block;
-  overflow: hidden;
-  vertical-align: top;
-  margin-block: -0.18em;
-}
-
-.project-detail-word-inner {
-  display: inline-block;
-  padding-block: 0.18em;
-  transform: translate3d(0, 120%, 0);
-  padding-inline: 0.2em;
 }
 
 .project-detail-gallery {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: clamp(1.25rem, 2.5vw, 2rem);
-  width: min(calc(100% - clamp(2rem, 10vw, 8rem)), 58rem);
+  width: min(calc(100% - var(--section-padding) * 2), 58rem);
   margin-inline: auto;
   padding-bottom: clamp(1rem, 4vh, 2rem);
 }
@@ -200,10 +193,10 @@
 }
 
 .project-detail-caption {
-  max-width: 22rem;
+  max-width: 30rem;
   margin-top: 0.9rem;
-  font: var(--type-title-medium);
-  letter-spacing: var(--type-title-medium-tracking);
+  font: var(--type-title-large);
+  letter-spacing: var(--type-title-large-tracking);
 }
 
 .project-detail-next {
@@ -251,7 +244,12 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .project-detail-word-inner,
+
+  .project-detail-hero .page-enter-lines,
+  .project-detail-lines {
+    visibility: inherit;
+  }
+
   .project-detail-launch,
   .project-detail-rule-line,
   .project-detail-frame-media,

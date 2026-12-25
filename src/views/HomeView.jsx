@@ -17,7 +17,7 @@ import { withBasePath } from "@/lib/basePath";
 import { homeJsonLd } from "@/lib/seo";
 import {
   animateChip,
-  animateTitleStagger,
+  animateLines,
   prepareChip,
   revealOnScroll,
 } from "@/components/PageTransition/transitions";
@@ -175,17 +175,13 @@ export default function HomeView() {
 
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-    const ctx = gsap.context(() => {
+    const ctx = gsap.context((self) => {
       gsap.utils.toArray(".home-service", root).forEach((panel) => {
         const copy = panel.querySelector(".home-service-copy");
-        const title = panel.querySelector(".home-service-title");
-        const desc = panel.querySelector(".home-service-desc");
         const chip = panel.querySelector(".home-service-copy .chip");
         const media = panel.querySelector(".home-service-media");
 
-        // Letters are hidden by `.page-view .page-title-letter`; reveal them without motion.
         if (reduce) {
-          gsap.set(copy.querySelectorAll(".page-title-letter"), { y: "0%" });
           gsap.set(chip, { opacity: 1 });
           gsap.set(chip.querySelector(".chip-label"), { opacity: 1 });
           return;
@@ -193,12 +189,22 @@ export default function HomeView() {
 
         prepareChip(chip);
 
+        // Split on arrival, so lines match the layout at that moment.
+        ScrollTrigger.create({
+          trigger: copy,
+          start: "top 85%",
+          once: true,
+          onEnter: () =>
+            self.add(() => {
+              const lines = gsap.utils.toArray(".home-service-lines", copy);
+              animateLines(lines, gsap.timeline());
+            }),
+        });
+
         revealOnScroll(
           copy,
           (timeline) => {
             animateChip(copy, timeline, 0);
-            animateTitleStagger(title, timeline, 0);
-            animateTitleStagger(desc, timeline, 0.12);
             // Circle reveal: scales up from the centre.
             timeline.fromTo(
               media,
@@ -250,7 +256,7 @@ export default function HomeView() {
           </div>
 
           <div className="home-hero-main">
-            <div ref={heroPillRef} className="home-hero-mobile-pill" aria-hidden="true">
+            <div ref={heroPillRef} className="home-hero-mobile-pill page-enter-pill" aria-hidden="true">
               {introHighlights.map((image) => (
                 <span key={image.src} className="home-intro-slide">
                   <Image
@@ -387,14 +393,20 @@ export default function HomeView() {
             <div className="section-container home-service-inner">
               <div className="home-service-copy">
                 <Chip className="page-enter-chip">{service.tag}</Chip>
-                <PageTitle title={service.title} as="h2" className="home-service-title" />
-                <PageTitle
-                  as="p"
-                  title={service.description}
+                <Typography
+                  variant="display-xl"
+                  weight="bold"
+                  as="h2"
+                  className="home-service-title home-service-lines"
+                >
+                  {service.title}
+                </Typography>
+                <Typography
                   variant="body-large"
-                  weight="regular"
-                  className="home-service-desc"
-                />
+                  className="home-service-desc home-service-lines"
+                >
+                  {service.description}
+                </Typography>
               </div>
               <div className="home-service-media">
                 <Image

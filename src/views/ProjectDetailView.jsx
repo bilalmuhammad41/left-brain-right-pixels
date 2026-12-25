@@ -3,10 +3,13 @@
 import { useEffect, useRef } from "react";
 import JsonLd from "@/components/JsonLd/JsonLd";
 import Footer from "@/components/Footer/Footer";
-import PageTitle from "@/components/PageTransition/PageTitle";
 import TransitionLink from "@/components/PageTransition/TransitionLink";
 import { usePageTransition } from "@/components/PageTransition/PageTransitionContext";
-import { revealOnScroll } from "@/components/PageTransition/transitions";
+import {
+  animateLines,
+  LINE_STAGGER,
+} from "@/components/PageTransition/transitions";
+import Typography from "@/components/Typography/Typography";
 import { projectJsonLd } from "@/lib/seo";
 import { gsap, ScrollTrigger, refreshScroll } from "@/lib/gsap";
 import { withBasePath } from "@/lib/basePath";
@@ -24,25 +27,6 @@ const PARALLAX_RANGE = 5;
 
 const nextCursorArrow =
   '<svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M9 7h8v8"/></svg>';
-
-function RevealWords({ text }) {
-  const words = text.trim().split(/\s+/);
-
-  return words.map((word, index) => (
-    <span key={`${word}-${index}`} className="project-detail-word">
-      <span className="project-detail-word-inner">{word}</span>
-      {index < words.length - 1 ? " " : null}
-    </span>
-  ));
-}
-
-function RevealBlock({ as: Tag = "p", className = "", text }) {
-  return (
-    <Tag className={className}>
-      <RevealWords text={text} />
-    </Tag>
-  );
-}
 
 function NextReel({ hidden = false }) {
   return (
@@ -95,30 +79,29 @@ function MediaSection({ section, first }) {
 
 function TextSection({ section, project }) {
   const paragraphs = section.paragraphs ?? [];
+  const LabelTag = section.heading ? "h3" : "h2";
 
   return (
     <section className="project-detail-block" data-reveal>
       {section.heading && (
         <div className="project-detail-intro">
-          <RevealBlock
-            as="h2"
-            className="project-detail-display"
-            text={section.heading}
-          />
+          <h2 className="project-detail-display project-detail-lines">
+            {section.heading}
+          </h2>
           <div className="project-detail-rule" aria-hidden="true">
             <div className="project-detail-rule-line" />
           </div>
         </div>
       )}
       <div className="project-detail-grid">
-        <RevealBlock
-          as={section.heading ? "h3" : "h2"}
-          className="project-detail-label"
-          text={section.label}
-        />
+        <LabelTag className="project-detail-label project-detail-lines">
+          {section.label}
+        </LabelTag>
         <div className="project-detail-copy">
           {paragraphs.map((paragraph) => (
-            <RevealBlock key={paragraph} text={paragraph} />
+            <p key={paragraph} className="project-detail-lines">
+              {paragraph}
+            </p>
           ))}
           {section.launch && project.link && (
             <div className="project-detail-launch-mask">
@@ -148,7 +131,7 @@ function GalleryColumn({ items, offset = false }) {
     >
       {items.map((item, index) => (
         <figure
-          key={item.src ?? item.mark ?? index}
+          key={`${item.src ?? item.mark}-${index}`}
           className={`project-detail-shot project-detail-shot--${
             item.ratio ?? "tall"
           }`}
@@ -157,8 +140,11 @@ function GalleryColumn({ items, offset = false }) {
             <FrameMedia item={item} />
           </div>
           {item.caption && (
-            <figcaption className="project-detail-caption" data-reveal>
-              <RevealWords text={item.caption} />
+            <figcaption
+              className="project-detail-caption project-detail-lines"
+              data-reveal
+            >
+              {item.caption}
             </figcaption>
           )}
         </figure>
@@ -194,9 +180,9 @@ export default function ProjectDetailView({ project }) {
     let onScroll;
     let onResize;
 
-    const ctx = gsap.context(() => {
+    const ctx = gsap.context((self) => {
       if (reduce) {
-        gsap.set(root.querySelectorAll(".project-detail-word-inner, .project-detail-launch"), {
+        gsap.set(root.querySelectorAll(".project-detail-launch"), {
           y: "0%",
         });
         gsap.set(root.querySelectorAll(".project-detail-rule-line"), { scaleX: 1 });
@@ -204,37 +190,39 @@ export default function ProjectDetailView({ project }) {
       }
 
       root.querySelectorAll("[data-reveal]").forEach((block) => {
-        const words = block.querySelectorAll(".project-detail-word-inner");
-        const launch = block.querySelector(".project-detail-launch");
-        const rules = block.querySelectorAll(".project-detail-rule-line");
-        const targets = launch ? [...words, launch] : [...words];
-        if (!targets.length && !rules.length) return;
+        const reveal = () => {
+          const texts = block.matches(".project-detail-lines")
+            ? [block]
+            : Array.from(block.querySelectorAll(".project-detail-lines"));
+          const launch = block.querySelector(".project-detail-launch");
+          const rules = block.querySelectorAll(".project-detail-rule-line");
+          const timeline = gsap.timeline();
 
-        revealOnScroll(block, (timeline) => {
-          if (targets.length) {
+          animateLines(texts, timeline, 0);
+
+          if (launch) {
             timeline.to(
-              targets,
-              {
-                y: "0%",
-                duration: 0.9,
-                ease: "power3.out",
-                stagger: 0.028,
-              },
-              0,
+              launch,
+              { y: "0%", duration: 0.9, ease: "power3.out" },
+              LINE_STAGGER * 4,
             );
           }
 
           if (rules.length) {
             timeline.to(
               rules,
-              {
-                scaleX: 1,
-                duration: 1,
-                ease: "power3.out",
-              },
+              { scaleX: 1, duration: 1, ease: "power3.out" },
               0,
             );
           }
+        };
+
+        // Split on arrival, so lines match the layout at that moment.
+        ScrollTrigger.create({
+          trigger: block,
+          start: "top 80%",
+          once: true,
+          onEnter: () => self.add(reveal),
         });
       });
 
@@ -302,19 +290,22 @@ export default function ProjectDetailView({ project }) {
       <JsonLd data={projectJsonLd(project)} />
 
       <header className="project-detail-hero">
-        <PageTitle
-          title={project.title}
+        <Typography
           variant="body-large"
           weight="regular"
-          className="project-detail-kicker"
-        />
-        <PageTitle
-          as="p"
+          as="h1"
+          className="project-detail-kicker page-enter-lines"
+        >
+          {project.title}
+        </Typography>
+        <Typography
           variant="display-large"
-          weight="regular"
-          title={project.description}
-          className="project-detail-headline"
-        />
+          weight="medium"
+          as="p"
+          className="project-detail-headline page-enter-lines"
+        >
+          {project.description}
+        </Typography>
       </header>
 
       {sections.map((section, index) => {

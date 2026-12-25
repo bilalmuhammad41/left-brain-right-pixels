@@ -265,7 +265,8 @@ function PageView({ slug, theme = "light", isActive, registerPageRef, children }
       className={`page-view ${isActive ? "page-view--active" : ""}`}
       data-page={slug}
       data-theme={theme}
-      aria-hidden={!isActive}
+      // `inert` hides inactive pages from assistive tech and also drops their focus.
+      inert={!isActive}
     >
       <div ref={contentRef} className="page-view__content">
         {children}
