@@ -2,16 +2,16 @@
 
 Canonical page: https://muhammadbilal.dev/services/
 
-Muhammad Bilal specializes in software engineering for travel and aviation products, and in UI/UX workflow design. He is a software engineer with a design practice: design thinking up front, then a reliable interface in code.
+I am a software engineer with a design practice: design thinking up front, then a reliable interface in code.
 
 ### Software Engineering
 
-Reliable product engineering in React and Next.js. Interfaces built to stay clear and maintainable after launch.
+I build for teams that care about craft as much as architecture. I approach software engineering from first principles and combine them with my product thinking and design taste. I currently build travel and aviation software at Aeroglobe.
 
-### UI/UX Workflow Design
+### Motion & Interaction
 
-Design thinking applied to real workflows. He maps the steps a person takes, then designs the interface around that path.
+Your product should be delightful to use. I integrate motion into your design system to enable purposeful, native-feeling interactions that bring your interface to life
 
-### Travel and Aviation
+### Product Strategy
 
-Software for travel and aviation products, from the booking flow to the operational interface. Currently at Aeroglobe.
+Product strategy is where a brand’s promise becomes real. I help established and emerging brands design product experiences that feel intentional, intuitive, and true to who they are.

@@ -329,6 +329,7 @@ const projects = [
 
 const NavItems = [
   { title: "Work", link: "/projects" },
+  { title: "Services", link: "/services" },
   { title: "Blog", link: "/blog" },
   { title: "Contact", link: "/contact" },
 ];
@@ -336,62 +337,39 @@ const NavItems = [
 const MobileNavItems = [
   { title: "Home", link: "/" },
   { title: "Work", link: "/projects" },
+  { title: "Services", link: "/services" },
   { title: "Blog", link: "/blog" },
   { title: "Contact", link: "/contact" },
   ...socials.map((item) => ({ title: item.name, link: item.link })),
 ];
 
-const skills = [
-  {
-    tag: "React & Next.js",
-    title: "Software Engineering",
-    media: "/project-assets/blanx/ai-builder.png", // placeholder
-    description:
-      "Reliable product engineering in React and Next.js. Interfaces built to stay clear and maintainable after launch.",
-  },
-  {
-    tag: "User Flows",
-    title: "UI/UX Workflow Design",
-    media: "/project-assets/this-is-digital/sub-hero-section.png", // placeholder
-    description:
-      "Design thinking applied to real workflows. He maps the steps a person takes, then designs the interface around that path.",
-  },
-  {
-    tag: "Booking Systems",
-    title: "Travel and Aviation",
-    media: "/project-assets/this-is-digital/case-studies.png", // placeholder
-    description:
-      "Software for travel and aviation products, from the booking flow to the operational interface. Currently at Aeroglobe.",
-  },
-];
-
 // Placeholder images — swap `media` for gif/video later.
 const services = [
   {
-    tag: "Full-Stack",
+    tags: ["Travel Tech", "Aviation", "Ecommerce", "Medicine", "Agentic Development"],
     title: "Software Engineering",
     description:
-      "Scalable, maintainable front-end and full-stack systems, built to ship fast and stay clean as products grow.",
+      "I build for teams that care about craft as much as architecture. I approach software engineering from first principles and combine them with my product thinking and design taste. I currently build travel and aviation software at Aeroglobe.",
     color: "var(--bg-elevated)",
     media: "/project-assets/blanx/blanx-thumbnail.jpg",
   },
   
   {
-    tag: "GSAP Animation",
+    tags: ["Motion Design", "Animation", "UI/UX Design", "Web Design", "Workflow Engineering"],
     title: "Motion & Interaction",
     description:
-      "GSAP-driven transitions and micro-interactions that give interfaces rhythm, feedback and personality.",
+      "Your product should be delightful to use. I integrate motion into your design system to enable purposeful, native-feeling interactions that bring your interface to life",
     color: "#ffd9e0",
     media: "/project-assets/this-is-digital/thisisdigital-thumbnail.jpg",
   },
   {
-    tag: "Roadmapping",
+    tags: ["Roadmapping", "Design Language", "Aesthetic", "User Flows", "Competitive Analysis"],
     title: "Product Strategy",
     description:
-      "Turning fuzzy goals into clear scope, priorities and flows, so the right thing gets built first.",
+      "Product strategy is where a brand’s promise becomes real. I help established and emerging brands design product experiences that feel intentional, intuitive, and true to who they are.",
     color: "#d5f2dc",
     media: "/project-assets/seedinov/seedinov-thumbnail.jpg",
   },
 ];
 
-export { projects, NavItems, MobileNavItems, skills, socials, services };
+export { projects, NavItems, MobileNavItems, socials, services };

@@ -17,7 +17,7 @@ flowchart TB
     transJS["transitions.js"]
     Curtain["TransitionCurtain"]
     Overlay["TransitionOverlay"]
-    PageTitle["PageTitle letter spans"]
+    PageTitle["PageTitle line reveal"]
   end
 
   subgraph cursor [Cursor Layer]
@@ -57,7 +57,7 @@ File: `src/lib/gsap.js`
 
 `src/components/ScrollSmoother/ScrollSmootherWrapper.jsx` wraps content in `#smooth-wrapper` / `#smooth-content`.
 
-Config: `smooth: 1.2`, `effects: true`, `smoothTouch: 0.1`, `normalizeScroll: true`.
+Config: `smooth: 1.2`, `effects: true`, `normalizeScroll: true`. Created only for `(pointer: fine)`; touch devices scroll natively, so code must work when `getScrollSmoother()` is undefined.
 
 Layout CSS in `src/app/globals.css` (`#smooth-wrapper`, `#smooth-content`).
 
@@ -80,7 +80,6 @@ File: `src/components/PageTransition/transitions.js`
 | `fadeContentIn(contentEl, rootEl)` | First page enter |
 | `slideCurtainUp(curtainEl, overlayEl)` | Exit before slug swap |
 | `revealContentUnderCurtain(...)` | Enter after curtain covers screen |
-| `splitTitleLetters(title)` | Utility |
 
 ### Timing constants
 
@@ -88,15 +87,14 @@ File: `src/components/PageTransition/transitions.js`
 |----------|-------|
 | `CURTAIN_EASE` | `power4.inOut` |
 | `CURTAIN_DURATION` | `0.9` |
-| `TITLE_DURATION` | `0.8` |
-| `LETTER_STAGGER` | `0.03` |
-| `WORD_DELAY` | `0.05` |
+| `LINE_DURATION` | `0.9` |
+| `LINE_STAGGER` | `0.08` |
 
 ### DOM contract for page enter
 
 Views must include:
 
-1. **`PageTitle`** — renders `.page-title-letter` spans for stagger reveal
+1. **`PageTitle`** — renders plain heading text with `.page-enter-lines`, revealed line by line via `animateLines`
 2. **`.page-enter-fade`** — body content blocks that fade up on enter
 
 Example pattern in views:
@@ -194,7 +192,7 @@ Component: `src/components/Marquee/Marquee.jsx` (legacy, unused in active views)
 - Import `motion` / Framer Motion for new animations
 - Bypass `PageTransitionShell` with raw `<a>` for internal routes
 - Create standalone GSAP plugin registration elsewhere
-- Animate page titles without `.page-title-letter` structure
+- Split text into per-letter spans in markup (crawlers and AI tools read the HTML); use `.page-enter-lines`
 - Mount cursor inside scroll wrapper (breaks blend modes)
 
 ## Performance

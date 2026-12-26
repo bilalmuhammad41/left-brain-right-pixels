@@ -1,10 +1,9 @@
-import { skills } from "@/constants";
+import { services } from "@/constants";
 import Chip from "@/components/Chip/Chip";
 import Footer from "@/components/Footer/Footer";
 import JsonLd from "@/components/JsonLd/JsonLd";
 import PageTitle from "@/components/PageTransition/PageTitle";
 import Image from "next/image";
-import TypeText from "@/components/TypeText/TypeText";
 import { typographyClass } from "@/components/Typography/Typography";
 import { withBasePath } from "@/lib/basePath";
 import TransitionLink from "@/components/PageTransition/TransitionLink";
@@ -23,11 +22,11 @@ export default function ServicesView() {
         </div>
 
         <div className="skills-grid">
-          {skills.map((skill) => (
-            <article key={skill.title} className="skill-card">
+          {services.map((service) => (
+            <article key={service.title} className="skill-card">
               <div className="skill-card-media">
                 <Image
-                  src={withBasePath(skill.media)}
+                  src={withBasePath(service.media)}
                   alt=""
                   width={800}
                   height={800}
@@ -35,17 +34,16 @@ export default function ServicesView() {
                 />
               </div>
               <div className="skill-card-copy">
-                <Chip className="page-enter-chip">{skill.tag}</Chip>
+                <Chip className="page-enter-chip">{service.tags[0]}</Chip>
                 <PageTitle
                   as="h3"
-                  title={skill.title}
+                  title={service.title}
                   variant="headline-large"
                   className="skill-card-title"
                 />
-                <TypeText
-                  text={skill.description}
-                  className={`skill-card-desc ${typographyClass("body-large")}`}
-                />
+                <p className={`skill-card-desc page-enter-lines ${typographyClass("body-large")}`}>
+                  {service.description}
+                </p>
               </div>
             </article>
           ))}

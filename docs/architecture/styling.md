@@ -95,7 +95,7 @@ Body default: `font-family: "DM Sans", sans-serif` in `globals.css`.
 - `.page-view` — absolute stacked, hidden by default
 - `.page-view--active` — visible active view
 - `.page-view__content` — animation target ref
-- `.page-title`, `.page-title-letter` — title stagger initial state
+- `.page-title`, `.page-enter-lines` — heading layout and hidden state before the line reveal
 
 ## Adding styles for new features
 

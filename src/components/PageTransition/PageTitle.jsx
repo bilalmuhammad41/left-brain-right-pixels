@@ -2,6 +2,7 @@
 
 import { typographyClass } from "@/components/Typography/Typography";
 
+/** Page heading, revealed line by line on page enter (see `animateLines`). */
 export function PageTitle({
   title,
   className = "",
@@ -10,34 +11,13 @@ export function PageTitle({
   variant = "display-xl",
   weight = "bold",
 }) {
-  const words = (title || "").split(" ");
-
   return (
     <Tag
-      className={`page-title ${typographyClass(variant, weight)} ${
+      className={`page-title page-enter-lines ${typographyClass(variant, weight)} ${
         noEndSpace ? "page-title--no-end-space" : ""
       } ${className}`.trim()}
-      aria-label={title}
     >
-      {words.map((word, wordIndex) => {
-        const letters = word.split("");
-
-        return (
-          <span key={`word-${wordIndex}`} className="page-title-word inline-block whitespace-nowrap">
-            <span className="overflow-hidden inline-block">
-              {letters.map((letter, letterIndex) => (
-                <span
-                  key={`letter-${wordIndex}-${letterIndex}`}
-                  className="page-title-letter inline-block"
-                >
-                  {letter}
-                </span>
-              ))}
-            </span>
-            {wordIndex < words.length - 1 ? "\u00A0" : ""}
-          </span>
-        );
-      })}
+      {title}
     </Tag>
   );
 }

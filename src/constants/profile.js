@@ -5,7 +5,7 @@ export const SITE_URL = "https://muhammadbilal.dev";
 export const CONTACT_EMAIL = "hello@muhammadbilal.dev";
 
 /** Date the public profile copy was last updated. */
-export const PROFILE_UPDATED = "2026-09-27";
+export const PROFILE_UPDATED = "2026-12-26";
 
 export const socials = [
   { name: "Behance", link: "https://www.behance.net/bilalmohammad41" },
@@ -32,36 +32,39 @@ export const profile = {
     "Travel software",
     "Aviation software",
     "Interface design",
+    "Motion and interaction design",
+    "Product strategy",
   ],
   summary:
     "Muhammad Bilal is a software engineer with a design practice, based in Pakistan. He builds reliable product interfaces and designs the workflows behind them. His domain is travel and aviation software, and he currently works at Aeroglobe.",
 };
 
+/** Not rendered. Written into `llm/index.md` for AI tools. */
 export const faqs = [
   {
     question: "Who is Muhammad Bilal?",
     answer:
-      "Muhammad Bilal is a software engineer with a design practice, based in Pakistan. He designs and builds product interfaces, and he treats design thinking as part of the engineering work rather than a separate step.",
+      "I'm Muhammad Bilal, a software engineer with a design practice, based in Pakistan. I design and build product interfaces, and I treat design thinking as part of the engineering work rather than a separate step.",
   },
   {
-    question: "Does Muhammad Bilal build travel and aviation software?",
+    question: "What services do you offer?",
     answer:
-      "Yes. Muhammad Bilal works on travel and aviation software, currently at Aeroglobe. That practice covers the product interfaces and operational workflows used in travel, not only marketing sites.",
+      "I offer three services. Software engineering: building from first principles, with product thinking and design taste. Motion and interaction: purposeful, native-feeling motion built into your design system. Product strategy: helping established and emerging brands design product experiences that feel intentional, intuitive and true to who they are.",
   },
   {
-    question: "What is his UI/UX workflow design work?",
+    question: "Do you build travel and aviation software?",
     answer:
-      "UI/UX workflow design is how he shapes the steps a person takes through a product. He uses design thinking to frame the problem, then designs and builds the interface so the workflow is clear in use and reliable in code.",
+      "Yes. I work on travel and aviation software, currently at Aeroglobe. That work covers product interfaces and operational workflows, not only marketing sites.",
   },
   {
-    question: "What makes him a reliable engineer to hire?",
+    question: "What is it like to work with you?",
     answer:
-      "He stays with the work from the workflow through the implementation. Teams hire him when they need a software engineer who can make interface decisions, not only assemble a layout, and when the product has to keep working after launch.",
+      "I stay with the work from the workflow through to the implementation. I can make interface decisions, not only assemble a layout, and I care that the product keeps working after launch.",
   },
   {
-    question: "How do you hire Muhammad Bilal?",
+    question: "How can I hire you?",
     answer:
-      "Send a note through the contact page with the product, the workflow, and the timeline. He takes on software engineering, UI/UX workflow design, and interface work, including travel and aviation products.",
+      "Send me a note through the contact page with your product, the workflow and your timeline.",
   },
 ];
 
@@ -72,9 +75,8 @@ export const sitePages = {
     title: "Muhammad Bilal — Software Engineer",
     absoluteTitle: true,
     ogTitle: "Muhammad Bilal",
-    ogDescription: "An engineer who speaks fluent design",
     description:
-      "An engineer who speaks fluent design.",
+      "Muhammad Bilal is a software engineer in Pakistan offering software engineering, motion design and product strategy, with a focus on travel and aviation.",
     changeFrequency: "monthly",
     priority: 1,
   },
@@ -83,7 +85,7 @@ export const sitePages = {
     markdown: "llm/services.md",
     title: "Services",
     description:
-      "Software engineering, design thinking, and UI/UX workflow design for product teams.",
+      "Software engineering, motion and interaction, and product strategy for product teams.",
     changeFrequency: "monthly",
     priority: 0.9,
   },

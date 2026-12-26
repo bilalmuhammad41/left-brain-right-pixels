@@ -81,9 +81,8 @@
 }
 
 .home-headline.page-title {
-  justify-content: flex-start;
   text-align: left;
-  flex-wrap: nowrap;
+  white-space: nowrap;
   font-size: 1em;
   font-weight: inherit;
   letter-spacing: inherit;
@@ -146,10 +145,6 @@
 .home-hero-summary-link {
   color: var(--text);
   text-decoration: none;
-}
-
-.home-headline .page-title-letter {
-  padding-bottom: 0.145em;
 }
 
 .home-intro {

@@ -147,19 +147,19 @@
 .page-header.hero .page-title {
   font-size: clamp(3.5rem, 15vw, 17rem);
   letter-spacing: var(--type-display-xl-tracking);
-  line-height: 1;
+  line-height: 0.85;
 }
 
-.page-header.hero .page-title-letter {
-  padding-bottom: 0.15em;
+.home-service-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  max-width: 34rem;
+  margin-top: clamp(1.25rem, 2vw, 2rem);
 }
 
-.page-header.hero .page-title-word {
-  margin-bottom: -0.15em;
-}
-
-.home-service-copy .chip {
-  margin-bottom: clamp(0.75rem, 1.5vw, 1.25rem);
+.home-service-chips .chip {
+  padding: 0.5rem 1.1rem;
 }
 
 .home-service-copy .home-service-title {
@@ -181,11 +181,8 @@
 }
 
 .home-service-desc {
-  max-width: 30rem;
+  max-width: 34rem;
   margin-top: clamp(1rem, 2vw, 1.75rem);
-  font: var(--type-body-large);
-  letter-spacing: var(--type-body-large-tracking);
-  opacity: 0.7;
 }
 
 .home-service-media {
@@ -218,6 +215,12 @@
     flex-direction: row;
     align-items: center;
     justify-content: space-between;
+  }
+
+  /* Fixed share of the row: sized by content, it would jump when split lines revert. */
+  .home-service-copy {
+    flex: 1;
+    min-width: 0;
   }
 
   .home-service.reverse .home-service-inner {

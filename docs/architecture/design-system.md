@@ -117,7 +117,7 @@ Base styles from `mouse-follower/dist/mouse-follower.min.css`. Theme overrides i
 
 | Pattern | Standard |
 |---------|----------|
-| Page enter title | GSAP letter stagger via `PageTitle` + `transitions.js` |
+| Page enter title | GSAP line reveal via `PageTitle` + `animateLines` in `transitions.js` |
 | Page enter body | `.page-enter-fade` class, stagger 0.1s |
 | Page transition | Curtain slide `power4.inOut`, 0.9s |
 | Link hover | CSS transitions, `cubic-bezier(0.25, 1.08, 0.68, 0.98)` |
