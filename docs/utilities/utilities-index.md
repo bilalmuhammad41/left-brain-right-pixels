@@ -116,7 +116,7 @@ Preloads DM Sans weights from `PRELOAD_FONT_DESCRIPTORS` in `fontFaces.js`.
 | `projects` | Project cards + detail pages |
 | `NavItems` | Desktop nav links |
 | `MobileNavItems` | Mobile nav links |
-| `skills` | Services page skill list |
+| `services` | Home panels, services page, structured data |
 | `socials` | Canonical profile URLs (Behance, Dribbble, LinkedIn, GitHub). Defined in `constants/profile.js` |
 
 ---
@@ -127,7 +127,7 @@ Preloads DM Sans weights from `PRELOAD_FONT_DESCRIPTORS` in `fontFaces.js`.
 |--------|---------|
 | `SITE_URL` | Canonical portfolio origin, including the GitHub Pages base path |
 | `profile` | Name, summary, role, and Aeroglobe relationship used in visible copy and JSON-LD |
-| `faqs` | Question-and-answer copy for the home markdown twin. Not rendered on the page |
+| `faqs` | First-person Q&A written into `llm/index.md`. Not rendered on the page |
 | `sitePages` | Per-route title, description, and markdown twin |
 | `socials` | Profile URLs for `sameAs` and footer links |
 | `absoluteUrl(path)` | Canonical HTML URL with trailing slash |

@@ -17,7 +17,7 @@ flowchart TB
     transJS["transitions.js"]
     Curtain["TransitionCurtain"]
     Overlay["TransitionOverlay"]
-    PageTitle["PageTitle letter spans"]
+    PageTitle["PageTitle line reveal"]
   end
 
   subgraph cursor [Cursor Layer]
@@ -57,7 +57,7 @@ File: `src/lib/gsap.js`
 
 `src/components/ScrollSmoother/ScrollSmootherWrapper.jsx` wraps content in `#smooth-wrapper` / `#smooth-content`.
 
-Config: `smooth: 1.2`, `effects: true`, `smoothTouch: 0.1`, `normalizeScroll: true`.
+Config: `smooth: 1.2`, `effects: true`, `normalizeScroll: true`. Created only for `(pointer: fine)`; touch devices scroll natively, so code must work when `getScrollSmoother()` is undefined.
 
 Layout CSS in `src/app/globals.css` (`#smooth-wrapper`, `#smooth-content`).
 
@@ -80,7 +80,6 @@ File: `src/components/PageTransition/transitions.js`
 | `fadeContentIn(contentEl, rootEl)` | First page enter |
 | `slideCurtainUp(curtainEl, overlayEl)` | Exit before slug swap |
 | `revealContentUnderCurtain(...)` | Enter after curtain covers screen |
-| `splitTitleLetters(title)` | Utility |
 
 ### Timing constants
 
@@ -88,15 +87,14 @@ File: `src/components/PageTransition/transitions.js`
 |----------|-------|
 | `CURTAIN_EASE` | `power4.inOut` |
 | `CURTAIN_DURATION` | `0.9` |
-| `TITLE_DURATION` | `0.8` |
-| `LETTER_STAGGER` | `0.03` |
-| `WORD_DELAY` | `0.05` |
+| `LINE_DURATION` | `0.9` |
+| `LINE_STAGGER` | `0.08` |
 
 ### DOM contract for page enter
 
 Views must include:
 
-1. **`PageTitle`** — renders `.page-title-letter` spans for stagger reveal
+1. **`PageTitle`** — renders plain heading text with `.page-enter-lines`, revealed line by line via `animateLines`
 2. **`.page-enter-fade`** — body content blocks that fade up on enter
 
 Example pattern in views:
@@ -118,7 +116,7 @@ CSS initial states: `src/components/PageTransition/PageViews.css`
 | Location | Effect |
 |----------|--------|
 | `src/views/HomeView.jsx` | Intro shape scrubs circle → pill → 16:9 rectangle and moves to page center; project highlights crossfade on their own timer; service panels (`[data-scroll-reveal]`) reveal title and description line by line via `animateLines` and scale the media square on scroll |
-| `src/components/HeroAvatar/HeroAvatar.jsx` | Once scrolled, the hero pill rounds into a circle and scales to 0 while a fixed bottom-right avatar scales up from 0 (reversed on scroll up); the avatar is a "Contact me" link with a rotating text ring; home page only |
+| `src/components/HeroAvatar/HeroAvatar.jsx` | Once scrolled, the hero pill rounds into a circle and scales to 0 while a fixed bottom-right avatar scales up from 0 (reversed on scroll up); the avatar is a "Contact me" link with a rotating text ring; leaves while the active page's footer is in view (IntersectionObserver + its own timeline); flight from the pill is home page only |
 | `src/views/ProjectDetailView.jsx` | Line-by-line text reveals (`animateLines`; hero uses `.page-enter-lines` on page enter), one-shot section reveals, frame image parallax (±5%), direction-aware next-project reel |
 | `src/components/Nav/Nav.jsx` | Close desktop menu on scroll |
 
@@ -194,7 +192,7 @@ Component: `src/components/Marquee/Marquee.jsx` (legacy, unused in active views)
 - Import `motion` / Framer Motion for new animations
 - Bypass `PageTransitionShell` with raw `<a>` for internal routes
 - Create standalone GSAP plugin registration elsewhere
-- Animate page titles without `.page-title-letter` structure
+- Split text into per-letter spans in markup (crawlers and AI tools read the HTML); use `.page-enter-lines`
 - Mount cursor inside scroll wrapper (breaks blend modes)
 
 ## Performance

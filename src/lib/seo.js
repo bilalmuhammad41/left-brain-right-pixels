@@ -1,4 +1,4 @@
-import { projects, skills } from "@/constants";
+import { projects, services } from "@/constants";
 import {
   PROFILE_UPDATED,
   SITE_URL,
@@ -133,6 +133,29 @@ function webPageNode({ path, title, description, type = "WebPage" }) {
   };
 }
 
+function serviceNode() {
+  return {
+    "@type": "ProfessionalService",
+    "@id": `${absoluteUrl("/services")}#service`,
+    name: `${profile.name} — software engineering, motion and product strategy`,
+    description: servicesIntro,
+    url: absoluteUrl("/services"),
+    provider: { "@id": PERSON_ID },
+    hasOfferCatalog: {
+      "@type": "OfferCatalog",
+      name: "Services",
+      itemListElement: services.map((service) => ({
+        "@type": "Offer",
+        itemOffered: {
+          "@type": "Service",
+          name: service.title,
+          description: service.description,
+        },
+      })),
+    },
+  };
+}
+
 export function homeJsonLd() {
   const page = sitePages.home;
 
@@ -154,6 +177,7 @@ export function homeJsonLd() {
       title: page.title,
       description: page.description,
     }),
+    serviceNode(),
   ]);
 }
 
@@ -168,15 +192,7 @@ export function servicesJsonLd() {
       title: page.title,
       description: page.description,
     }),
-    {
-      "@type": "ProfessionalService",
-      "@id": `${absoluteUrl("/services")}#service`,
-      name: `${profile.name} — software engineering and UI/UX`,
-      description: servicesIntro,
-      url: absoluteUrl("/services"),
-      provider: { "@id": PERSON_ID },
-      serviceType: skills.map((skill) => skill.title),
-    },
+    serviceNode(),
   ]);
 }
 

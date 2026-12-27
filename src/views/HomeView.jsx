@@ -6,7 +6,6 @@ import HeroAvatar from "@/components/HeroAvatar/HeroAvatar";
 import Chip from "@/components/Chip/Chip";
 import JsonLd from "@/components/JsonLd/JsonLd";
 import PageTitle from "@/components/PageTransition/PageTitle";
-import TypeText from "@/components/TypeText/TypeText";
 import Typography from "@/components/Typography/Typography";
 import Footer from "@/components/Footer/Footer";
 import TransitionLink from "@/components/PageTransition/TransitionLink";
@@ -159,13 +158,8 @@ export default function HomeView() {
       );
     });
 
-    const handleResize = () => ScrollTrigger.refresh();
-    window.addEventListener("resize", handleResize);
-
-    return () => {
-      window.removeEventListener("resize", handleResize);
-      ctx.revert();
-    };
+    // ScrollTrigger already refreshes on resize, and `invalidateOnRefresh` re-measures.
+    return () => ctx.revert();
   }, []);
   const featured = projects.slice(0, 3);
 
@@ -178,16 +172,17 @@ export default function HomeView() {
     const ctx = gsap.context((self) => {
       gsap.utils.toArray(".home-service", root).forEach((panel) => {
         const copy = panel.querySelector(".home-service-copy");
-        const chip = panel.querySelector(".home-service-copy .chip");
+        const chips = gsap.utils.toArray(".home-service-chips .chip", panel);
         const media = panel.querySelector(".home-service-media");
 
         if (reduce) {
-          gsap.set(chip, { opacity: 1 });
-          gsap.set(chip.querySelector(".chip-label"), { opacity: 1 });
+          chips.forEach((chip) => {
+            gsap.set(chip, { opacity: 1 });
+          });
           return;
         }
 
-        prepareChip(chip);
+        chips.forEach(prepareChip);
 
         // Split on arrival, so lines match the layout at that moment.
         ScrollTrigger.create({
@@ -204,7 +199,7 @@ export default function HomeView() {
         revealOnScroll(
           copy,
           (timeline) => {
-            animateChip(copy, timeline, 0);
+            animateChip(copy, timeline, 0.3);
             // Circle reveal: scales up from the centre.
             timeline.fromTo(
               media,
@@ -249,10 +244,13 @@ export default function HomeView() {
       <section className="home section-container">
         <div className="home-hero">
           <div className="home-hero-meta">
-            <TypeText text={`${profile.name} — ${profile.jobTitle}`} className="home-hero-kicker">
+            <p className="home-hero-kicker">
               <span className="home-hero-dot" aria-hidden="true" />
-            </TypeText>
-            <TypeText text="Portfolio — 2027" className="home-hero-kicker" />
+              <span className="page-enter-lines">
+                {profile.name} — {profile.jobTitle}
+              </span>
+            </p>
+            <p className="home-hero-kicker page-enter-lines">Portfolio — 2027</p>
           </div>
 
           <div className="home-hero-main">
@@ -281,13 +279,7 @@ export default function HomeView() {
             </Typography>
 
             <div className="home-hero-footer">
-              <Typography
-                variant="body-large"
-                as="p"
-                className="home-hero-summary page-enter-fade"
-              >
-                I do the thinking so your users don&apos;t have to.
-              </Typography>
+            
 
             </div>
           </div>
@@ -314,11 +306,19 @@ export default function HomeView() {
            
             <Typography
               variant="display-medium"
-              weight="medium"
+              weight="small"
               as="p"
               className="home-intro-statement page-enter-fade"
             >
               An engineer who speaks fluent design.
+            </Typography>
+            <Typography
+              variant="display-medium"
+              weight="small"
+              as="p"
+              className="home-intro-statement page-enter-fade"
+            >
+              I create delightful websites, digital experiences and web apps. 
             </Typography>
 
           </div>
@@ -392,7 +392,6 @@ export default function HomeView() {
           >
             <div className="section-container home-service-inner">
               <div className="home-service-copy">
-                <Chip className="page-enter-chip">{service.tag}</Chip>
                 <Typography
                   variant="display-xl"
                   weight="bold"
@@ -402,11 +401,21 @@ export default function HomeView() {
                   {service.title}
                 </Typography>
                 <Typography
-                  variant="body-large"
+                  variant="title-large"
+                  as="p"
                   className="home-service-desc home-service-lines"
                 >
                   {service.description}
                 </Typography>
+                <ul className="home-service-chips">
+                  {service.tags.map((tag) => (
+                    <li key={tag}>
+                      <Chip variant="label-large" className="page-enter-chip">
+                        {tag}
+                      </Chip>
+                    </li>
+                  ))}
+                </ul>
               </div>
               <div className="home-service-media">
                 <Image

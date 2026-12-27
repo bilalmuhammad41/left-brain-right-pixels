@@ -5,6 +5,8 @@ import { CustomEase } from "gsap/CustomEase";
 import { SplitText } from "gsap/SplitText";
 
 gsap.registerPlugin(ScrollTrigger, ScrollSmoother, CustomEase, SplitText);
+// A collapsing mobile address bar must not re-measure the page mid-scroll.
+ScrollTrigger.config({ ignoreMobileResize: true });
 
 export function getScrollSmoother() {
   return ScrollSmoother.get();
@@ -49,7 +51,12 @@ export function refreshScroll() {
 }
 
 export function setScrollPaused(paused) {
-  ScrollSmoother.get()?.paused(paused);
+  const smoother = ScrollSmoother.get();
+  if (smoother) {
+    smoother.paused(paused);
+    return;
+  }
+  document.documentElement.style.overflow = paused ? "hidden" : "";
 }
 
 export { gsap, ScrollTrigger, ScrollSmoother, CustomEase, SplitText };

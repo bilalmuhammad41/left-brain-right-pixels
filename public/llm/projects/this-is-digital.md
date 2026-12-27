@@ -2,7 +2,7 @@
 
 Canonical page: https://muhammadbilal.dev/projects/this-is-digital/
 
-A digital agency landing page recreation
+Case study: A digital agency landing page recreation
 
 - Year: 2022
 - Role: Design and development

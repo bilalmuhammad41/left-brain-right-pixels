@@ -3,59 +3,69 @@
 import Button from "@/components/Button/Button";
 import FluidText from "@/components/FluidText/FluidText";
 import TransitionLink from "@/components/PageTransition/TransitionLink";
-import Typography from "@/components/Typography/Typography";
 import { NavItems } from "@/constants";
-import { SITE_URL, profile, socials } from "@/constants/profile";
+import { CONTACT_EMAIL, SITE_URL, profile, socials } from "@/constants/profile";
 import { scrollToTop } from "@/lib/gsap";
 import "./Footer.css";
 
 const siteLabel = SITE_URL.replace(/^https?:\/\//, "");
+// The "Say Hello" button already leads to the contact page.
+const sitemapItems = NavItems.filter((item) => item.link !== "/contact");
 
 export default function Footer() {
   return (
     <footer className="site-footer">
       <div className="section-container site-footer-inner">
-        <Typography variant="label-medium" as="p" className="site-footer-kicker">
-          <span className="site-footer-dot" aria-hidden="true" />
-          Not sure what your product needs?
-        </Typography>
-
-        <Typography variant="display-large" as="h2" className="site-footer-title">
-          Let&apos;s figure it out <span className="site-footer-title-accent">together.</span>
-        </Typography>
-
-        <Button href="/contact" color="var(--primary)">
-          Book a free discovery call
-        </Button>
-
         <div className="site-footer-lower">
-          <div>
-            <Typography variant="label-medium" as="p" className="site-footer-label">Sitemap</Typography>
-            <ul className="site-footer-list">
-              {NavItems.map((item) => (
-                <li key={item.link}>
-                  <TransitionLink href={item.link}>{item.title}</TransitionLink>
-                </li>
-              ))}
-            </ul>
+          <div className="site-footer-groups">
+            <nav aria-label="Sitemap">
+              <ul className="site-footer-list">
+                {sitemapItems.map((item) => (
+                  <li key={item.link}>
+                    <TransitionLink href={item.link}>{item.title}</TransitionLink>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+
+            <nav aria-label="Elsewhere">
+              <ul className="site-footer-list">
+                {socials.map((item) => (
+                  <li key={item.link}>
+                    <a
+                      href={item.link}
+                      target="_blank"
+                      rel="me noopener noreferrer"
+                      data-cursor="-exclusion"
+                    >
+                      {item.name}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </nav>
           </div>
 
-          <div>
-            <Typography variant="label-medium" as="p" className="site-footer-label">Elsewhere</Typography>
-            <ul className="site-footer-list">
-              {socials.map((item) => (
-                <li key={item.link}>
-                  <a
-                    href={item.link}
-                    target="_blank"
-                    rel="me noopener noreferrer"
-                    data-cursor="-exclusion"
-                  >
-                    {item.name}
-                  </a>
-                </li>
-              ))}
-            </ul>
+          <div className="site-footer-about">
+            <p>
+              I am a creative software developer based in Karachi, Pakistan and remotely
+              accessible from virtually anywhere.
+              <br />
+             
+            </p>
+            <p>A project? Crazy thought? or just feel like chatting?</p>
+
+            <Button href="/contact" color="var(--primary)">
+              Say Hello
+            </Button>
+
+            <a
+              className="site-footer-email"
+              href={`mailto:${CONTACT_EMAIL}`}
+              data-cursor="-exclusion"
+            >
+              {CONTACT_EMAIL}
+            </a>
           </div>
 
           <Button

@@ -46,6 +46,7 @@ function AvatarImages({ activeIndex, priority = false }) {
 /**
  * Hero pill that, once the page scrolls, rounds into a circle and shrinks to nothing, while a
  * "Contact me" avatar scales up from nothing in the bottom-right corner. Scrolling back up reverses it.
+ * The docked avatar also leaves while the active page's footer is in view.
  *
  * The dock is portaled to `body`, because ScrollSmoother's transform would otherwise capture
  * `position: fixed`.
@@ -76,14 +77,20 @@ export default function HeroAvatar() {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     // morph: hero pill rounds into a circle. hide: that circle shrinks to nothing.
     // show: the docked avatar grows from nothing. ring: the "Contact me" text appears.
-    const state = { morph: 0, hide: 0, show: 0, ring: 0 };
+    // shapeAway / ringAway: the docked avatar and its text make way for the footer.
+    const resting = { morph: 0, hide: 0, show: 0, ring: 0, shapeAway: 0, ringAway: 0 };
+    const state = { ...resting };
 
     const render = () => {
       // Named keys only: GSAP stores its own cache on tweened objects.
       const isHomed = state.morph === 0 && state.hide === 0 && state.show === 0 && state.ring === 0;
-      const isDocked = state.hide === 1 && state.show === 1 && state.ring === 1;
+      const isAway = state.shapeAway !== 0 || state.ringAway !== 0;
+      const isDocked = state.hide === 1 && state.show === 1 && state.ring === 1 && !isAway;
+      const showAmount = state.show * (1 - state.shapeAway);
+      const ringAmount = state.ring * (1 - state.ringAway);
 
-      dock.style.visibility = state.show > 0 || state.ring > 0 ? "visible" : "";
+      // Hidden also takes the link out of the tab order and stops it catching clicks.
+      dock.style.visibility = showAmount > 0 || ringAmount > 0 ? "visible" : "";
 
       if (isHomed) {
         gsap.set(slotShape, { clearProps: "all" });
@@ -109,11 +116,11 @@ export default function HeroAvatar() {
         return;
       }
 
-      gsap.set(shape, { scale: Math.max(0, state.show) });
+      gsap.set(shape, { scale: Math.max(0, showAmount) });
       gsap.set(ring, {
-        scale: interpolate(0.55, 1, state.ring),
-        rotation: -90 * (1 - state.ring),
-        opacity: state.ring,
+        scale: interpolate(0.55, 1, ringAmount),
+        rotation: -90 * (1 - ringAmount),
+        opacity: ringAmount,
       });
     };
 
@@ -126,6 +133,28 @@ export default function HeroAvatar() {
       .to(state, { hide: 1, duration: 0.4, ease: "power3.in" }, 0.25)
       .to(state, { show: 1, duration: 0.8, ease: "back.out(1.5)" }, 0.6)
       .to(state, { ring: 1, duration: 0.7, ease: "power3.out" }, 0.9);
+
+    // Separate from the flight, so the footer never sends the avatar back to the hero pill.
+    // Text goes first, then the avatar; reversing brings them back in the opposite order.
+    const retreat = gsap.timeline({ paused: true, onUpdate: render });
+    retreat
+      .to(state, { ringAway: 1, duration: 0.35, ease: "power2.in" }, 0)
+      .to(state, { shapeAway: 1, duration: 0.45, ease: "back.in(1.5)" }, 0.15);
+
+    const setAway = (away) => {
+      if (reduce) {
+        retreat.progress(away ? 1 : 0);
+        render();
+      } else {
+        away ? retreat.play() : retreat.reverse();
+      }
+    };
+
+    // An observer rather than a ScrollTrigger: it needs no re-measuring when content above the
+    // footer changes height. Each page renders its own footer, so watch the active one.
+    const footer = document.querySelector(".page-view--active .site-footer");
+    const footerObserver = new IntersectionObserver(([entry]) => setAway(entry.isIntersecting));
+    if (footer) footerObserver.observe(footer);
 
     let target = 0;
     const flyTo = (next, instant = false) => {
@@ -168,9 +197,11 @@ export default function HeroAvatar() {
     });
 
     return () => {
+      footerObserver.disconnect();
       ctx.revert();
       flight.kill();
-      Object.assign(state, { morph: 0, hide: 0, show: 0, ring: 0 });
+      retreat.kill();
+      Object.assign(state, resting);
       render();
     };
   }, [isClient, isHome, activeSlug]);

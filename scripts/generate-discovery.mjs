@@ -2,7 +2,7 @@ import { mkdir, readdir, readFile, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { blogPosts } from "../src/constants/blog.js";
-import { projects, skills } from "../src/constants/index.js";
+import { projects, services } from "../src/constants/index.js";
 import {
   CONTACT_EMAIL,
   SITE_URL,
@@ -48,7 +48,7 @@ function llmsTxt() {
 
 > ${profile.summary}
 
-${profile.name} is a ${profile.jobTitle.toLowerCase()} with a design practice. He specializes in travel and aviation software and in UI/UX workflow design. He currently works at ${profile.worksFor.name}.
+${profile.name} is a ${profile.jobTitle.toLowerCase()} with a design practice. He offers ${services.map((service) => service.title.toLowerCase()).join(", ")}, and specializes in travel and aviation software. He currently works at ${profile.worksFor.name}.
 
 ## Pages
 
@@ -68,7 +68,7 @@ function homeMarkdown() {
   const facts = [
     `- Role: Software engineer with a design practice`,
     `- Domain: Travel and aviation software`,
-    `- Workflow: UI/UX workflow design and design thinking`,
+    `- Services: ${services.map((service) => service.title).join(", ")}`,
     `- Currently: [${profile.worksFor.name}](${profile.worksFor.url})`,
     `- Based in: ${profile.location}`,
   ];
@@ -102,8 +102,8 @@ ${profiles}
 }
 
 function servicesMarkdown() {
-  const skillBlocks = skills
-    .map((skill) => `### ${skill.title}\n\n${skill.description}`)
+  const serviceBlocks = services
+    .map((service) => `### ${service.title}\n\n${service.description}`)
     .join("\n\n");
 
   return `# Services
@@ -112,7 +112,7 @@ Canonical page: ${absoluteUrl("/services")}
 
 ${servicesIntro}
 
-${skillBlocks}
+${serviceBlocks}
 `;
 }
 

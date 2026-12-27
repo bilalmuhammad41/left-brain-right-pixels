@@ -8,7 +8,7 @@ Muhammad Bilal is a software engineer with a design practice, based in Pakistan.
 
 - Role: Software engineer with a design practice
 - Domain: Travel and aviation software
-- Workflow: UI/UX workflow design and design thinking
+- Services: Software Engineering, Motion & Interaction, Product Strategy
 - Currently: [Aeroglobe](https://aeroglobe.io/)
 - Based in: Pakistan
 
@@ -16,23 +16,23 @@ Muhammad Bilal is a software engineer with a design practice, based in Pakistan.
 
 ### Who is Muhammad Bilal?
 
-Muhammad Bilal is a software engineer with a design practice, based in Pakistan. He designs and builds product interfaces, and he treats design thinking as part of the engineering work rather than a separate step.
+I'm Muhammad Bilal, a software engineer with a design practice, based in Pakistan. I design and build product interfaces, and I treat design thinking as part of the engineering work rather than a separate step.
 
-### Does Muhammad Bilal build travel and aviation software?
+### What services do you offer?
 
-Yes. Muhammad Bilal works on travel and aviation software, currently at Aeroglobe. That practice covers the product interfaces and operational workflows used in travel, not only marketing sites.
+I offer three services. Software engineering: building from first principles, with product thinking and design taste. Motion and interaction: purposeful, native-feeling motion built into your design system. Product strategy: helping established and emerging brands design product experiences that feel intentional, intuitive and true to who they are.
 
-### What is his UI/UX workflow design work?
+### Do you build travel and aviation software?
 
-UI/UX workflow design is how he shapes the steps a person takes through a product. He uses design thinking to frame the problem, then designs and builds the interface so the workflow is clear in use and reliable in code.
+Yes. I work on travel and aviation software, currently at Aeroglobe. That work covers product interfaces and operational workflows, not only marketing sites.
 
-### What makes him a reliable engineer to hire?
+### What is it like to work with you?
 
-He stays with the work from the workflow through the implementation. Teams hire him when they need a software engineer who can make interface decisions, not only assemble a layout, and when the product has to keep working after launch.
+I stay with the work from the workflow through to the implementation. I can make interface decisions, not only assemble a layout, and I care that the product keeps working after launch.
 
-### How do you hire Muhammad Bilal?
+### How can I hire you?
 
-Send a note through the contact page with the product, the workflow, and the timeline. He takes on software engineering, UI/UX workflow design, and interface work, including travel and aviation products.
+Send me a note through the contact page with your product, the workflow and your timeline.
 
 ## Profiles
 

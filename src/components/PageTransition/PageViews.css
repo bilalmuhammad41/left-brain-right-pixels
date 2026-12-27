@@ -26,14 +26,11 @@
 }
 
 .page-title {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
   text-align: center;
 }
 
 .page-view .page-title {
-  line-height: 1.2;
+  line-height: 0.9;
 }
 
 .page-header {
@@ -52,12 +49,15 @@
   margin-bottom: 0;
 }
 
-.page-view .page-title-word {
-  line-height: 0.85;
+/* Hidden until `animateLines` reveals them. */
+.page-view .page-enter-lines {
+  visibility: hidden;
 }
 
-.page-view .page-title-letter {
-  transform: translate3d(0, 100%, 0);
+@media (prefers-reduced-motion: reduce) {
+  .page-view .page-enter-lines {
+    visibility: inherit;
+  }
 }
 
 .page-view .page-enter-pill {

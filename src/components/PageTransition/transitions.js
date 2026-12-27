@@ -1,16 +1,9 @@
 import { gsap, ScrollTrigger, SplitText } from "@/lib/gsap";
 
-export const splitTitleLetters = (title) => title.split("");
-
 export const CURTAIN_EASE = "power4.inOut";
 export const CURTAIN_DURATION = 0.9;
 
 const CURTAIN_HOLD = 0.12;
-
-export const TITLE_DURATION = 0.8;
-export const TITLE_STAGGER = 0.03; 
-export const WORD_DELAY = 0.05;
-export const LETTER_STAGGER = 0.03; 
 
 export const LINE_DURATION = 0.9;
 export const LINE_STAGGER = 0.08;
@@ -28,20 +21,9 @@ function notScrollRevealed(rootEl) {
   };
 }
 
-function getTitleLetters(rootEl) {
-  if (!rootEl) return [];
-  return Array.from(rootEl.querySelectorAll(".page-title-letter")).filter(notScrollRevealed(rootEl));
-}
-
-export const TYPE_CHAR_DURATION = 0.04;
-export const TYPE_LINE_DELAY = 0.2;
+export const CHIP_STAGGER = 0.1;
 
 const pillSizes = new WeakMap();
-const chipSizes = new WeakMap();
-
-function getTypeTargets(rootEl) {
-  return rootEl ? Array.from(rootEl.querySelectorAll(".type-text")) : [];
-}
 
 /** Chips inside a `[data-scroll-reveal]` container are expanded on scroll, not on page enter. */
 function getChipTargets(rootEl) {
@@ -52,19 +34,6 @@ function getChipTargets(rootEl) {
 
 function getPillTargets(rootEl) {
   return rootEl ? Array.from(rootEl.querySelectorAll(".page-enter-pill")) : [];
-}
-
-/** Types every `.type-text` (see TypeText) character by character. No translate. */
-export function animateTyping(rootEl, timeline, position = 0) {
-  getTypeTargets(rootEl).forEach((el, index) => {
-    const chars = el.querySelectorAll(".type-char");
-    if (!chars.length) return;
-    timeline.to(
-      chars,
-      { opacity: 1, duration: 0.001, ease: "none", stagger: TYPE_CHAR_DURATION },
-      typeof position === "number" ? position + index * TYPE_LINE_DELAY : position
-    );
-  });
 }
 
 // Share of the pill tween spent growing the circle, before it starts stretching.
@@ -111,34 +80,32 @@ export function animatePill(rootEl, timeline, position = 0) {
   });
 }
 
-/**
- * Records a chip's natural size, then collapses it to a hidden dot with its label hidden.
- * Required before `animateChip`; call it directly for scroll-revealed chips.
- */
+// Moves the chip down and clips the same amount, so it rises out of its own bottom edge
+// like the masked text lines do, without a wrapper element.
+const CHIP_HIDDEN = { yPercent: 130, clipPath: "inset(0% 0% 130% 0%)" };
+
+/** Hides a chip below its mask. Required before `animateChip` for scroll-revealed chips. */
 export function prepareChip(el) {
-  gsap.set(el, { clearProps: "width,transform" });
-  chipSizes.set(el, { w: el.offsetWidth, h: el.offsetHeight });
-  const { h } = chipSizes.get(el);
-  gsap.set(el, { width: h, scale: 0, opacity: 1 });
-  gsap.set(el.querySelector(".chip-label"), { opacity: 0 });
+  gsap.set(el, { ...CHIP_HIDDEN, opacity: 1 });
 }
 
-/** `.page-enter-chip`: pops in as a circle, widens into the full chip, then fades the label in. */
+/** `.page-enter-chip`: each chip slides up into view, one after another. */
 export function animateChip(rootEl, timeline, position = 0) {
-  getChipTargets(rootEl).forEach((el) => {
-    const size = chipSizes.get(el);
-    if (!size) return;
-    const at = typeof position === "number" ? position : 0;
+  getChipTargets(rootEl).forEach((el, index) => {
+    const at = (typeof position === "number" ? position : 0) + index * CHIP_STAGGER;
 
-    timeline
-      .to(el, { scale: 1, duration: 0.2, ease: "back.out(1.7)" }, at)
-      .to(el, { width: size.w, duration: 0.35, ease: "power3.inOut" }, at + 0.2)
-      .to(
-        el.querySelector(".chip-label"),
-        { opacity: 1, duration: 0.2, ease: "none" },
-        at + 0.4
-      )
-      .set(el, { clearProps: "width,transform" }, at + 0.6);
+    timeline.fromTo(
+      el,
+      CHIP_HIDDEN,
+      {
+        yPercent: 0,
+        clipPath: "inset(0% 0% 0% 0%)",
+        duration: LINE_DURATION,
+        ease: "power3.out",
+        clearProps: "transform,clipPath",
+      },
+      at
+    );
   });
 }
 
@@ -184,13 +151,6 @@ function preparePageEnter(contentEl, rootEl) {
 
   gsap.set(contentEl, { opacity: 1, y: 0 });
 
-  const letters = getTitleLetters(rootEl);
-  if (letters.length) gsap.set(letters, { y: "100%", opacity: 1 });
-
-  getTypeTargets(rootEl).forEach((el) => {
-    gsap.set(el.querySelectorAll(".type-char"), { opacity: 0 });
-  });
-
   getChipTargets(rootEl).forEach(prepareChip);
 
   getPillTargets(rootEl).forEach((el) => {
@@ -202,55 +162,6 @@ function preparePageEnter(contentEl, rootEl) {
 
   getFadeTargets(rootEl).forEach((el) => {
     gsap.set(el, { opacity: 0, y: 48 });
-  });
-}
-
-export function animateTitleStagger(rootEl, timeline, position) {
-  if (!rootEl) return;
-  const keep = notScrollRevealed(rootEl);
-  let words = Array.from(rootEl.querySelectorAll(".page-title-word")).filter(keep);
-  if (!words.length) {
-    words = Array.from(rootEl.querySelectorAll(".page-title > span")).filter(keep);
-  }
-
-  if (!words || !words.length) {
-    // Fallback to legacy character-only query if no words are found
-    const letters = getTitleLetters(rootEl);
-    if (!letters.length) return;
-    timeline.fromTo(
-      letters,
-      { y: "100%" },
-      {
-        y: "0%",
-        duration: TITLE_DURATION,
-        ease: "power4.out",
-        stagger: TITLE_STAGGER,
-      },
-      position
-    );
-    return;
-  }
-
-  const basePosition = position !== undefined ? position : "+=0";
-  const labelName = `title-start-${Math.random().toString(36).substring(2, 9)}`;
-  timeline.addLabel(labelName, basePosition);
-
-  words.forEach((wordEl, wordIndex) => {
-    const letters = wordEl.querySelectorAll(".page-title-letter");
-    if (!letters.length) return;
-
-    const wordDelay = wordIndex * WORD_DELAY;
-    timeline.fromTo(
-      letters,
-      { y: "100%" },
-      {
-        y: "0%",
-        duration: TITLE_DURATION,
-        ease: "power4.out",
-        stagger: LETTER_STAGGER,
-      },
-      `${labelName}+=${wordDelay}`
-    );
   });
 }
 
@@ -293,9 +204,7 @@ export function fadeContentIn(contentEl, rootEl) {
   preparePageEnter(contentEl, rootEl);
 
   const tl = gsap.timeline();
-  animateTitleStagger(rootEl, tl, 0);
   animatePageLines(rootEl, tl, 0);
-  animateTyping(rootEl, tl, 0);
   animatePill(rootEl, tl, 0);
   animateChip(rootEl, tl, 0);
   animateBodyFadeIn(rootEl, tl);
@@ -377,9 +286,7 @@ export function revealContentUnderCurtain(curtainEl, overlayEl, contentEl, rootE
   }
 
   const enterAt = tl.duration();
-  animateTitleStagger(rootEl, tl, "+=0.00");
   animatePageLines(rootEl, tl, enterAt);
-  animateTyping(rootEl, tl, enterAt);
   animatePill(rootEl, tl, enterAt);
   animateChip(rootEl, tl, enterAt);
   animateBodyFadeIn(rootEl, tl, "+=0.0");

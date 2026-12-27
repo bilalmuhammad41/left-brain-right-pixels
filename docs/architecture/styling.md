@@ -84,6 +84,7 @@ Same pattern for views, sections, page transition components.
 | Font    | Loading                                                                                    |
 | ------- | ------------------------------------------------------------------------------------------ |
 | DM Sans | Runtime `@font-face` via `src/lib/fontFaces.js` injected in root layout                    |
+| IBM Plex Mono | `next/font/google` in `src/app/layout.jsx`, exposed as `--font-mono`; used in the footer links and contact copy, and the home hero name and portfolio lines |
 | Gilroy  | Files in `public/fonts/Gilroy/`; preloaded in `preloadAssets.js` but no `@font-face` rules |
 
 Body default: `font-family: "DM Sans", sans-serif` in `globals.css`.
@@ -95,7 +96,7 @@ Body default: `font-family: "DM Sans", sans-serif` in `globals.css`.
 - `.page-view` — absolute stacked, hidden by default
 - `.page-view--active` — visible active view
 - `.page-view__content` — animation target ref
-- `.page-title`, `.page-title-letter` — title stagger initial state
+- `.page-title`, `.page-enter-lines` — heading layout and hidden state before the line reveal
 
 ## Adding styles for new features
 

@@ -14,52 +14,18 @@
   align-items: center;
 }
 
-.site-footer-kicker {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.55em;
-  margin: 0;
-  text-transform: uppercase;
-}
-
-.site-footer-dot {
-  width: 0.45em;
-  height: 0.45em;
-  border-radius: 50%;
-  background-color: var(--primary);
-  flex-shrink: 0;
-}
-
-.site-footer-title {
-  width: 100%;
-  max-width: 16em;
-  margin: clamp(1.25rem, 3vw, 2rem) 0 1.25rem;
-  text-align: center;
-}
-
-.site-footer-title-accent {
-  color: inherit;
-}
-
-@media (max-width: 640px) {
-  .site-footer-title.type-display-large {
-    font-size: clamp(1.75rem, 8.5vw, 2.25rem);
-    line-height: 1.15;
-  }
-}
-
 .site-footer-lower {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: 1fr minmax(0, 28rem) auto;
+  column-gap: clamp(2rem, 5vw, 4rem);
   align-items: start;
   width: 100%;
-  margin-top: clamp(4rem, 12vw, 8rem);
 }
 
-.site-footer-label {
-  margin: 0 0 0.9rem;
-  text-transform: uppercase;
-  color: color-mix(in srgb, var(--bg-elevated) 48%, transparent);
+.site-footer-groups {
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
 }
 
 .site-footer-list {
@@ -71,16 +37,35 @@
   gap: 0.4rem;
 }
 
-.site-footer-list a {
+.site-footer-list a,
+.site-footer-email {
   color: var(--bg-elevated);
   font: var(--type-body-large);
   letter-spacing: var(--type-body-large-tracking);
   text-decoration: none;
 }
 
-.site-footer-list a:hover {
+.site-footer-list a:hover,
+.site-footer-email:hover {
   text-decoration: underline;
   text-underline-offset: 0.2em;
+}
+
+.site-footer-about {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1rem;
+  font: var(--type-body-large);
+  letter-spacing: var(--type-body-large-tracking);
+}
+
+.site-footer-about p {
+  margin: 0;
+}
+
+.site-footer-email {
+  overflow-wrap: anywhere;
 }
 
 .site-footer-top {
@@ -138,4 +123,13 @@
   .site-footer-bar span:last-child {
     text-align: left;
   }
+}
+
+/* Link groups and contact copy, button included, use the mono face. `*` is needed because
+   globals.css sets a font on every element. Stays last to win over the `font` shorthands above. */
+.site-footer-list a,
+.site-footer-about .site-footer-email,
+.site-footer-about .btn-pill,
+.site-footer-about * {
+  font-family: var(--font-mono), monospace;
 }

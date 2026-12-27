@@ -2,7 +2,7 @@
 
 Canonical page: https://muhammadbilal.dev/blog/
 
-Notes on interface craft, motion, and frontend engineering from Muhammad Bilal.
+Blogs on interface motion, interface design and frontend engineering.
 
 ### How to Cook an Emotional Site
 
