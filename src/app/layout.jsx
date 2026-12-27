@@ -1,3 +1,4 @@
+import { IBM_Plex_Mono } from "next/font/google";
 import { SITE_URL, markdownUrl, profile } from "@/constants/profile";
 import { OG_IMAGE } from "@/lib/seo";
 import { withBasePath } from "@/lib/basePath";
@@ -6,6 +7,13 @@ import "./globals.css";
 import "@/components/Typography/Typography.css";
 
 const CF_ANALYTICS_TOKEN = process.env.NEXT_PUBLIC_CF_ANALYTICS_TOKEN;
+
+// Downloaded at build time and served from this site. Exposed as a CSS variable for the footer.
+const plexMono = IBM_Plex_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500"],
+  variable: "--font-mono",
+});
 
 export const metadata = {
   metadataBase: new URL(SITE_URL),
@@ -50,7 +58,7 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en">
+    <html lang="en" className={plexMono.variable}>
       <head>
         <style dangerouslySetInnerHTML={{ __html: getFontFacesCSS() }} />
         <link rel="describedby" href={markdownUrl("llms.txt")} />

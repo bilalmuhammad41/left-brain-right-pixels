@@ -37,6 +37,13 @@
   color: var(--text);
 }
 
+/* Mono face for the name and portfolio lines. `*` reaches the spans, including split lines,
+   because globals.css sets a font on every element. Stays after the `font` shorthand above. */
+.home-hero-meta .home-hero-kicker,
+.home-hero-meta * {
+  font-family: var(--font-mono), monospace;
+}
+
 .home-hero-scroll {
   flex-shrink: 0;
   border: 0;

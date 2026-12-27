@@ -279,13 +279,7 @@ export default function HomeView() {
             </Typography>
 
             <div className="home-hero-footer">
-              <Typography
-                variant="body-large"
-                as="p"
-                className="home-hero-summary page-enter-fade"
-              >
-                I do the thinking so your users don&apos;t have to.
-              </Typography>
+            
 
             </div>
           </div>
